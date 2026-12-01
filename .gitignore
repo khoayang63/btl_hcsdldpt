@@ -6,53 +6,41 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# All image formats (only push source code to GitHub)
-*.png
-*.jpg
-*.jpeg
-*.bmp
-*.tiff
-*.tif
-*.webp
-*.gif
-*.ico
-*.svg
-
-# Dataset and image directories
-dataset/
-data/
-data/dataset/
-data/test_queries/
+# Keep dataset/, db/ (active SQLite & cache), and data/test_queries/ tracked on GitHub.
+# Ignore old duplicate data/, uploads, loose root figures, and visualization dumps:
+data/*
+!data/test_queries/
+!data/test_queries_metadata.json
 static/uploads/*
 !static/uploads/.gitkeep
+extracted_fig_*.png
 test_binary_mask/
-visualization/*.png
-visualization/*.jpg
+visualization/
 
-# Temporary & test directories
+# Temporary, scratch & reference design-kit directories
 temp/
-test/
+paperclip-design-kit/
+test/*
+!test/verify_cblir.py
 
-# Large files, archives, models & caches
+# Backup & Word temporary lock files
+report/backup_*.docx
+report/test_update.docx
+~$*
+
+# Large archives & unused CNN model weights / caches (>100MB GitHub limit)
 LEAF.v2i.coco.zip
 *.zip
 *.tar.gz
 *.rar
 *.7z
-
-# Database & model weights / checkpoints
 .cache/
 checkpoints/
 *.pth
 *.pt
 *.onnx
-*.npz
-*.db
-*.sqlite
-*.sqlite3
-db/*.db
-db/*.npz
-db/*.pth
+db/cnn_feature_cache.npz
+db/finetuned_feature_cache.npz
 
 # IDE & OS files
 .vscode/

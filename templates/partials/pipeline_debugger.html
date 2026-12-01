@@ -1,0 +1,259 @@
+<!-- ══════════════ VIEW 6: INTERACTIVE PIPELINE DEBUGGER (STEP-BY-STEP) ══════════════ -->
+<section class="view-panel" id="view-pipeline" aria-label="Pipeline Debugger từng bước">
+  <!-- Top Input & Global Controls -->
+  <div class="pipe-setup-grid">
+    <div class="card">
+      <div class="card-header">
+        <div class="title-with-tip">
+          <div class="card-title">Đầu vào Pipeline</div>
+          <span class="info-tip tip-left" tabindex="0" data-tip="Chọn ảnh để khởi tạo phiên debug. Hệ thống CHƯA tự chạy bước nào cho tới khi bạn nhấn chạy từng bước." aria-label="Thông tin thêm">?</span>
+        </div>
+        <span class="badge mono" id="pipeSessionBadge">Chưa khởi tạo</span>
+      </div>
+
+      <label class="dropzone pipe-dropzone" id="pipeDropzone" for="pipeFileInput">
+        <input type="file" id="pipeFileInput" accept="image/*" class="sr-only">
+        <img id="pipePreviewImg" class="preview-img hidden" alt="Ảnh đầu vào Pipeline">
+        <div id="pipeDropPlaceholder">
+          <div class="card-title">Tải lên ảnh lá để gỡ lỗi từng bước</div>
+          <div class="dropzone-hint">Kéo thả hoặc nhấn chọn tệp (JPG / PNG)</div>
+        </div>
+      </label>
+
+      <div class="pipe-toolbar">
+        <button type="button" class="btn btn-primary" id="pipeRunNextBtn" disabled>▶ Chạy bước tiếp theo</button>
+        <button type="button" class="btn" id="pipeRunAllBtn" disabled><svg class="btn-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 3.5v9l6-4.5-6-4.5zm6.5 0v9l6-4.5-6-4.5z"/></svg><span>Chạy hết (1→6)</span></button>
+        <button type="button" class="btn btn-ghost" id="pipeResetBtn" disabled>↺ Reset</button>
+      </div>
+
+      <div class="status-banner is-error hidden" id="pipeErrorBox">
+        <div class="status-banner-desc" id="pipeErrorText"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="title-with-tip">
+          <div class="card-title">Hoặc chọn nhanh mẫu kiểm thử (40 ảnh độc lập)</div>
+          <span class="info-tip tip-right" tabindex="0" data-tip="Nhấn chọn 1 ảnh mẫu để khởi tạo ngay phiên debug mà không cần tải tệp" aria-label="Thông tin thêm">?</span>
+        </div>
+        <select class="select" id="pipeSampleFilter" style="width: 170px;" aria-label="Lọc loài ảnh mẫu">
+          <option value="">Tất cả 8 loài</option>
+          {% for sp in species %}
+          <option value="{{ sp.name_en }}">{{ sp.name_vi }} ({{ sp.code }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="sample-strip" id="pipeSampleStrip">
+        {% for s in samples %}
+        <button type="button" class="sample-chip pipe-sample-chip" data-sample="{{ s.filename }}" data-cat="{{ s.category }}" title="{{ s.filename }}">
+          <img src="{{ s.url }}" alt="{{ s.category }}" loading="lazy">
+          <span>{{ s.category }}</span>
+        </button>
+        {% endfor %}
+      </div>
+      <div class="pipe-meta-footer">
+        <span class="card-subtitle" id="pipeInputMeta">Chọn ảnh gốc hoặc mẫu kiểm thử để bắt đầu phiên debug từng bước.</span>
+        <span class="badge mono" id="pipeTotalTimeBadge">Tổng: 0 ms</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive 6-Node Pipeline Rail -->
+  <div class="card">
+    <div class="card-header">
+      <div class="title-with-tip">
+        <div class="card-title">Sơ đồ tiến trình Pipeline (6 bước gỡ lỗi độc lập)</div>
+        <span class="info-tip tip-left" tabindex="0" data-tip="Mỗi khối chỉ thực thi khi bạn bấm nút chạy. Thay đổi tham số ở bước trước sẽ đánh dấu các bước sau cần chạy lại." aria-label="Thông tin thêm">?</span>
+      </div>
+      <span class="card-subtitle mono" id="pipeProgressText">0 / 6 bước đã thực thi</span>
+    </div>
+    <div class="pipe-rail" id="pipeRail">
+      <button type="button" class="pipe-node is-idle" data-pipe-node="1">
+        <span class="pipe-node-num">01</span>
+        <span class="pipe-node-name">Normalize 256</span>
+        <span class="pipe-node-status mono" data-node-status="1">Chờ</span>
+      </button>
+      <span class="pipe-arrow" aria-hidden="true">→</span>
+      <button type="button" class="pipe-node is-idle" data-pipe-node="2">
+        <span class="pipe-node-num">02</span>
+        <span class="pipe-node-name">Extract Mask</span>
+        <span class="pipe-node-status mono" data-node-status="2">Chờ</span>
+      </button>
+      <span class="pipe-arrow" aria-hidden="true">→</span>
+      <button type="button" class="pipe-node is-idle" data-pipe-node="3">
+        <span class="pipe-node-num">03</span>
+        <span class="pipe-node-name">7 Features</span>
+        <span class="pipe-node-status mono" data-node-status="3">Chờ</span>
+      </button>
+      <span class="pipe-arrow" aria-hidden="true">→</span>
+      <button type="button" class="pipe-node is-idle" data-pipe-node="4">
+        <span class="pipe-node-num">04</span>
+        <span class="pipe-node-name">Z-Score &amp; PCA</span>
+        <span class="pipe-node-status mono" data-node-status="4">Chờ</span>
+      </button>
+      <span class="pipe-arrow" aria-hidden="true">→</span>
+      <button type="button" class="pipe-node is-idle" data-pipe-node="5">
+        <span class="pipe-node-num">05</span>
+        <span class="pipe-node-name">Distance Rank</span>
+        <span class="pipe-node-status mono" data-node-status="5">Chờ</span>
+      </button>
+      <span class="pipe-arrow" aria-hidden="true">→</span>
+      <button type="button" class="pipe-node is-idle" data-pipe-node="6">
+        <span class="pipe-node-num">06</span>
+        <span class="pipe-node-name">OOD &amp; Top-K</span>
+        <span class="pipe-node-status mono" data-node-status="6">Chờ</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 6 Step Debugger Cards -->
+  <div class="pipe-steps-stack">
+    <!-- STEP 1 -->
+    <article class="card pipe-step-card is-idle" id="pipeCard1" data-step-card="1">
+      <div class="pipe-step-head">
+        <div class="pipe-step-title-group">
+          <span class="badge mono">BƯỚC 1</span>
+          <div class="title-with-tip">
+            <div class="card-title">Chuẩn hóa kích thước 256×256 &amp; Đệm nền trung vị</div>
+            <span class="info-tip" tabindex="0" data-tip="Hàm normalize_leaf_image(): giữ nguyên tỷ lệ ảnh gốc bằng cv2.resize và đệm màu nền trung vị dọc 4 cạnh về khung vuông 256×256." aria-label="Chi tiết bước 1">?</span>
+          </div>
+          <span class="badge mono" id="pipeStatus1">Chưa chạy</span>
+        </div>
+        <div class="pipe-step-actions">
+          <button type="button" class="btn btn-sm btn-primary" data-run-step="1" disabled>▶ Chuẩn hóa ảnh</button>
+        </div>
+      </div>
+      <div class="pipe-step-body" id="pipeBody1">
+        <div class="pipe-placeholder">Chọn ảnh đầu vào ở trên rồi nhấn <strong>▶ Chuẩn hóa ảnh</strong> để thực thi Bước 1.</div>
+      </div>
+    </article>
+
+    <!-- STEP 2 -->
+    <article class="card pipe-step-card is-idle" id="pipeCard2" data-step-card="2">
+      <div class="pipe-step-head">
+        <div class="pipe-step-title-group">
+          <span class="badge mono">BƯỚC 2</span>
+          <div class="title-with-tip">
+            <div class="card-title">Tách nền &amp; Đường bao (Extract Mask)</div>
+            <span class="info-tip" tabindex="0" data-tip="Chọn BiRefNet_lite (xem Probability Map) hoặc Otsu + Morphology (xem trọn bộ 7 ảnh trung gian cv2: Gray → Blur → Otsu → Sat → AND → Close → Open)." aria-label="Chi tiết bước 2">?</span>
+          </div>
+          <span class="badge mono" id="pipeStatus2">Chưa chạy</span>
+        </div>
+        <div class="pipe-step-actions">
+          <select class="select pipe-inline-select" id="pipeSegMethod" aria-label="Thuật toán tách nền">
+            <option value="otsu" selected>Otsu + Morphology (7 bước cv2)</option>
+            <option value="birefnet">BiRefNet_lite (Probability Map)</option>
+          </select>
+          <button type="button" class="btn btn-sm btn-primary" data-run-step="2" disabled>▶ Extract Mask</button>
+        </div>
+      </div>
+      <div class="pipe-step-body" id="pipeBody2">
+        <div class="pipe-placeholder">Hoàn tất Bước 1 rồi chọn thuật toán tách nền và nhấn <strong>▶ Extract Mask</strong>.</div>
+      </div>
+    </article>
+
+    <!-- STEP 3 -->
+    <article class="card pipe-step-card is-idle" id="pipeCard3" data-step-card="3">
+      <div class="pipe-step-head">
+        <div class="pipe-step-title-group">
+          <span class="badge mono">BƯỚC 3</span>
+          <div class="title-with-tip">
+            <div class="card-title">Trích rút 7 Đặc trưng Thị giác (Color · Shape · Texture)</div>
+            <span class="info-tip" tabindex="0" data-tip="Dùng đúng Binary Mask & Contour từ Bước 2 để tính HSV Moments (6D), Hue (180D), RGB (96D), Morphology (4D), HOG (1764D), GLCM (6D), Uniform LBP (59D)." aria-label="Chi tiết bước 3">?</span>
+          </div>
+          <span class="badge mono" id="pipeStatus3">Chưa chạy</span>
+        </div>
+        <div class="pipe-step-actions">
+          <button type="button" class="btn btn-sm btn-primary" data-run-step="3" disabled>▶ Trích đặc trưng</button>
+        </div>
+      </div>
+      <div class="pipe-step-body" id="pipeBody3">
+        <div class="pipe-placeholder">Hoàn tất Bước 2 rồi nhấn <strong>▶ Trích đặc trưng</strong> để đo thời gian &amp; kiểm tra 3 nhóm đặc trưng.</div>
+      </div>
+    </article>
+
+    <!-- STEP 4 -->
+    <article class="card pipe-step-card is-idle" id="pipeCard4" data-step-card="4">
+      <div class="pipe-step-head">
+        <div class="pipe-step-title-group">
+          <span class="badge mono">BƯỚC 4</span>
+          <div class="title-with-tip">
+            <div class="card-title">Chuẩn hóa Z-Score, Cân bằng khối Block L2-Norm &amp; Chiếu PCA</div>
+            <span class="info-tip" tabindex="0" data-tip="Chuẩn hóa Z-Score theo μ, σ của 1.200 ảnh DB, cân bằng trọng số từng khối đặc trưng bằng Block L2-Norm và chiếu PCA 225D (nếu chọn Bộ 2C)." aria-label="Chi tiết bước 4">?</span>
+          </div>
+          <span class="badge mono" id="pipeStatus4">Chưa chạy</span>
+        </div>
+        <div class="pipe-step-actions">
+          <select class="select pipe-inline-select" id="pipeFeatureSet" aria-label="Bộ đặc trưng">
+            {% for key, meta in feature_sets.items() %}
+            <option value="{{ key }}" {% if key == 'ext_pca_95' %}selected{% endif %}>{{ meta.label }}</option>
+            {% endfor %}
+          </select>
+          <select class="select pipe-inline-select" id="pipeWeightMode" aria-label="Chế độ trọng số">
+            <option value="balanced" selected>Block L2-Norm (Cân bằng)</option>
+            <option value="raw_zscore">Z-Score thuần</option>
+            <option value="shape_priority">Ưu tiên Hình dạng</option>
+            <option value="texture_priority">Ưu tiên Kết cấu</option>
+            <option value="color_priority">Ưu tiên Màu sắc</option>
+          </select>
+          <button type="button" class="btn btn-sm btn-primary" data-run-step="4" disabled>▶ Chuẩn hóa &amp; PCA</button>
+        </div>
+      </div>
+      <div class="pipe-step-body" id="pipeBody4">
+        <div class="pipe-placeholder">Hoàn tất Bước 3 rồi chọn bộ đặc trưng &amp; chế độ trọng số, sau đó nhấn <strong>▶ Chuẩn hóa &amp; PCA</strong>.</div>
+      </div>
+    </article>
+
+    <!-- STEP 5 -->
+    <article class="card pipe-step-card is-idle" id="pipeCard5" data-step-card="5">
+      <div class="pipe-step-head">
+        <div class="pipe-step-title-group">
+          <span class="badge mono">BƯỚC 5</span>
+          <div class="title-with-tip">
+            <div class="card-title">Tính khoảng cách với 1.200 ảnh CSDL &amp; Xếp hạng Top-K</div>
+            <span class="info-tip" tabindex="0" data-tip="Quét toàn bộ ma trận đặc trưng trong cache bằng độ đo đã chọn, tính thêm 5 khoảng cách thành phần (Shape, GLCM, Color, LBP, HOG) và sắp xếp Top-K." aria-label="Chi tiết bước 5">?</span>
+          </div>
+          <span class="badge mono" id="pipeStatus5">Chưa chạy</span>
+        </div>
+        <div class="pipe-step-actions">
+          <select class="select pipe-inline-select" id="pipeMetric" aria-label="Độ đo khoảng cách">
+            {% for key, label in metrics.items() %}
+            <option value="{{ key }}">{{ label }}</option>
+            {% endfor %}
+          </select>
+          <select class="select pipe-inline-select pipe-select-sm" id="pipeTopK" aria-label="Top K">
+            <option value="5" selected>Top-5</option>
+            <option value="10">Top-10</option>
+            <option value="15">Top-15</option>
+            <option value="20">Top-20</option>
+          </select>
+          <button type="button" class="btn btn-sm btn-primary" data-run-step="5" disabled>▶ Tính khoảng cách</button>
+        </div>
+      </div>
+      <div class="pipe-step-body" id="pipeBody5">
+        <div class="pipe-placeholder">Hoàn tất Bước 4 rồi chọn độ đo &amp; Top-K, nhấn <strong>▶ Tính khoảng cách</strong>.</div>
+      </div>
+    </article>
+
+    <!-- STEP 6 -->
+    <article class="card pipe-step-card is-idle" id="pipeCard6" data-step-card="6">
+      <div class="pipe-step-head">
+        <div class="pipe-step-title-group">
+          <span class="badge mono">BƯỚC 6</span>
+          <div class="title-with-tip">
+            <div class="card-title">Kiểm định OOD (Ngưỡng P95) &amp; Xuất kết quả cuối cùng</div>
+            <span class="info-tip" tabindex="0" data-tip="Đối chiếu khoảng cách Top-1 và độ lệch Core 16D thô với ngưỡng phân vị P95 thực nghiệm của CSDL, kết hợp đồng thuận loài Top-K để kết luận." aria-label="Chi tiết bước 6">?</span>
+          </div>
+          <span class="badge mono" id="pipeStatus6">Chưa chạy</span>
+        </div>
+        <div class="pipe-step-actions">
+          <button type="button" class="btn btn-sm btn-primary" data-run-step="6" disabled>▶ Kiểm định OOD &amp; Xuất Top-K</button>
+        </div>
+      </div>
+      <div class="pipe-step-body" id="pipeBody6">
+        <div class="pipe-placeholder">Hoàn tất Bước 5 rồi nhấn <strong>▶ Kiểm định OOD &amp; Xuất Top-K</strong> để hoàn thiện pipeline.</div>
+      </div>
+    </article>
+  </div>
+</section>

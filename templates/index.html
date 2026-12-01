@@ -1,1538 +1,999 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Leaf CBIR — Truy Vấn Ảnh Lá Cây</title>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-    <style>
-        :root {
-            --bg-deep: #080c14;
-            --bg-card: #0d1520;
-            --bg-elevated: #131d2e;
-            --border: #1c2d42;
-            --border-active: #2dd4bf;
-            --accent: #2dd4bf;
-            --accent-dim: #2dd4bf44;
-            --gold: #f59e0b;
-            --rose: #fb7185;
-            --sky: #38bdf8;
-            --violet: #a78bfa;
-            --text: #e0e7ef;
-            --text-dim: #64748b;
-            --text-muted: #3e5068;
-            --font-display: 'DM Serif Display', Georgia, serif;
-            --font-body: 'Space Grotesk', sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
-        }
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: var(--font-body);
-            background: var(--bg-deep);
-            color: var(--text);
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* ─── HEADER ─── */
-        .hero {
-            position: relative;
-            padding: 48px 40px 40px;
-            text-align: center;
-            overflow: hidden;
-        }
-        .hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(ellipse 80% 60% at 50% 0%, #2dd4bf12 0%, transparent 70%),
-                        radial-gradient(ellipse 50% 80% at 80% 20%, #a78bfa08 0%, transparent 60%);
-            pointer-events: none;
-        }
-        .hero h1 {
-            font-family: var(--font-display);
-            font-size: clamp(2rem, 4vw, 3.2rem);
-            color: var(--text);
-            letter-spacing: -0.02em;
-            position: relative;
-        }
-        .hero h1 span { color: var(--accent); }
-        .hero .subtitle {
-            font-size: 0.95rem;
-            color: var(--text-dim);
-            margin-top: 8px;
-            font-weight: 400;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            position: relative;
-        }
-        .hero .db-badge {
-            display: inline-block;
-            margin-top: 14px;
-            padding: 5px 16px;
-            border: 1px solid var(--border);
-            border-radius: 100px;
-            font-size: 0.75rem;
-            color: var(--text-dim);
-            font-family: var(--font-mono);
-            position: relative;
-        }
-        .hero .db-badge b { color: var(--accent); }
-
-        /* ─── LAYOUT ─── */
-        .container { max-width: 1520px; margin: 0 auto; padding: 0 32px 60px; }
-        .main-grid {
-            display: grid;
-            grid-template-columns: 360px 1fr;
-            gap: 28px;
-            align-items: start;
-        }
-
-        /* ─── CARDS ─── */
-        .panel {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 24px;
-            position: relative;
-        }
-        .panel-title {
-            font-family: var(--font-body);
-            font-weight: 600;
-            font-size: 0.82rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--text-dim);
-            margin-bottom: 18px;
-            display: flex; align-items: center; gap: 8px;
-        }
-        .panel-title .dot {
-            width: 6px; height: 6px;
-            border-radius: 50%;
-            background: var(--accent);
-            flex-shrink: 0;
-        }
-
-        /* ─── UPLOAD ZONE ─── */
-        .upload-zone {
-            border: 1.5px dashed var(--border);
-            border-radius: 12px;
-            padding: 36px 16px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            position: relative;
-            overflow: hidden;
-        }
-        .upload-zone::after {
-            content: '';
-            position: absolute; inset: 0;
-            background: radial-gradient(circle at 50% 50%, var(--accent-dim) 0%, transparent 70%);
-            opacity: 0;
-            transition: opacity 0.4s;
-        }
-        .upload-zone:hover { border-color: var(--accent); }
-        .upload-zone:hover::after { opacity: 1; }
-        .upload-zone.has-file { border-color: var(--accent); background: #2dd4bf08; }
-        .upload-icon {
-            font-size: 2.2rem;
-            margin-bottom: 10px;
-            display: block;
-            position: relative; z-index: 1;
-        }
-        .upload-zone p { color: var(--text-dim); font-size: 0.8rem; position: relative; z-index: 1; }
-        .upload-zone p b { color: var(--accent); }
-
-        /* ─── PREVIEW ─── */
-        .preview-wrap {
-            width: 100%; aspect-ratio: 1;
-            border-radius: 12px;
-            overflow: hidden;
-            background: var(--bg-deep);
-            display: none;
-            position: relative;
-        }
-        .preview-wrap.show { display: block; }
-        .preview-wrap img { width: 100%; height: 100%; object-fit: contain; }
-        .preview-reset {
-            position: absolute; top: 8px; right: 8px;
-            background: #000a; backdrop-filter: blur(8px);
-            border: 1px solid var(--border);
-            color: var(--text-dim);
-            width: 28px; height: 28px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer; font-size: 0.8rem;
-            transition: color 0.2s;
-        }
-        .preview-reset:hover { color: var(--rose); }
-
-        /* ─── SAMPLE CHIPS ─── */
-        .sample-section { margin-top: 20px; }
-        .samples-wrap { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
-        .chip {
-            padding: 5px 12px;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            background: transparent;
-            color: var(--text-dim);
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .chip:hover { border-color: var(--accent); color: var(--accent); }
-        .chip.on { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
-
-        /* ─── SEARCH BUTTON ─── */
-        .btn-go {
-            width: 100%; margin-top: 18px;
-            padding: 13px;
-            background: var(--accent);
-            color: var(--bg-deep);
-            border: none; border-radius: 10px;
-            font-family: var(--font-body);
-            font-size: 0.9rem; font-weight: 700;
-            letter-spacing: 0.04em;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            text-transform: uppercase;
-        }
-        .btn-go:hover { transform: translateY(-2px); box-shadow: 0 8px 30px #2dd4bf33; }
-        .btn-go:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
-
-        /* ─── DROPDOWN & CUSTOM WEIGHTS ─── */
-        .mode-select-wrap {
-            margin-top: 18px;
-        }
-        .mode-dropdown {
-            width: 100%;
-            background: var(--bg-deep);
-            color: var(--text);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 9px 12px;
-            font-family: var(--font-body);
-            font-size: 0.82rem;
-            outline: none;
-            cursor: pointer;
-            transition: border-color 0.2s;
-        }
-        .mode-dropdown:focus {
-            border-color: var(--accent);
-        }
-        .mode-dropdown option {
-            background: var(--bg-card);
-            color: var(--text);
-        }
-        .custom-weights-box {
-            display: none;
-            margin-top: 12px;
-            padding: 12px;
-            background: var(--bg-deep);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            animation: fadeUp 0.3s ease;
-        }
-        .slider-row {
-            margin-bottom: 8px;
-        }
-        .slider-row:last-child {
-            margin-bottom: 0;
-        }
-        .slider-label {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.72rem;
-            color: var(--text-dim);
-            margin-bottom: 3px;
-        }
-        .slider-label span:last-child {
-            font-family: var(--font-mono);
-            color: var(--accent);
-            font-weight: 600;
-        }
-        .weight-slider {
-            width: 100%;
-            height: 4px;
-            border-radius: 2px;
-            background: #1e2c3d;
-            outline: none;
-            -webkit-appearance: none;
-        }
-        .weight-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: var(--accent);
-            cursor: pointer;
-        }
-
-
-        /* ─── RESULTS AREA ─── */
-        .results-area { min-height: 300px; }
-
-        .empty-state {
-            text-align: center; padding: 80px 24px;
-            color: var(--text-muted);
-        }
-        .empty-state .big-icon { font-size: 3.5rem; margin-bottom: 16px; filter: grayscale(0.6); }
-        .empty-state p { font-size: 0.9rem; }
-
-        /* spinner */
-        .loader { display: none; text-align: center; padding: 60px; }
-        .loader.on { display: block; }
-        .loader .bar {
-            display: inline-block; width: 4px; height: 24px; margin: 0 3px;
-            background: var(--accent); border-radius: 4px;
-            animation: pulse 1s infinite ease-in-out;
-        }
-        .loader .bar:nth-child(2) { animation-delay: 0.1s; }
-        .loader .bar:nth-child(3) { animation-delay: 0.2s; }
-        .loader .bar:nth-child(4) { animation-delay: 0.3s; }
-        @keyframes pulse {
-            0%, 100% { transform: scaleY(0.4); opacity: 0.4; }
-            50% { transform: scaleY(1); opacity: 1; }
-        }
-
-        /* ─── TOP 5 RESULTS ─── */
-        .top5-strip {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 10px;
-        }
-        .res-card {
-            background: var(--bg-elevated);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            overflow: hidden;
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            cursor: pointer;
-            position: relative;
-        }
-        .res-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 12px 32px #0008; }
-        .res-card::after {
-            content: '👁 So sánh';
-            position: absolute;
-            top: 6px; right: 6px;
-            background: rgba(13, 21, 32, 0.85);
-            backdrop-filter: blur(4px);
-            border: 1px solid var(--border);
-            color: var(--accent);
-            font-size: 0.65rem;
-            padding: 2px 7px;
-            border-radius: 4px;
-            opacity: 0;
-            transition: opacity 0.2s;
-            pointer-events: none;
-            font-family: var(--font-body);
-            font-weight: 600;
-        }
-        .res-card:hover::after { opacity: 1; }
-        .res-card .thumb { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; }
-        .res-card .thumb img { width: 100%; height: 100%; object-fit: cover; }
-        .res-badge {
-            position: absolute; top: 6px; left: 6px;
-            background: var(--accent); color: var(--bg-deep);
-            width: 24px; height: 24px; border-radius: 6px;
-            display: flex; align-items: center; justify-content: center;
-            font-weight: 700; font-size: 0.75rem;
-        }
-        .res-card .meta { padding: 10px 12px; }
-        .res-card .cat { color: var(--accent); font-weight: 600; font-size: 0.8rem; }
-        .res-card .sim { font-family: var(--font-mono); font-size: 1.15rem; font-weight: 700; color: var(--text); margin-top: 2px; }
-        .res-card .breakdown { font-size: 0.65rem; color: var(--text-dim); margin-top: 4px; font-family: var(--font-mono); }
-
-        /* ─── MODAL SO SÁNH ─── */
-        .modal-backdrop {
-            position: fixed; inset: 0;
-            background: rgba(4, 7, 13, 0.85);
-            backdrop-filter: blur(8px);
-            z-index: 1000;
-            display: none;
-            align-items: center; justify-content: center;
-            padding: 24px;
-            opacity: 0; transition: opacity 0.3s ease;
-        }
-        .modal-backdrop.open { display: flex; opacity: 1; }
-        .modal-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            width: 100%; max-width: 1100px; max-height: 90vh;
-            overflow-y: auto;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 40px rgba(45,212,191,0.1);
-            animation: modalSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            position: relative;
-            padding: 28px;
-        }
-        @keyframes modalSlide {
-            from { transform: translateY(24px) scale(0.97); opacity: 0; }
-            to { transform: translateY(0) scale(1); opacity: 1; }
-        }
-        .modal-header {
-            display: flex; justify-content: space-between; align-items: center;
-            padding-bottom: 16px; border-bottom: 1px solid var(--border);
-            margin-bottom: 20px;
-        }
-        .modal-title {
-            font-family: var(--font-display);
-            font-size: 1.4rem; color: var(--text);
-        }
-        .modal-title span { color: var(--accent); }
-        .modal-close {
-            background: var(--bg-elevated);
-            border: 1px solid var(--border);
-            color: var(--text-dim);
-            width: 34px; height: 34px; border-radius: 50%;
-            cursor: pointer; display: flex; align-items: center; justify-content: center;
-            font-size: 1rem; transition: all 0.2s;
-        }
-        .modal-close:hover { color: var(--rose); border-color: var(--rose); }
-
-        .compare-cols {
-            display: grid; grid-template-columns: 1fr auto 1fr;
-            gap: 20px; align-items: stretch; margin-bottom: 24px;
-        }
-        .leaf-col {
-            background: var(--bg-deep);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 16px; text-align: center;
-        }
-        .leaf-col .tag {
-            font-family: var(--font-mono); font-size: 0.72rem;
-            color: var(--text-dim); text-transform: uppercase; margin-bottom: 8px;
-        }
-        .leaf-col .leaf-name {
-            font-size: 1.1rem; font-weight: 700; color: var(--accent);
-            margin-bottom: 12px;
-        }
-        .leaf-col .leaf-img-pair {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
-        }
-        .leaf-col .leaf-img-pair img {
-            width: 100%; aspect-ratio: 1; object-fit: cover;
-            border-radius: 8px; border: 1px solid var(--border);
-        }
-        .leaf-col .img-lbl { font-size: 0.68rem; color: var(--text-dim); margin-top: 4px; }
-        .vs-badge {
-            align-self: center;
-            width: 44px; height: 44px; border-radius: 50%;
-            background: var(--bg-elevated); border: 1px solid var(--border);
-            color: var(--gold); font-weight: 800; font-size: 0.85rem;
-            display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 0 20px rgba(245,158,11,0.15);
-        }
-
-        .compare-table {
-            width: 100%; border-collapse: collapse; font-size: 0.8rem;
-        }
-        .compare-table th {
-            padding: 10px 14px; text-align: left;
-            background: var(--bg-elevated); color: var(--text-dim);
-            font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em;
-            border-bottom: 1px solid var(--border);
-        }
-        .compare-table td {
-            padding: 9px 14px; border-bottom: 1px solid #142030;
-            font-family: var(--font-mono);
-        }
-        .compare-table tr:hover td { background: rgba(255,255,255,0.02); }
-        .compare-table .diff-pill {
-            display: inline-block; padding: 2px 7px; border-radius: 4px;
-            font-size: 0.72rem; font-weight: 600;
-        }
-        .diff-good { background: rgba(45,212,191,0.15); color: var(--accent); }
-        .diff-mid { background: rgba(245,158,11,0.15); color: var(--gold); }
-        .diff-far { background: rgba(251,113,133,0.15); color: var(--rose); }
-
-        .view-btn {
-            background: var(--bg-elevated);
-            border: 1px solid var(--border);
-            color: var(--text-dim);
-            padding: 6px 14px;
-            border-radius: 8px;
-            font-size: 0.78rem;
-            cursor: pointer;
-            font-family: var(--font-mono);
-            font-weight: 600;
-            transition: all 0.2s ease;
-        }
-        .view-btn:hover {
-            color: var(--text);
-            border-color: var(--accent);
-        }
-        .view-btn.active {
-            background: rgba(45, 212, 191, 0.15);
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        .modal-chart-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px;
-        }
-
-
-        /* ─── VISUALIZATION SECTION ─── */
-        .viz-section { margin-top: 28px; }
-        .section-label {
-            font-family: var(--font-display);
-            font-size: 1.3rem;
-            color: var(--text);
-            margin-bottom: 18px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        /* Tabs */
-        .tabs { display: flex; gap: 4px; margin-bottom: 18px; flex-wrap: wrap; }
-        .tab {
-            padding: 8px 18px; border-radius: 8px;
-            border: 1px solid var(--border);
-            background: transparent; color: var(--text-dim);
-            font-family: var(--font-body); font-size: 0.8rem; font-weight: 500;
-            cursor: pointer; transition: all 0.2s;
-        }
-        .tab:hover { border-color: var(--text-dim); color: var(--text); }
-        .tab.active { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
-        .tab-content { display: none; }
-        .tab-content.active { display: block; animation: fadeUp 0.4s ease; }
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-
-        /* Vis image grid */
-        .vis-grid { display: grid; gap: 14px; }
-        .vis-grid.cols-2 { grid-template-columns: 1fr 1fr; }
-        .vis-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
-        .vis-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
-        .vis-item {
-            background: var(--bg-deep);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-        .vis-item img { width: 100%; display: block; }
-        .vis-item .caption {
-            padding: 8px 12px;
-            font-size: 0.72rem;
-            color: var(--text-dim);
-            text-align: center;
-            border-top: 1px solid var(--border);
-        }
-
-        /* Feature table */
-        .feat-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
-        .feat-table th {
-            text-align: left; padding: 6px 10px;
-            color: var(--text-muted); font-weight: 500;
-            border-bottom: 1px solid var(--border);
-            font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em;
-        }
-        .feat-table td {
-            padding: 7px 10px;
-            border-bottom: 1px solid #1a2535;
-            font-family: var(--font-mono); font-size: 0.78rem;
-        }
-        .feat-table tr:hover td { background: #ffffff05; }
-        .feat-label { color: var(--text-dim); }
-        .feat-val { color: var(--text); font-weight: 500; }
-
-        /* Color swatch */
-        .swatch-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-        .swatch-box {
-            width: 48px; height: 48px; border-radius: 10px;
-            border: 2px solid var(--border);
-            flex-shrink: 0;
-        }
-        .swatch-info { font-size: 0.78rem; }
-        .swatch-info .hex { font-family: var(--font-mono); color: var(--text); font-weight: 600; }
-        .swatch-info .desc { color: var(--text-dim); font-size: 0.72rem; margin-top: 2px; }
-
-        /* Chart container */
-        .chart-box {
-            background: var(--bg-deep);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 16px;
-        }
-        .chart-box canvas { max-height: 260px; }
-
-        /* Distance table */
-        .dist-table { width: 100%; border-collapse: collapse; }
-        .dist-table th {
-            text-align: left; padding: 8px 10px;
-            color: var(--text-muted); font-weight: 500; font-size: 0.7rem;
-            text-transform: uppercase; letter-spacing: 0.05em;
-            border-bottom: 1px solid var(--border);
-        }
-        .dist-table td {
-            padding: 8px 10px;
-            font-family: var(--font-mono); font-size: 0.8rem;
-            border-bottom: 1px solid #1a2535;
-        }
-        .dist-table tr:hover td { background: #ffffff05; }
-
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .main-grid { grid-template-columns: 1fr; }
-            .top5-strip { grid-template-columns: repeat(3, 1fr); }
-        }
-        @media (max-width: 640px) {
-            .top5-strip { grid-template-columns: repeat(2, 1fr); }
-            .vis-grid.cols-3, .vis-grid.cols-4 { grid-template-columns: 1fr 1fr; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CBLIR — Hệ CSDL &amp; Tìm kiếm Ảnh Lá Cây</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/views.css') }}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
 </head>
 <body>
-
-<!-- HEADER -->
-<div class="hero">
-    <h1>🍃 Leaf <span>CBIR</span></h1>
-    <p class="subtitle">Content-Based Image Retrieval for Leaf Species</p>
-    <div class="db-badge"><b>1200</b> images · <b>8</b> species · <b>25D</b> feature vectors</div>
-</div>
-
-<div class="container">
-<div class="main-grid">
-
-    <!-- ════ LEFT: INPUT PANEL ════ -->
-    <div class="panel" style="position: sticky; top: 24px;">
-        <div class="panel-title"><span class="dot"></span> Query Input</div>
-
-        <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
-            <span class="upload-icon">⬆</span>
-            <p><b>Click to upload</b> or drag & drop</p>
-            <p style="margin-top: 4px; opacity: 0.7;">JPG / PNG · max 16 MB</p>
-        </div>
-        <input type="file" id="fileInput" accept="image/*" style="display:none">
-
-        <div class="preview-wrap" id="previewWrap">
-            <img id="previewImg" src="" alt="Query">
-            <div class="preview-reset" onclick="resetUpload()" title="Clear">✕</div>
+  <div class="app-shell">
+    <!-- ── LEFT SIDEBAR (240px, --sidebar surface) ── -->
+    <aside class="sidebar" aria-label="Điều hướng chính">
+      <div class="sidebar-top">
+        <div class="brand-block">
+          <div class="brand-mark mono">CB</div>
+          <div class="brand-text">
+            <span class="brand-title">CBLIR Control</span>
+            <span class="brand-subtitle">Nhóm 1 · Lớp 02</span>
+          </div>
         </div>
 
-        <div class="sample-section">
-            <div class="panel-title"><span class="dot" style="background:var(--violet)"></span> Test Samples</div>
-            <div class="samples-wrap" id="samplesWrap">
+        <nav class="nav-section" aria-label="Phân hệ">
+          <div class="nav-label">Vận hành</div>
+          <button type="button" class="nav-btn active" data-view="search">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Truy vấn &amp; Phân tích</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="database">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+            <span>Quản trị CSDL</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="pipeline"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 11l3-4M7 13l3 4M14 7l3 4M14 17l3-4"/></svg><span>Pipeline Debugger</span></button>
+        </nav>
+
+        <nav class="nav-section" aria-label="Báo cáo & Đánh giá">
+          <div class="nav-label">Đánh giá &amp; Thiết kế</div>
+          <button type="button" class="nav-btn" data-view="evaluation">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            <span>Đánh giá &amp; PCA</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="architecture">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            <span>Kiến trúc hệ thống</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="wiki">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            <span>Wiki</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="theme-toggle" id="themeToggleBtn">
+          <span id="themeToggleLabel">Giao diện: Tối (Dark)</span>
+          <span class="mono">Alt+T</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── MAIN WORKSPACE ── -->
+    <main class="workspace">
+      <header class="topbar">
+        <div class="topbar-title-group">
+          <h1 class="topbar-title" id="topbarTitle">Truy vấn ảnh tương đồng (Top-5)</h1>
+          <span class="info-tip tip-left" id="topbarTip" tabindex="0" data-tip="Tìm kiếm theo nội dung (QbE) bằng các bộ đặc trưng chuẩn Báo cáo & kiểm tra loài ngoài CSDL" aria-label="Mô tả màn hình">?</span>
+        </div>
+        <div class="topbar-actions">
+          <div class="loading-bar" id="globalLoading">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="loadingText">Đang trích rút đặc trưng...</span>
+          </div>
+          <span class="badge mono" id="activeEngineBadge">SQLite · {{ stats.total_images }} ảnh</span>
+        </div>
+      </header>
+
+      <div class="workspace-body">
+        <!-- ══════════════ VIEW 1: SEARCH & INTERMEDIATE ANALYSIS ══════════════ -->
+        <section class="view-panel active" id="view-search" aria-label="Truy vấn ảnh tương đồng">
+          <div class="search-setup-grid">
+            <!-- Upload / Preview Column -->
+            <div class="card">
+              <div class="card-header">
+                <div class="title-with-tip">
+                  <div class="card-title">Ảnh lá truy vấn</div>
+                  <span class="info-tip tip-left" tabindex="0" data-tip="Hỗ trợ ảnh lá thuộc 8 loài trong CSDL hoặc ảnh lá loài lạ ngoài CSDL" aria-label="Thông tin thêm">?</span>
+                </div>
+                <span class="badge mono" id="queryFileBadge">Chưa chọn</span>
+              </div>
+
+              <label class="dropzone" id="queryDropzone" for="queryFileInput">
+                <input type="file" id="queryFileInput" accept="image/*" class="sr-only">
+                <img id="queryPreviewImg" class="preview-img hidden" alt="Xem trước ảnh lá truy vấn">
+                <div id="dropzonePlaceholder">
+                  <div class="card-title">Tải lên ảnh lá cây</div>
+                  <div class="dropzone-hint">Kéo thả hoặc nhấn chọn tệp (JPG / PNG)</div>
+                </div>
+              </label>
+
+              <button type="button" class="btn btn-primary" id="runSearchBtn" disabled>
+                Tìm Top-5 tương đồng
+              </button>
+              <div class="status-banner is-error hidden" id="searchErrorBox" role="alert">
+                <div>
+                  <div class="status-banner-title">Không thể thực hiện truy vấn</div>
+                  <div class="status-banner-desc" id="searchErrorText"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Feature & Metric Controls + Test Samples -->
+            <div class="card">
+              <div class="card-header">
+                <div class="title-with-tip">
+                  <div class="card-title">Cấu hình Bộ đặc trưng &amp; Độ đo</div>
+                  <span class="info-tip tip-left" tabindex="0" data-tip="Đồng bộ Bảng 5 & Mục 3.4 Báo cáo: Core 16D, LBP 59D, HOG 1764D, Hue 180D, RGB 96D" aria-label="Thông tin thêm">?</span>
+                </div>
+              </div>
+
+              <div class="config-grid">
+                <div class="field">
+                  <label class="field-label" for="featureSetSelect">
+                    <span>Bộ đặc trưng</span>
+                    <span class="mono" id="featureDimTag">75D</span>
+                  </label>
+                  <select class="select" id="featureSetSelect">
+                    <option value="ext_lbp_75d" selected>Bộ 2A — Core + Uniform LBP (75D)</option>
+                    <option value="core_16d">Bộ 1 — Core Handcrafted (16D)</option>
+                    <option value="ext_hog_1780d">Bộ 2B — Core + HOG (1780D)</option>
+                    <option value="ext_pca_95">Bộ 2C — Full + PCA (95% phương sai)</option>
+                    <option value="hue_hist_180d">Hue Histogram (180D)</option>
+                    <option value="rgb_hist_96d">RGB Histogram (96D)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="metricSelect"><span>Độ đo khoảng cách / tương đồng</span></label>
+                  <select class="select" id="metricSelect">
+                    <option value="cosine" selected>Độ tương đồng Cosine</option>
+                    <option value="euclidean">Khoảng cách Euclidean (L2)</option>
+                    <option value="manhattan">Khoảng cách Manhattan (L1)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="segMethodSelect"><span>Phân đoạn tách nền lá</span></label>
+                  <select class="select" id="segMethodSelect">
+                    <option value="birefnet" selected>BiRefNet_lite</option>
+                    <option value="otsu">Otsu + Saturation + Morphology</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="topKSelect"><span>Số kết quả trả về (Top-K)</span></label>
+                  <select class="select" id="topKSelect">
+                    <option value="5" selected>Top-5</option>
+                    <option value="10">Top-10</option>
+                    <option value="15">Top-15</option>
+                    <option value="20">Top-20</option>
+                  </select>
+                </div>
+
+                <div class="field" id="weightModeWrap">
+                  <label class="field-label" for="weightModeSelect">
+                    <span>Chế độ trọng số khối</span>
+                    <span class="info-tip tip-right" tabindex="0" data-tip="Block L2-Norm chuẩn hóa độ dài mỗi khối về 1.0 trước khi nhân √w_k để khối nhiều chiều (LBP 59D / HOG 1764D) không lấn át Shape 4D" aria-label="Giải thích cân bằng trọng số">?</span>
+                  </label>
+                  <select class="select" id="weightModeSelect">
+                    <option value="balanced" selected>Cân bằng theo khối (Block L2-Norm)</option>
+                    <option value="raw_zscore">Z-Score thuần (Không cân bằng)</option>
+                    <option value="shape_priority">Ưu tiên Hình dạng</option>
+                    <option value="texture_priority">Ưu tiên Kết cấu</option>
+                    <option value="color_priority">Ưu tiên Màu sắc</option>
+                    <option value="custom">Tùy chỉnh Slider</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="weights-box hidden" id="customWeightsBox">
+                <div class="field">
+                  <label class="field-label" for="wShapeRange"><span>Shape (4D)</span><span class="mono" id="wShapeVal">30%</span></label>
+                  <input type="range" class="range-input" id="wShapeRange" min="0" max="100" value="30">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="wTextureRange"><span>GLCM (6D)</span><span class="mono" id="wTextureVal">20%</span></label>
+                  <input type="range" class="range-input" id="wTextureRange" min="0" max="100" value="20">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="wColorRange"><span>Color (6D)</span><span class="mono" id="wColorVal">15%</span></label>
+                  <input type="range" class="range-input" id="wColorRange" min="0" max="100" value="15">
+                </div>
+                <div class="field hidden" id="wLbpField">
+                  <label class="field-label" for="wLbpRange"><span>LBP (59D)</span><span class="mono" id="wLbpVal">35%</span></label>
+                  <input type="range" class="range-input" id="wLbpRange" min="0" max="100" value="35">
+                </div>
+                <div class="field hidden" id="wHogField">
+                  <label class="field-label" for="wHogRange"><span>HOG (1764D)</span><span class="mono" id="wHogVal">40%</span></label>
+                  <input type="range" class="range-input" id="wHogRange" min="0" max="100" value="40">
+                </div>
+              </div>
+
+              <div class="sample-toolbar">
+                <span class="eyebrow">Ảnh kiểm thử độc lập (40 mẫu / 8 loài)</span>
+                <select class="select" id="sampleFilterSelect" style="width: 170px; height: var(--control-height-sm); font-size: var(--text-xs);">
+                  <option value="">Tất cả 8 loài</option>
+                  {% for sp in species %}
+                  <option value="{{ sp.name_en }}">{{ sp.name_vi }} ({{ sp.name_en }})</option>
+                  {% endfor %}
+                </select>
+              </div>
+              <div class="sample-strip" id="sampleStrip">
                 {% for s in samples %}
-                <span class="chip" data-name="{{ s.filename }}" data-cat="{{ s.category }}" onclick="pickSample(this)">{{ s.category }}</span>
+                <button type="button" class="sample-chip" data-sample="{{ s.filename }}" data-cat="{{ s.category }}">
+                  <img src="{{ s.url }}" alt="{{ s.category }}" loading="lazy">
+                  <span>{{ s.category }}</span>
+                </button>
                 {% endfor %}
+              </div>
             </div>
-        </div>
+          </div>
 
-        <div class="mode-select-wrap">
-            <div class="panel-title" style="margin-bottom:8px;"><span class="dot" style="background:var(--accent)"></span> Tiêu chí truy vấn</div>
-            <select class="mode-dropdown" id="searchModeSelect" onchange="onModeChange(this.value)">
-                <option value="balanced" selected>🌿 Cấp 1: Handcrafted 25D (Hình dạng 50% + Gân 30% + Màu 20%)</option>
-                <option value="finetuned_cnn">🔥 Cấp 3: Fine-tuned ResNet-18 (Supervised 512D) [Độ chính xác 100%]</option>
-                <option value="deep_cnn">🧠 Cấp 2: Pretrained ResNet-18 (Zero-shot 512D) [Chính xác 87.5%]</option>
-                <option value="shape_only">📐 Cấp 1: Chỉ theo Hình dạng (Shape 100%)</option>
-                <option value="color_only">🎨 Cấp 1: Chỉ theo Màu sắc (Color 100%)</option>
-                <option value="texture_only">🧬 Cấp 1: Chỉ theo Gân lá (Texture 100%)</option>
-                <option value="shape_texture">📐+🧬 Cấp 1: Hình dạng & Gân lá (Không xét màu)</option>
-                <option value="custom">⚙️ Cấp 1: Tùy chỉnh Slider (Custom Weights)...</option>
-            </select>
+          <!-- Empty State before first search -->
+          <div class="empty-state" id="searchEmptyState">
+            <div class="card-title">Chọn một ảnh mẫu hoặc tải lên ảnh lá cây bất kỳ để bắt đầu truy vấn</div>
+            <div class="card-subtitle">Hệ thống sẽ phân đoạn phiến lá, trích xuất vector đặc trưng, kiểm tra ngưỡng loài ngoài CSDL và xếp hạng Top-5 giảm dần.</div>
+          </div>
 
-            <div class="custom-weights-box" id="customWeightsBox">
-                <div class="slider-row">
-                    <div class="slider-label"><span>📐 Hình dạng (Shape)</span><span id="lblWeightShape">50%</span></div>
-                    <input type="range" class="weight-slider" id="sliderShape" min="0" max="100" value="50" oninput="updateSliders()">
+          <!-- Results Container -->
+          <div class="hidden" id="searchResultsSection" style="display: flex; flex-direction: column; gap: var(--space-5);">
+            <!-- OOD Assessment Banner -->
+            <div class="status-banner" id="oodBanner">
+              <div>
+                <div class="status-banner-title" id="oodTitle">—</div>
+                <div class="status-banner-desc" id="oodDesc">—</div>
+              </div>
+              <div class="status-banner-metrics">
+                <div class="kpi-inline">
+                  <span class="kpi-inline-label">Khoảng cách Min</span>
+                  <span class="kpi-inline-val" id="oodDistVal">—</span>
                 </div>
-                <div class="slider-row">
-                    <div class="slider-label"><span>🧬 Gân lá (Texture)</span><span id="lblWeightTexture">30%</span></div>
-                    <input type="range" class="weight-slider" id="sliderTexture" min="0" max="100" value="30" oninput="updateSliders()">
+                <div class="kpi-inline">
+                  <span class="kpi-inline-label">Ngưỡng P95 DB</span>
+                  <span class="kpi-inline-val" id="oodThreshVal">—</span>
                 </div>
-                <div class="slider-row">
-                    <div class="slider-label"><span>🎨 Màu sắc (Color)</span><span id="lblWeightColor">20%</span></div>
-                    <input type="range" class="weight-slider" id="sliderColor" min="0" max="100" value="20" oninput="updateSliders()">
+                <div class="kpi-inline">
+                  <span class="kpi-inline-label">Đồng thuận Top-5</span>
+                  <span class="kpi-inline-val" id="oodConsensusVal">—</span>
                 </div>
-            </div>
-        </div>
-
-        <button class="btn-go" id="btnGo" onclick="doSearch()" disabled>Search Similar Leaves</button>
-    </div>
-
-
-    <!-- ════ RIGHT: RESULTS ════ -->
-    <div class="results-area">
-
-        <div id="emptyState" class="empty-state">
-            <div class="big-icon">🌿</div>
-            <p>Upload a leaf image or pick a test sample to begin</p>
-        </div>
-
-        <div class="loader" id="loader">
-            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
-            <p style="margin-top: 16px; color: var(--text-dim); font-size: 0.85rem;">Extracting features & searching…</p>
-        </div>
-
-        <div id="resultsWrap" style="display:none;">
-
-            <!-- TOP 5 -->
-            <div class="panel">
-                <div class="panel-title" style="justify-content:space-between;">
-                    <div style="display:flex; align-items:center; gap:8px;">
-                        <span class="dot" style="background:var(--gold)"></span> Top 5 Most Similar
-                    </div>
-                    <span id="activeCriteriaBadge" style="font-size:0.68rem; padding:3px 10px; border-radius:100px; border:1px solid var(--border); color:var(--accent); font-family:var(--font-mono); font-weight:normal; text-transform:none;">Tiêu chí: Tổng hợp</span>
+                <div class="kpi-inline">
+                  <span class="kpi-inline-label">Tách nền dùng</span>
+                  <span class="kpi-inline-val" id="segUsedVal">—</span>
                 </div>
-                <div class="top5-strip" id="top5Grid"></div>
+              </div>
             </div>
 
-
-            <!-- VISUALIZATION TABS -->
-            <div class="viz-section">
-                <div class="section-label">Feature Analysis & Visualization</div>
-
-                <div class="tabs" id="tabBar">
-                    <div class="tab active" data-tab="segmentation" onclick="switchTab('segmentation', this)">Segmentation</div>
-                    <div class="tab" data-tab="shape" onclick="switchTab('shape', this)">Shape</div>
-                    <div class="tab" data-tab="color" onclick="switchTab('color', this)">Color</div>
-                    <div class="tab" data-tab="texture" onclick="switchTab('texture', this)">Texture</div>
-                    <div class="tab" data-tab="descriptors" onclick="switchTab('descriptors', this)">🧬 HOG & DAISY</div>
-                    <div class="tab" data-tab="radar" onclick="switchTab('radar', this)">Radar</div>
-                    <div class="tab" data-tab="distances" onclick="switchTab('distances', this)">Distances</div>
-                    <div class="tab" data-tab="clustering" onclick="switchTab('clustering', this)">🧠 K-Means & PCA</div>
+            <!-- Top-K Strip -->
+            <div class="card">
+              <div class="card-header">
+                <div class="title-with-tip">
+                  <div class="card-title" id="topKTitle">Top-5 ảnh lá giống nhất</div>
+                  <span class="info-tip tip-left" tabindex="0" data-tip="Xếp thứ tự giảm dần độ tương đồng. Nhấn vào bất kỳ ảnh nào để mở đối chiếu Side-by-Side (hình học, HOG, radar và độ lệch 16 chiều)" aria-label="Thông tin thêm">?</span>
                 </div>
-
-                <!-- TAB: Segmentation -->
-                <div class="tab-content active" id="tc-segmentation">
-                    <div class="vis-grid cols-4" id="segGrid"></div>
-                </div>
-
-                <!-- TAB: Shape -->
-                <div class="tab-content" id="tc-shape">
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-                        <div class="vis-item" id="shapeImgWrap"></div>
-                        <div class="panel" style="padding: 16px;">
-                            <div class="panel-title"><span class="dot" style="background:var(--sky)"></span> Shape Descriptors (11D)</div>
-                            <table class="feat-table" id="shapeTable"></table>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TAB: Color -->
-                <div class="tab-content" id="tc-color">
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-                        <div>
-                            <div class="panel" style="padding: 16px; margin-bottom: 14px;">
-                                <div class="panel-title"><span class="dot" style="background:var(--rose)"></span> Color Summary</div>
-                                <div class="swatch-row" id="swatchRow"></div>
-                                <table class="feat-table" id="colorTable"></table>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="chart-box" style="margin-bottom: 14px;">
-                                <canvas id="histHueChart"></canvas>
-                            </div>
-                            <div class="chart-box">
-                                <canvas id="histSVChart"></canvas>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TAB: Texture -->
-                <div class="tab-content" id="tc-texture">
-                    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
-                        <div class="vis-item" id="edgeImgWrap"></div>
-                        <div class="vis-item" id="glcmImgWrap"></div>
-                        <div class="panel" style="padding: 16px;">
-                            <div class="panel-title"><span class="dot" style="background:var(--violet)"></span> GLCM Texture (8D)</div>
-                            <table class="feat-table" id="textureTable"></table>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TAB: Edge & Local Descriptors (HOG & DAISY) -->
-                <div class="tab-content" id="tc-descriptors">
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-                        <!-- HOG Column -->
-                        <div class="panel" style="padding: 16px;">
-                            <div class="panel-title" style="justify-content:space-between;">
-                                <div style="display:flex; align-items:center; gap:8px;">
-                                    <span class="dot" style="background:#f59e0b"></span> Histogram of Oriented Gradients (HOG)
-                                </div>
-                                <span style="font-family:var(--font-mono); font-size:0.75rem; color:#f59e0b; background:rgba(245,158,11,0.12); padding:2px 8px; border-radius:4px;">Mục 3.3.4 (1764D)</span>
-                            </div>
-                            <div class="vis-item" id="hogImgWrap" style="margin-bottom:12px;"></div>
-                            <table class="feat-table" id="hogTable"></table>
-                            <div style="font-size:0.75rem; color:var(--text-dim); margin-top:10px; line-height:1.5; background:var(--bg-deep); padding:10px; border-radius:8px; border:1px solid var(--border);">
-                                💡 <b>Nguyên lý HOG:</b> Thuật toán tính độ lớn và hướng vi sai đạo hàm cục bộ $(I_x, I_y)$, lượng tử hóa vào 9 bin góc [$0^\circ, 180^\circ$] trong các cell $8\times 8$ px và chuẩn hóa khối $2\times 2$ cells ($L2\text{-Hys}$). Bắt trọn mép viền răng cưa và hệ thống gân lá.
-                            </div>
-                        </div>
-
-                        <!-- DAISY Column -->
-                        <div class="panel" style="padding: 16px;">
-                            <div class="panel-title" style="justify-content:space-between;">
-                                <div style="display:flex; align-items:center; gap:8px;">
-                                    <span class="dot" style="background:#ec4899"></span> Dense DAISY Local Descriptor
-                                </div>
-                                <span style="font-family:var(--font-mono); font-size:0.75rem; color:#ec4899; background:rgba(236,72,153,0.12); padding:2px 8px; border-radius:4px;">Mục 3.3.5 (104D)</span>
-                            </div>
-                            <div class="vis-item" id="daisyImgWrap" style="margin-bottom:12px;"></div>
-                            <table class="feat-table" id="daisyTable"></table>
-                            <div style="font-size:0.75rem; color:var(--text-dim); margin-top:10px; line-height:1.5; background:var(--bg-deep); padding:10px; border-radius:8px; border:1px solid var(--border);">
-                                💡 <b>Nguyên lý DAISY:</b> Cấu trúc hình hoa cúc đối xứng đồng tâm với các vòng bán kính tăng dần, làm mịn cục bộ bằng hàm nhân Gaussian kết hợp biểu đồ gradient đa hướng. Mang tính bất biến cao với xoay, co giãn và biến dạng phi tuyến.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TAB: Radar -->
-                <div class="tab-content" id="tc-radar">
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-                        <div class="chart-box">
-                            <canvas id="radarChart"></canvas>
-                        </div>
-                        <div class="panel" style="padding: 16px;">
-                            <div class="panel-title"><span class="dot" style="background:var(--accent)"></span> Feature Vector (25D)</div>
-                            <div class="chart-box"><canvas id="vectorBarChart"></canvas></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TAB: Distances -->
-                <div class="tab-content" id="tc-distances">
-                    <div class="panel" style="padding: 16px;">
-                        <div class="panel-title"><span class="dot" style="background:var(--gold)"></span> Distance Breakdown — Query vs Top 5</div>
-                        <table class="dist-table" id="distTable">
-                            <thead>
-                                <tr><th>#</th><th>Species</th><th>Similarity</th><th>D(Shape)</th><th>D(Texture)</th><th>D(Color)</th><th>D(Total)</th></tr>
-                            </thead>
-                            <tbody></tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- TAB: Clustering & PCA Evaluation -->
-                <div class="tab-content" id="tc-clustering">
-                    <div style="margin-bottom:16px; padding:16px 20px; background:var(--bg-card); border:1px solid var(--border); border-radius:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-                        <div>
-                            <div style="color:#2dd4bf; font-weight:700; font-size:1.05rem;">🧠 Đối chứng 3 Cấp độ: Handcrafted (25D) vs Pretrained ResNet-18 vs Fine-tuned ResNet-18 (512D)</div>
-                            <div style="color:var(--text-dim); font-size:0.8rem; margin-top:5px;">
-                                Đạt đỉnh cao: Retrieval Precision@5 đạt <b>100.0%</b> (mAP 100%), K-Means Purity đạt <b>99.92%</b> (ARI: 0.998), Val Acc đạt <b>99.58%</b>.
-                            </div>
-                        </div>
-                        <div style="display:flex; gap:10px;">
-                            <a href="/visualization/09_pca_3d_interactive.html" target="_blank" style="padding:8px 16px; background:#0f766e; border:1px solid #2dd4bf; color:#ffffff; border-radius:8px; font-size:0.8rem; text-decoration:none; font-family:var(--font-mono); font-weight:700; display:inline-flex; align-items:center; gap:6px;">
-                                🌌 Mở PCA 3D Tương tác (Xoay 360°) ↗
-                            </a>
-                            <a href="/visualization/README_VISUALIZATION.md" target="_blank" style="padding:8px 14px; background:var(--bg-deep); border:1px solid var(--border); color:var(--text-dim); border-radius:8px; font-size:0.8rem; text-decoration:none; font-family:var(--font-mono); font-weight:600;">
-                                Báo cáo MD ↗
-                            </a>
-                        </div>
-                    </div>
-
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-                        <div class="vis-item">
-                            <img src="/visualization/08_benchmark_3_levels_comparison.png" alt="Benchmark 3 Levels Comparison" style="cursor:pointer;" onclick="window.open('/visualization/08_benchmark_3_levels_comparison.png')">
-                            <div class="caption">1) Biểu đồ đối chứng 3 Cấp độ (Handcrafted vs Pretrained vs Fine-tuned)</div>
-                        </div>
-                        <div class="vis-item">
-                            <img src="/visualization/09_pca_3d_view.png" alt="PCA 3D Feature Space" style="cursor:pointer;" onclick="window.open('/visualization/09_pca_3d_view.png')">
-                            <div class="caption">2) Không gian PCA 3D: Pretrained (tản mác) vs Fine-tuned (gom 8 cụm độc lập)</div>
-                        </div>
-                        <div class="vis-item">
-                            <img src="/visualization/07_training_curves.png" alt="Training Curves" style="cursor:pointer;" onclick="window.open('/visualization/07_training_curves.png')">
-                            <div class="caption">3) Tiến trình huấn luyện Fine-tuned ResNet-18 (Loss giảm & Val Acc đạt 99.58%)</div>
-                        </div>
-                        <div class="vis-item">
-                            <img src="/visualization/10_confusion_matrix_finetuned.png" alt="Validation Confusion Matrix" style="cursor:pointer;" onclick="window.open('/visualization/10_confusion_matrix_finetuned.png')">
-                            <div class="caption">4) Ma trận nhầm lẫn phân loại 8 loài trên tập Validation (239/240 ảnh đúng)</div>
-                        </div>
-                        <div class="vis-item">
-                            <img src="/visualization/01_pca_2d_ground_truth_vs_kmeans.png" alt="PCA 2D Ground Truth vs KMeans" style="cursor:pointer;" onclick="window.open('/visualization/01_pca_2d_ground_truth_vs_kmeans.png')">
-                            <div class="caption">5) Không gian PCA 2D: Nhãn thật (Ground Truth) vs Cụm K-Means</div>
-                        </div>
-                        <div class="vis-item">
-                            <img src="/visualization/03_kmeans_confusion_purity_heatmap.png" alt="K-Means Confusion Heatmap" style="cursor:pointer;" onclick="window.open('/visualization/03_kmeans_confusion_purity_heatmap.png')">
-                            <div class="caption">6) Ma trận phân bố các loài trong từng cụm K-Means</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-</div>
-</div>
-
-<!-- ════ MODAL SO SÁNH CHI TIẾT 2 LÁ ════ -->
-<div class="modal-backdrop" id="compareModal" onclick="if(event.target===this) closeCompareModal()">
-    <div class="modal-box">
-        <div class="modal-header">
-            <div class="modal-title">⚔️ So Sánh Chi Tiết <span>Đối Sánh Đặc Trưng Lá</span></div>
-            <button class="modal-close" onclick="closeCompareModal()">✕</button>
-        </div>
-
-        <div id="modalLoading" style="display:none; text-align:center; padding:40px;">
-            <div class="loader on">
-                <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
-            </div>
-            <p style="color:var(--text-dim); margin-top:14px; font-size:0.85rem;">Đang trích xuất và đối chiếu đặc trưng...</p>
-        </div>
-
-        <div id="modalContent" style="display:none;">
-            <!-- Bộ chuyển chế độ quan sát overlay giữa 2 lá -->
-            <div style="display:flex; justify-content:center; align-items:center; gap:10px; margin-bottom:18px; flex-wrap:wrap;">
-                <span style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; font-family:var(--font-mono); font-weight:600;">Chế độ quan sát đối đầu:</span>
-                <button type="button" class="view-btn active" id="btnViewShape" onclick="switchCompareView('shape')">📐 Khung Hình Học</button>
-                <button type="button" class="view-btn" id="btnViewHog" onclick="switchCompareView('hog')">🔥 Gradient HOG (1764D)</button>
-                <button type="button" class="view-btn" id="btnViewDaisy" onclick="switchCompareView('daisy')">🌸 Cấu Trúc DAISY (104D)</button>
+                <span class="badge mono" id="activeConfigBadge">—</span>
+              </div>
+              <div class="top5-grid" id="top5Grid"></div>
             </div>
 
-            <!-- Hai lá đối đầu -->
-            <div class="compare-cols">
-                <!-- Query Leaf -->
-                <div class="leaf-col">
-                    <div class="tag">Lá truy vấn (Input Query)</div>
-                    <div class="leaf-name" id="modalQueryName">Query Leaf</div>
-                    <div class="leaf-img-pair">
-                        <div>
-                            <img id="modalQueryImg" src="" alt="Query original">
-                            <div class="img-lbl">Ảnh gốc</div>
-                        </div>
-                        <div>
-                            <img id="modalQueryShape" src="" alt="Query shape overlay">
-                            <div class="img-lbl" id="modalQueryOverlayLbl">Khung hình học</div>
-                        </div>
-                    </div>
-                    <div class="swatch-row" style="justify-content:center; margin-bottom:0;">
-                        <div class="swatch-box" id="modalQuerySwatch" style="width:28px; height:28px;"></div>
-                        <div class="swatch-info" style="text-align:left;">
-                            <div class="hex" id="modalQueryHex">#000000</div>
-                            <div class="desc">Màu đại diện</div>
-                        </div>
-                    </div>
+            <!-- Intermediate Pipeline Visualization Tabs (Yêu cầu 4b) -->
+            <div class="card">
+              <div class="card-header">
+                <div class="title-with-tip">
+                  <div class="card-title">Kết quả trung gian quá trình truy vấn</div>
+                  <span class="info-tip tip-left" tabindex="0" data-tip="Kiểm tra trực quan từ tách nền, đặc trưng Hình dạng/Màu sắc/Kết cấu đến bảng tính độ tương đồng" aria-label="Thông tin thêm">?</span>
                 </div>
+              </div>
 
-                <!-- VS Badge -->
-                <div class="vs-badge">VS</div>
+              <div class="tabs" id="interTabs" role="tablist">
+                <button type="button" class="tab-btn active" data-tab="seg">1. Segmentation</button>
+                <button type="button" class="tab-btn" data-tab="shape">2. Shape &amp; HOG</button>
+                <button type="button" class="tab-btn" data-tab="color">3. Color (HSV &amp; RGB)</button>
+                <button type="button" class="tab-btn" data-tab="texture">4. Texture (GLCM &amp; LBP)</button>
+                <button type="button" class="tab-btn" data-tab="vector">5. Vector 16D &amp; Z-Score</button>
+                <button type="button" class="tab-btn" data-tab="distances">6. Similarity &amp; Distances</button>
+              </div>
 
-                <!-- Match Leaf -->
-                <div class="leaf-col">
-                    <div class="tag" id="modalMatchRank">Hạng #1 trong CSDL</div>
-                    <div class="leaf-name" id="modalMatchName">Matched Leaf</div>
-                    <div class="leaf-img-pair">
-                        <div>
-                            <img id="modalMatchImg" src="" alt="Match original">
-                            <div class="img-lbl">Ảnh gốc CSDL</div>
-                        </div>
-                        <div>
-                            <img id="modalMatchShape" src="" alt="Match shape overlay">
-                            <div class="img-lbl" id="modalMatchOverlayLbl">Khung hình học</div>
-                        </div>
+              <!-- Tab 1: Segmentation -->
+              <div class="tab-pane active" id="pane-seg">
+                <div class="vis-grid-4" id="segVisualsGrid"></div>
+              </div>
+
+              <!-- Tab 2: Shape 4D + HOG -->
+              <div class="tab-pane" id="pane-shape">
+                <div class="vis-grid-3">
+                  <div class="vis-frame" id="shapeOverlayFrame"></div>
+                  <div class="vis-frame" id="hogOverlayFrame"></div>
+                  <div class="card card-muted">
+                    <div class="card-title">Hình thái học (4D) &amp; HOG (1764D)</div>
+                    <div class="table-scroll">
+                      <table class="data-table" id="shapeMetricsTable"></table>
                     </div>
-                    <div class="swatch-row" style="justify-content:center; margin-bottom:0;">
-                        <div class="swatch-box" id="modalMatchSwatch" style="width:28px; height:28px;"></div>
-                        <div class="swatch-info" style="text-align:left;">
-                            <div class="hex" id="modalMatchHex">#000000</div>
-                            <div class="desc">Màu đại diện</div>
-                        </div>
-                    </div>
+                  </div>
                 </div>
+              </div>
+
+              <!-- Tab 3: Color HSV + RGB -->
+              <div class="tab-pane" id="pane-color">
+                <div class="vis-grid-2">
+                  <div style="display:flex; flex-direction:column; gap: var(--space-3);">
+                    <div class="swatch-box" id="colorSwatchBox"></div>
+                    <div class="vis-frame" id="hueHeatmapFrame"></div>
+                    <div class="table-scroll">
+                      <table class="data-table" id="colorMomentsTable"></table>
+                    </div>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap: var(--space-4);">
+                    <div class="card card-muted">
+                      <div class="card-title">Hue Histogram (180 bins — không gian HSV)</div>
+                      <div class="chart-wrap"><canvas id="hueHistChart"></canvas></div>
+                    </div>
+                    <div class="card card-muted">
+                      <div class="card-title">RGB Histogram (32 bins × 3 kênh)</div>
+                      <div class="chart-wrap"><canvas id="rgbHistChart"></canvas></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 4: Texture GLCM + LBP -->
+              <div class="tab-pane" id="pane-texture">
+                <div class="vis-grid-3">
+                  <div class="vis-frame" id="glcmHeatmapFrame"></div>
+                  <div class="vis-frame" id="lbpMapFrame"></div>
+                  <div class="card card-muted">
+                    <div class="card-title">Chỉ số GLCM (6D) &amp; Uniform LBP (59D)</div>
+                    <div class="table-scroll">
+                      <table class="data-table" id="textureMetricsTable"></table>
+                    </div>
+                  </div>
+                </div>
+                <div class="card card-muted">
+                  <div class="card-title">Phân bố Uniform LBP Histogram (59 bins, P=8, R=1)</div>
+                  <div class="chart-wrap"><canvas id="lbpHistChart"></canvas></div>
+                </div>
+              </div>
+
+              <!-- Tab 5: Core 16D Vector + Z-Score + Radar -->
+              <div class="tab-pane" id="pane-vector">
+                <div class="vis-grid-2">
+                  <div class="table-scroll">
+                    <table class="data-table" id="coreVectorTable"></table>
+                  </div>
+                  <div class="card card-muted">
+                    <div class="card-title">Hồ sơ hình thái Radar (7 chỉ số cốt lõi)</div>
+                    <div class="chart-wrap-lg"><canvas id="queryRadarChart"></canvas></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 6: Similarity Computation Table -->
+              <div class="tab-pane" id="pane-distances">
+                <div class="card card-muted" id="weightDistCard"></div>
+                <div class="table-scroll">
+                  <table class="data-table" id="distanceBreakdownTable"></table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════════ VIEW 2: DATABASE MANAGER (Yêu cầu 3) ══════════════ -->
+        <section class="view-panel" id="view-database" aria-label="Quản trị cơ sở dữ liệu">
+          <div class="kpi-grid-4">
+            <div class="kpi-card">
+              <div class="title-with-tip">
+                <span class="eyebrow">SQLite</span>
+                <span class="info-tip tip-left" tabindex="0" data-tip="Đồng bộ ảnh 256×256, mặt nạ nhị phân và toàn bộ vector đặc trưng" aria-label="Thông tin thêm">?</span>
+              </div>
+              <span class="kpi-value" id="dbStatTotal">{{ stats.total_images }} ảnh</span>
+            </div>
+            <div class="kpi-card">
+              <div class="title-with-tip">
+                <span class="eyebrow">Số loài</span>
+                <span class="info-tip" id="dbStatIRTip" tabindex="0" data-tip="Hệ số cân bằng IR = {{ stats.imbalance_ratio }} (phân bố đều giữa các loài)" aria-label="Thông tin thêm">?</span>
+              </div>
+              <span class="kpi-value" id="dbStatSpecies">{{ stats.total_species }} loài</span>
+            </div>
+            <div class="kpi-card">
+              <div class="title-with-tip">
+                <span class="eyebrow">Vector lưu trữ</span>
+                <span class="info-tip" tabindex="0" data-tip="Core 16D · Uniform LBP 59D · HOG 1764D · Hue 180D · RGB 96D" aria-label="Thông tin thêm">?</span>
+              </div>
+              <span class="kpi-value">5 loại</span>
+            </div>
+            <div class="kpi-card">
+              <div class="title-with-tip">
+                <span class="eyebrow">Chuẩn ảnh</span>
+                <span class="info-tip tip-right" tabindex="0" data-tip="Định dạng JPEG RGB 24-bit · Góc chụp thẳng 90° từ trên xuống" aria-label="Thông tin thêm">?</span>
+              </div>
+              <span class="kpi-value">256×256</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="toolbar-row">
+              <div class="toolbar-filters">
+                <input type="search" class="input" id="dbSearchInput" placeholder="Tìm theo Leaf_ID hoặc tên loài..." style="width: 240px;">
+                <select class="select" id="dbSpeciesFilter" style="width: 200px;">
+                  <option value="">Tất cả 8 loài</option>
+                  {% for sp in species %}
+                  <option value="{{ sp.code }}">{{ sp.code }} — {{ sp.name_vi }} ({{ sp.name_en }})</option>
+                  {% endfor %}
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary" id="openAddLeafBtn">+ Thêm ảnh lá vào CSDL</button>
             </div>
 
-            <!-- Radar chart so sánh hai lá -->
-            <div class="modal-chart-grid">
-                <div class="chart-box">
-                    <canvas id="compareRadarChart"></canvas>
-                </div>
-                <div class="panel" style="padding:16px;">
-                    <div class="panel-title"><span class="dot" style="background:var(--gold)"></span> Tóm tắt mức độ tương đồng</div>
-                    <div style="display:flex; justify-content:space-around; text-align:center; padding:18px 0; border-bottom:1px solid var(--border);">
-                        <div>
-                            <div style="color:var(--text-dim); font-size:0.75rem; text-transform:uppercase;">Tổng tương đồng</div>
-                            <div style="font-family:var(--font-mono); font-size:1.6rem; font-weight:700; color:var(--accent);" id="modalSimPct">0%</div>
-                        </div>
-                        <div>
-                            <div style="color:var(--text-dim); font-size:0.75rem; text-transform:uppercase;">Khoảng cách tổng</div>
-                            <div style="font-family:var(--font-mono); font-size:1.6rem; font-weight:700; color:var(--gold);" id="modalTotalDist">0.000</div>
-                        </div>
-                    </div>
-                    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; padding-top:14px; text-align:center;">
-                        <div style="background:var(--bg-deep); padding:10px; border-radius:8px; border:1px solid var(--border);">
-                            <div style="font-size:0.68rem; color:var(--text-dim);">D(Shape)</div>
-                            <div style="font-family:var(--font-mono); font-weight:600; color:var(--sky); font-size:0.95rem;" id="modalDistShape">0.0</div>
-                        </div>
-                        <div style="background:var(--bg-deep); padding:10px; border-radius:8px; border:1px solid var(--border);">
-                            <div style="font-size:0.68rem; color:var(--text-dim);">D(Texture)</div>
-                            <div style="font-family:var(--font-mono); font-weight:600; color:var(--violet); font-size:0.95rem;" id="modalDistTexture">0.0</div>
-                        </div>
-                        <div style="background:var(--bg-deep); padding:10px; border-radius:8px; border:1px solid var(--border);">
-                            <div style="font-size:0.68rem; color:var(--text-dim);">D(Color)</div>
-                            <div style="font-family:var(--font-mono); font-weight:600; color:var(--rose); font-size:0.95rem;" id="modalDistColor">0.0</div>
-                        </div>
-                    </div>
-                </div>
+            <div class="status-banner hidden" id="dbFeedbackBanner">
+              <div class="status-banner-title" id="dbFeedbackText"></div>
             </div>
 
-            <!-- Bảng so sánh từng chỉ số -->
-            <div class="panel" style="margin-top:20px; padding:16px;">
-                <div class="panel-title"><span class="dot" style="background:var(--accent)"></span> Bảng đối chiếu 25 chỉ số đặc trưng</div>
-                <table class="compare-table" id="compareFeaturesTable">
-                    <thead>
-                        <tr>
-                            <th>Nhóm / Thuộc tính</th>
-                            <th>Lá truy vấn (Query)</th>
-                            <th>Lá so khớp (Match)</th>
-                            <th>Chênh lệch tuyệt đối (|Δ|)</th>
-                            <th>Đánh giá</th>
-                        </tr>
-                    </thead>
-                    <tbody></tbody>
+            <div class="table-scroll">
+              <table class="data-table" id="dbLeavesTable">
+                <thead>
+                  <tr>
+                    <th>Ảnh</th>
+                    <th class="sortable sorted" data-sort="leaf_id" aria-sort="ascending">Leaf_ID <span class="sort-arrow" aria-hidden="true">↑</span></th>
+                    <th class="sortable" data-sort="species_code" aria-sort="none">Loài cây <span class="sort-arrow" aria-hidden="true"></span></th>
+                    <th class="num sortable" data-sort="circularity" aria-sort="none">Circularity <span class="sort-arrow" aria-hidden="true"></span></th>
+                    <th class="num sortable" data-sort="solidity" aria-sort="none">Solidity <span class="sort-arrow" aria-hidden="true"></span></th>
+                    <th class="num sortable" data-sort="aspect_ratio" aria-sort="none">Aspect Ratio <span class="sort-arrow" aria-hidden="true"></span></th>
+                    <th class="num sortable" data-sort="color_h_mean" aria-sort="none">Hue Mean <span class="sort-arrow" aria-hidden="true"></span></th>
+                    <th class="num sortable" data-sort="glcm_contrast" aria-sort="none">GLCM Contrast <span class="sort-arrow" aria-hidden="true"></span></th>
+                    <th class="num">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="dbLeavesBody"></tbody>
+              </table>
+            </div>
+
+            <div class="pagination-row">
+              <span class="card-subtitle mono" id="dbPageInfo">—</span>
+              <div class="row-actions">
+                <button type="button" class="btn btn-sm" id="dbPrevBtn">Trước</button>
+                <button type="button" class="btn btn-sm" id="dbNextBtn">Sau</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════════ VIEW 3: EVALUATION & PCA (Yêu cầu 4c) ══════════════ -->
+        <section class="view-panel" id="view-evaluation" aria-label="Đánh giá kết quả và PCA">
+          <div class="card">
+            <div class="card-header">
+              <div class="title-with-tip">
+                <div class="card-title">Đối sánh Bộ đặc trưng &amp; Độ đo (Precision@K, mAP@5)</div>
+                <span class="info-tip tip-left" id="evalSummaryTip" tabindex="0" data-tip="Đánh giá trên 40 ảnh kiểm thử độc lập (8 loài × 5 ảnh)" aria-label="Thông tin thêm">?</span>
+              </div>
+              <span class="badge badge-done mono" id="evalBestBadge">—</span>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table" id="evalBenchmarkTable">
+                <thead>
+                  <tr>
+                    <th>Bộ đặc trưng</th>
+                    <th>Độ đo khoảng cách</th>
+                    <th class="num">Precision@1</th>
+                    <th class="num">Precision@3</th>
+                    <th class="num">Precision@5</th>
+                    <th class="num">mAP@5</th>
+                  </tr>
+                </thead>
+                <tbody id="evalBenchmarkBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="vis-grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div class="title-with-tip">
+                  <div class="card-title">Không gian PCA 2D (PC1 vs PC2)</div>
+                  <span class="info-tip tip-left" tabindex="0" data-tip="Chiếu giảm chiều từ Bộ 2A (75D) cho toàn bộ CSDL và đánh dấu vị trí ảnh truy vấn gần nhất" aria-label="Thông tin thêm">?</span>
+                </div>
+              </div>
+              <div class="chart-wrap-lg"><canvas id="pcaScatterChart"></canvas></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="title-with-tip">
+                  <div class="card-title">Phương sai giải thích PCA</div>
+                  <span class="info-tip tip-right" id="pca95Tip" tabindex="0" data-tip="Tỷ lệ phương sai từng thành phần chính và đường tích lũy" aria-label="Thông tin thêm">?</span>
+                </div>
+              </div>
+              <div class="chart-wrap-lg"><canvas id="pcaEvrChart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="title-with-tip">
+                <div class="card-title">Thống kê hình thái trung bình 8 loài</div>
+                <span class="info-tip tip-left" tabindex="0" data-tip="Tính trực tiếp từ SQLite (leaf_features JOIN species)" aria-label="Thông tin thêm">?</span>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table" id="speciesStatsTable"></table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════════ VIEW 4: SYSTEM ARCHITECTURE (Yêu cầu 4a & 2) ══════════════ -->
+        <section class="view-panel" id="view-architecture" aria-label="Kiến trúc hệ thống">
+          <div class="card">
+            <div class="card-header">
+              <div class="title-with-tip">
+                <div class="card-title">Sơ đồ khối Hệ thống CBLIR (Yêu cầu 4a)</div>
+                <span class="info-tip tip-left" tabindex="0" data-tip="Luồng dữ liệu xuyên suốt từ chuẩn hóa 256×256, tách nền, trích rút đặc trưng, lưu SQLite đến truy vấn Top-5" aria-label="Thông tin thêm">?</span>
+              </div>
+            </div>
+            <div class="arch-pipeline">
+              <div class="arch-node">
+                <span class="badge mono">Khối 1</span>
+                <div class="card-title">Tiền xử lý &amp; Chuẩn hóa</div>
+                <div class="card-subtitle">Đưa ảnh lá về chuẩn 256×256 px, bảo toàn tỷ lệ khung hình bằng đệm nền trung vị.</div>
+                <div class="arch-io">
+                  <span><strong>Vào:</strong> Ảnh lá thô (JPG/PNG)</span>
+                  <span><strong>Ra:</strong> Ảnh chuẩn RGB 256×256</span>
+                </div>
+              </div>
+              <div class="arch-node">
+                <span class="badge badge-running mono">Khối 2</span>
+                <div class="card-title">Phân đoạn phiến lá</div>
+                <div class="card-subtitle">Tách nền bằng BiRefNet_lite (mặc định) hoặc Otsu + Morphology (tùy chọn / fallback).</div>
+                <div class="arch-io">
+                  <span><strong>Vào:</strong> Ảnh 256×256</span>
+                  <span><strong>Ra:</strong> Binary Mask + Contour</span>
+                </div>
+              </div>
+              <div class="arch-node">
+                <span class="badge badge-review mono">Khối 3</span>
+                <div class="card-title">Trích rút Đặc trưng</div>
+                <div class="card-subtitle">Tính 3 nhóm đặc trưng: Màu sắc (HSV 6D, Hue 180D, RGB 96D), Hình dạng (4D, HOG 1764D), Kết cấu (GLCM 6D, LBP 59D).</div>
+                <div class="arch-io">
+                  <span><strong>Vào:</strong> Ảnh + Mask + Contour</span>
+                  <span><strong>Ra:</strong> Bộ 1 (16D) &amp; Bộ 2 (75D / 1780D)</span>
+                </div>
+              </div>
+              <div class="arch-node">
+                <span class="badge badge-done mono">Khối 4</span>
+                <div class="card-title">CSDL SQLite &amp; Chỉ mục</div>
+                <div class="card-subtitle">Lưu Leaf Object (species, leaves, leaf_features), chuẩn hóa Z-Score, chiếu PCA 2D/3D/95% và ngưỡng P95 OOD.</div>
+                <div class="arch-io">
+                  <span><strong>Vào:</strong> Metadata + Vectors</span>
+                  <span><strong>Ra:</strong> SQLite DB + Feature Index</span>
+                </div>
+              </div>
+              <div class="arch-node">
+                <span class="badge badge-paused mono">Khối 5</span>
+                <div class="card-title">Truy vấn Top-5 &amp; OOD</div>
+                <div class="card-subtitle">Đo Euclidean / Manhattan / Cosine / Chi-Square, kiểm tra ngưỡng P95 loài ngoài CSDL, xếp hạng Top-5 giảm dần.</div>
+                <div class="arch-io">
+                  <span><strong>Vào:</strong> Vector truy vấn + Độ đo</span>
+                  <span><strong>Ra:</strong> Top-5 + Kết quả trung gian</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="title-with-tip">
+                <div class="card-title">Bảng phân rã các bộ đặc trưng (Yêu cầu 2 — Bảng 5 Báo cáo)</div>
+                <span class="info-tip tip-left" tabindex="0" data-tip="Phân rõ vai trò bắt sự tương đồng (đại diện nhóm lá) và bắt sự khác biệt (tách biệt loài)" aria-label="Thông tin thêm">?</span>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Nhóm</th>
+                    <th>Đặc trưng</th>
+                    <th class="num">Số chiều</th>
+                    <th>Vai trò &amp; Giá trị thông tin</th>
+                    <th>Thuộc bộ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="cell-primary">Màu sắc (3.1)</td>
+                    <td>HSV Color Moments</td>
+                    <td class="num">6D</td>
+                    <td>Mean &amp; Std của H, S, V; kháng biến thiên ánh sáng, bắt tông xanh diệp lục &amp; đốm sắc tố.</td>
+                    <td><span class="badge mono">Bộ 1 · Bộ 2</span></td>
+                  </tr>
+                  <tr>
+                    <td class="cell-primary">Màu sắc (3.1)</td>
+                    <td>Hue Histogram</td>
+                    <td class="num">180D</td>
+                    <td>Phân bố sắc tố thuần túy theo thang góc 0–180; khớp tốt bằng Chi-Square &amp; Intersection.</td>
+                    <td><span class="badge mono">Mở rộng</span></td>
+                  </tr>
+                  <tr>
+                    <td class="cell-primary">Màu sắc (3.1)</td>
+                    <td>RGB Histogram</td>
+                    <td class="num">96D</td>
+                    <td>Biểu đồ cơ sở (32 bins × 3 kênh), dùng làm baseline đối sánh với không gian HSV.</td>
+                    <td><span class="badge mono">Baseline</span></td>
+                  </tr>
+                  <tr>
+                    <td class="cell-primary">Hình dạng (3.3)</td>
+                    <td>Chỉ số hình thái học</td>
+                    <td class="num">4D</td>
+                    <td>Aspect Ratio, Circularity, Solidity, Extent (+ Eccentricity): phân biệt mạnh lá bầu dục, mũi mác, xẻ thùy.</td>
+                    <td><span class="badge mono">Bộ 1 · Bộ 2</span></td>
+                  </tr>
+                  <tr>
+                    <td class="cell-primary">Hình dạng (3.3)</td>
+                    <td>HOG Descriptor</td>
+                    <td class="num">1764D</td>
+                    <td>Biểu đồ hướng gradient (64×64, cell 8×8, block 2×2): đặc tả sắc bén mép lá trơn vs răng cưa.</td>
+                    <td><span class="badge mono">Bộ 2B</span></td>
+                  </tr>
+                  <tr>
+                    <td class="cell-primary">Kết cấu (3.2)</td>
+                    <td>GLCM Texture</td>
+                    <td class="num">6D</td>
+                    <td>Contrast, Dissimilarity, Homogeneity, ASM, Energy, Correlation: định lượng độ nổi &amp; hướng gân lá.</td>
+                    <td><span class="badge mono">Bộ 1 · Bộ 2</span></td>
+                  </tr>
+                  <tr>
+                    <td class="cell-primary">Kết cấu (3.2)</td>
+                    <td>Uniform LBP Histogram</td>
+                    <td class="num">59D</td>
+                    <td>Vi kết cấu biểu bì lá (P=8, R=1): phân biệt lá trơn bóng (Cherry/Pepper) với lá nhám lông (Potato/Strawberry).</td>
+                    <td><span class="badge mono">Bộ 2A</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════════ VIEW 5: WIKI (Species, Features, References) ══════════════ -->
+        <section class="view-panel" id="view-wiki" aria-label="Wiki thực vật và đặc trưng">
+          <div class="tabs" id="wikiTabs" role="tablist">
+            <button type="button" class="tab-btn active" data-wiki-tab="species">1. 8 Loài lá cây</button>
+            <button type="button" class="tab-btn" data-wiki-tab="features">2. Đặc trưng &amp; Độ đo</button>
+            <button type="button" class="tab-btn" data-wiki-tab="references">3. Tài liệu &amp; Nguồn tham khảo</button>
+          </div>
+
+          <!-- Wiki Tab 1: 8 Species -->
+          <div class="tab-pane active" id="wiki-pane-species">
+            <div class="vis-grid-2">
+              <div class="card">
+                <div class="card-title">Đặc điểm giống nhau giữa các loài (Phần II.1)</div>
+                <div class="vis-caption"><strong>Giải phẫu &amp; đối xứng:</strong> Mọi lá đều gồm cuống lá (Petiole), phiến lá (Blade) và hệ gân (Venation), có tính đối xứng song phương qua trục gân chính.</div>
+                <div class="vis-caption"><strong>Tông màu diệp lục:</strong> Tập trung cao ở dải xanh lục (Hue 30–60 trên thang OpenCV 0–180), nên chỉ dùng màu sắc đơn thuần rất dễ nhầm loài.</div>
+                <div class="vis-caption"><strong>Vùng đóng kín:</strong> Mỗi ảnh là một đối tượng liên thông đơn tách biệt nền, cho phép đo nhất quán diện tích, chu vi, bao lồi và mô-men.</div>
+              </div>
+              <div class="card">
+                <div class="card-title">Đặc điểm khác nhau giúp phân biệt loài (Phần II.2)</div>
+                <div class="vis-caption"><strong>Hình dạng viền bao:</strong> Bầu dục (Apple/Pepper), mũi mác thon dài (Peach), xẻ thùy chân vịt (Grape), xẻ thùy sâu phức tạp (Tomato).</div>
+                <div class="vis-caption"><strong>Cấu trúc mép lá:</strong> Mép trơn 100% (Pepper) đối lập răng cưa mịn (Apple/Peach/Cherry) và răng cưa to sắc nhọn (Strawberry/Grape).</div>
+                <div class="vis-caption"><strong>Hệ gân &amp; bề mặt:</strong> Gân lông chim vs gân chân vịt; bề mặt nhẵn bóng sáp (Cherry) vs sần sùi có lông tơ (Potato).</div>
+              </div>
+            </div>
+
+            <div class="wiki-species-grid" id="wikiSpeciesGrid"></div>
+          </div>
+
+          <!-- Wiki Tab 2: Features & Metrics -->
+          <div class="tab-pane" id="wiki-pane-features">
+            <div class="wiki-feature-grid">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">1. Nhóm Màu sắc (Color — Mục 3.1)</div>
+                  <span class="badge mono">6D · 180D · 96D</span>
+                </div>
+                <div class="wiki-formula-block">
+                  <div class="wiki-formula-head">
+                    <span class="eyebrow">HSV Color Moments (6D)</span>
+                    <button type="button" class="btn btn-sm btn-ghost" data-wiki-formula="hsv_moments">Xem chi tiết</button>
+                  </div>
+                  <div class="wiki-formula">\(\mu_c = \frac{1}{N}\sum_{i=1}^{N} x_{c,i}, \quad \sigma_c = \sqrt{\frac{1}{N}\sum_{i=1}^{N}(x_{c,i}-\mu_c)^2}\)</div>
+                  <div class="vis-caption">Tách sắc độ (Hue) khỏi độ sáng (Value), kháng biến thiên bóng đổ vượt trội so với RGB Histogram.</div>
+                </div>
+                <div class="wiki-formula-block">
+                  <div class="wiki-formula-head">
+                    <span class="eyebrow">Hue (180D) &amp; RGB (96D)</span>
+                    <button type="button" class="btn btn-sm btn-ghost" data-wiki-formula="hue_rgb_hist">Xem chi tiết</button>
+                  </div>
+                  <div class="wiki-formula">\(h(k) = \frac{1}{N}\sum_{i=1}^{N}\mathbf{1}[H_i = k], \quad \sum_{k=0}^{179} h(k) = 1\)</div>
+                  <div class="vis-caption">Nắm bắt phân bố sắc tố diệp lục và đốm màu đặc trưng của từng loài.</div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">2. Nhóm Hình dạng (Shape — Mục 3.3)</div>
+                  <span class="badge mono">4D · 1764D</span>
+                </div>
+                <div class="wiki-formula-block">
+                  <div class="wiki-formula-head">
+                    <span class="eyebrow">Hình thái học (4D)</span>
+                    <button type="button" class="btn btn-sm btn-ghost" data-wiki-formula="morphology_4d">Xem chi tiết</button>
+                  </div>
+                  <div class="wiki-formula">\(\text{Circ} = \frac{4\pi A}{P^2}, \quad \text{Sol} = \frac{A}{A_{\text{hull}}}, \quad \text{AR} = \frac{W}{H}, \quad \text{Ext} = \frac{A}{W \cdot H}\)</div>
+                  <div class="vis-caption">Phân tách dáng bầu dục, mũi mác thon dài (Peach) và lá xẻ thùy sâu (Tomato, Grape).</div>
+                </div>
+                <div class="wiki-formula-block">
+                  <div class="wiki-formula-head">
+                    <span class="eyebrow">HOG Descriptor (1764D)</span>
+                    <button type="button" class="btn btn-sm btn-ghost" data-wiki-formula="hog_1764d">Xem chi tiết</button>
+                  </div>
+                  <div class="wiki-formula">\(\mathbf{v}_{\text{HOG}} \in \mathbb{R}^{1764} \quad (64{\times}64,\; 8{\times}8\text{ cell},\; 2{\times}2\text{ block},\; 9\text{ bins})\)</div>
+                  <div class="vis-caption">Đặc tả sắc nét mép lá trơn (Pepper) với mép răng cưa thô/mịn (Strawberry, Apple).</div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">3. Nhóm Kết cấu (Texture — Mục 3.2)</div>
+                  <span class="badge mono">6D · 59D</span>
+                </div>
+                <div class="wiki-formula-block">
+                  <div class="wiki-formula-head">
+                    <span class="eyebrow">GLCM Haralick (6D)</span>
+                    <button type="button" class="btn btn-sm btn-ghost" data-wiki-formula="glcm_6d">Xem chi tiết</button>
+                  </div>
+                  <div class="wiki-formula">\(\text{Contrast} = \sum_{i,j}(i-j)^2 P(i,j), \quad \text{Hom} = \sum_{i,j}\frac{P(i,j)}{1+|i-j|}\)</div>
+                  <div class="vis-caption">Ma trận đồng xuất hiện 32 mức xám theo 4 hướng định lượng độ nổi gân lá.</div>
+                </div>
+                <div class="wiki-formula-block">
+                  <div class="wiki-formula-head">
+                    <span class="eyebrow">Uniform LBP (59D)</span>
+                    <button type="button" class="btn btn-sm btn-ghost" data-wiki-formula="lbp_59d">Xem chi tiết</button>
+                  </div>
+                  <div class="wiki-formula">\(\text{LBP}_{8,1}(x_c, y_c) = \sum_{p=0}^{7} s(g_p - g_c)\,2^p \;\longrightarrow\; \mathbf{h}_{\text{LBP}} \in \mathbb{R}^{59}\)</div>
+                  <div class="vis-caption">Bắt vi kết cấu biểu bì kháng sáng, phân tách lá nhẵn sáp (Cherry) với lá nhám lông (Potato).</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Hướng dẫn chọn Độ đo khoảng cách / tương đồng</div>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Độ đo</th>
+                      <th>Công thức chuẩn</th>
+                      <th>Phù hợp nhất với</th>
+                      <th>Ý nghĩa trực giác</th>
+                      <th class="num">Chi tiết</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="cell-primary">Cosine Similarity</td>
+                      <td>\(\cos(\mathbf{u}, \mathbf{v}) = \dfrac{\mathbf{u} \cdot \mathbf{v}}{\|\mathbf{u}\|_2\,\|\mathbf{v}\|_2}\)</td>
+                      <td><span class="badge mono">Bộ 1 · Bộ 2A · 2B · 2C</span></td>
+                      <td>Đo góc giữa hai vector chuẩn hóa Z-Score; cho mAP@5 cao nhất (81.4% trên Bộ 2A).</td>
+                      <td class="num"><button type="button" class="btn btn-sm" data-wiki-formula="cosine">Chi tiết</button></td>
+                    </tr>
+                    <tr>
+                      <td class="cell-primary">Euclidean (L2)</td>
+                      <td>\(d_{L2}(\mathbf{u}, \mathbf{v}) = \sqrt{\dfrac{1}{D}\sum_{i=1}^{D}(u_i - v_i)^2}\)</td>
+                      <td><span class="badge mono">Bộ 1 (có trọng số) · 2A</span></td>
+                      <td>Khoảng cách hình học trực tiếp; dễ gắn trọng số theo 3 nhóm Shape/Texture/Color.</td>
+                      <td class="num"><button type="button" class="btn btn-sm" data-wiki-formula="euclidean">Chi tiết</button></td>
+                    </tr>
+                    <tr>
+                      <td class="cell-primary">Manhattan (L1)</td>
+                      <td>\(d_{L1}(\mathbf{u}, \mathbf{v}) = \dfrac{1}{D}\sum_{i=1}^{D}|u_i - v_i|\)</td>
+                      <td><span class="badge mono">Bộ 1 · Không gian nhiều nhiễu</span></td>
+                      <td>Ít nhạy với một vài chiều ngoại lai (outlier) hơn bình phương L2.</td>
+                      <td class="num"><button type="button" class="btn btn-sm" data-wiki-formula="manhattan">Chi tiết</button></td>
+                    </tr>
+                    <tr>
+                      <td class="cell-primary">Chi-Square (\(\chi^2\))</td>
+                      <td>\(d_{\chi^2}(\mathbf{p}, \mathbf{q}) = \dfrac{1}{2}\sum_{i}\dfrac{(p_i - q_i)^2}{p_i + q_i}\)</td>
+                      <td><span class="badge mono">Hue 180D · RGB 96D</span></td>
+                      <td>Chuẩn vàng so sánh phân bố xác suất histogram, cân bằng bin có mật độ nhỏ.</td>
+                      <td class="num"><button type="button" class="btn btn-sm" data-wiki-formula="chi_square">Chi tiết</button></td>
+                    </tr>
+                    <tr>
+                      <td class="cell-primary">Histogram Intersection</td>
+                      <td>\(S_{\cap}(\mathbf{p}, \mathbf{q}) = \sum_{i}\min(p_i, q_i)\)</td>
+                      <td><span class="badge mono">Hue 180D · RGB 96D</span></td>
+                      <td>Đo phần diện tích giao nhau trực tiếp giữa hai biểu đồ màu đã chuẩn hóa L1.</td>
+                      <td class="num"><button type="button" class="btn btn-sm" data-wiki-formula="intersection">Chi tiết</button></td>
+                    </tr>
+                    <tr>
+                      <td class="cell-primary">Bhattacharyya</td>
+                      <td>\(d_{B}(\mathbf{p}, \mathbf{q}) = \sqrt{1 - \sum_{i}\sqrt{p_i\,q_i}}\)</td>
+                      <td><span class="badge mono">Hue 180D · RGB 96D</span></td>
+                      <td>Đo mức chồng lấn phân bố xác suất dựa trên hệ số Bhattacharyya.</td>
+                      <td class="num"><button type="button" class="btn btn-sm" data-wiki-formula="bhattacharyya">Chi tiết</button></td>
+                    </tr>
+                  </tbody>
                 </table>
+              </div>
             </div>
+          </div>
+
+          <!-- Wiki Tab 3: References & Sources -->
+          <div class="tab-pane" id="wiki-pane-references">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Nguồn dữ liệu &amp; Tài liệu tham khảo</div>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Hạng mục</th>
+                      <th>Tên / Công trình</th>
+                      <th>Vai trò trong hệ thống CBLIR</th>
+                      <th>Liên kết / Ghi chú</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="cell-primary">Dataset</td>
+                      <td>Roboflow Universe — Leaf Dataset</td>
+                      <td>Nguồn thu thập &amp; sàng lọc 1.200 ảnh đơn đối tượng thuộc 8 loài chuẩn hóa 256×256.</td>
+                      <td><a class="wiki-link mono" href="https://universe.roboflow.com/leaf-w2m9j/leaf-rhr7e" target="_blank" rel="noopener">universe.roboflow.com/leaf-w2m9j/leaf-rhr7e</a></td>
+                    </tr>
+                    <tr>
+                      <td class="cell-primary">Segmentation</td>
+                      <td>BiRefNet_lite (Zheng et al., CAAI AIR 2024)</td>
+                      <td>Mô hình tách nền mặc định cho 1.200 mask CSDL và ảnh truy vấn mới (tách sạch mép răng cưa &amp; cuống lá).</td>
+                      <td><a class="wiki-link mono" href="https://huggingface.co/ZhengPeng7/BiRefNet_lite" target="_blank" rel="noopener">huggingface.co/ZhengPeng7/BiRefNet_lite</a></td>
+                    </tr>
+                    <tr>
+                      <td class="cell-primary">Segmentation</td>
+                      <td>Otsu Thresholding (N. Otsu, IEEE TSMC 1979)</td>
+                      <td>Thuật toán tách nền truyền thống (tùy chọn thứ 2 &amp; fallback tự động) kết hợp Saturation + Morphology.</td>
+                      <td class="mono">OpenCV cv2.THRESH_OTSU</td>
+                    </tr>
+                    <tr>
+                      <td class="cell-primary">Texture</td>
+                      <td>GLCM (Haralick et al., IEEE TSMC 1973)</td>
+                      <td>Trích xuất 6 chỉ số kết cấu gân lá cốt lõi trong Bộ 1 (16D).</td>
+                      <td class="mono">skimage.feature.graycomatrix</td>
+                    </tr>
+                    <tr>
+                      <td class="cell-primary">Texture</td>
+                      <td>Uniform LBP (Ojala et al., IEEE TPAMI 2002)</td>
+                      <td>Trích xuất histogram vi kết cấu biểu bì 59 chiều (Bộ 2A — 75D).</td>
+                      <td class="mono">skimage.feature.local_binary_pattern</td>
+                    </tr>
+                    <tr>
+                      <td class="cell-primary">Shape</td>
+                      <td>HOG (Dalal &amp; Triggs, CVPR 2005)</td>
+                      <td>Trích xuất biểu đồ hướng gradient 1764 chiều mô tả mép lá (Bộ 2B — 1780D).</td>
+                      <td class="mono">skimage.feature.hog</td>
+                    </tr>
+                    <tr>
+                      <td class="cell-primary">Reduction</td>
+                      <td>Principal Component Analysis (PCA)</td>
+                      <td>Giảm chiều trực quan 2D/3D và nén Bộ 2C (1839D → 394D giữ ≥95% phương sai).</td>
+                      <td class="mono">scikit-learn PCA</td>
+                    </tr>
+                    <tr>
+                      <td class="cell-primary">Database</td>
+                      <td>SQLite 3 (Lược đồ 3NF)</td>
+                      <td>Lưu trữ tập trung 3 bảng (species, leaves, leaf_features) kèm JSON &amp; BLOB vector.</td>
+                      <td class="mono">db/leaf_database.db</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+        {% include 'partials/pipeline_debugger.html' %}
+      </div>
+    </main>
+  </div>
+  <!-- MODAL 1: SIDE-BY-SIDE COMPARISON -->
+  <div class="modal-backdrop" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div class="card-title" id="compareModalTitle">Đối chiếu chi tiết Query vs Ứng viên</div>
+          <div class="card-subtitle" id="compareModalSubtitle">—</div>
         </div>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="compareModal">Đóng</button>
+      </div>
+      <div class="modal-body" id="compareModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="compareModal">Đóng</button>
+        <span class="card-subtitle mono" id="compareFooterMeta">—</span>
+      </div>
     </div>
-</div>
+  </div>
 
-<script>
-let selectedFile = null, selectedSample = null;
-let chartInstances = {};
+  <!-- ══════════════ MODAL 2: SQLITE LEAF OBJECT & VECTOR VIEWER ══════════════ -->
+  <div class="modal-backdrop" id="leafDetailModal" role="dialog" aria-modal="true" aria-labelledby="leafDetailTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div class="card-title mono" id="leafDetailTitle">—</div>
+          <div class="card-subtitle" id="leafDetailSubtitle">Chi tiết Đối tượng Ảnh lá &amp; Vector lưu trong SQLite</div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="leafDetailModal">Đóng</button>
+      </div>
+      <div class="modal-body" id="leafDetailBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="leafDetailModal">Đóng</button>
+        <div class="row-actions">
+          <button type="button" class="btn btn-sm" id="prevDetailLeafBtn" title="Phím tắt: ←">← Trước</button>
+          <span class="card-subtitle mono" id="detailNavCounter">—</span>
+          <button type="button" class="btn btn-sm" id="nextDetailLeafBtn" title="Phím tắt: →">Tiếp →</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="searchByDetailLeafBtn">Truy vấn bằng lá này</button>
+      </div>
+    </div>
+  </div>
 
-/* ─── Upload / Preview ─── */
-document.getElementById('fileInput').addEventListener('change', e => {
-    if (e.target.files.length) {
-        selectedFile = e.target.files[0]; selectedSample = null;
-        clearChips();
-        showPreview(URL.createObjectURL(selectedFile));
-        document.getElementById('btnGo').disabled = false;
-    }
-});
-const uz = document.getElementById('uploadZone');
-uz.addEventListener('dragover', e => { e.preventDefault(); uz.style.borderColor = 'var(--accent)'; });
-uz.addEventListener('dragleave', () => uz.style.borderColor = '');
-uz.addEventListener('drop', e => {
-    e.preventDefault(); uz.style.borderColor = '';
-    if (e.dataTransfer.files.length) {
-        selectedFile = e.dataTransfer.files[0]; selectedSample = null;
-        clearChips();
-        document.getElementById('fileInput').files = e.dataTransfer.files;
-        showPreview(URL.createObjectURL(selectedFile));
-        document.getElementById('btnGo').disabled = false;
-    }
-});
+  <!-- ══════════════ MODAL 3: ADD LEAF TO SQLITE DATABASE ══════════════ -->
+  <div class="modal-backdrop" id="addLeafModal" role="dialog" aria-modal="true" aria-labelledby="addLeafTitle">
+    <div class="modal-box modal-box-sm">
+      <div class="modal-header">
+        <div>
+          <div class="card-title" id="addLeafTitle">Thêm ảnh lá mới vào CSDL SQLite</div>
+          <div class="card-subtitle">Tự động chuẩn hóa 256×256, tách nền, trích rút đủ vector &amp; cập nhật chỉ mục</div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="addLeafModal">Đóng</button>
+      </div>
+      <form id="addLeafForm">
+        <div class="modal-body">
+          <div class="field">
+            <label class="field-label" for="addLeafSpecies"><span>Loài lá cây</span></label>
+            <select class="select" id="addLeafSpecies" name="species_code" required>
+              {% for sp in species %}
+              <option value="{{ sp.code }}">{{ sp.code }} — {{ sp.name_vi }} ({{ sp.name_en }})</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="addLeafSeg"><span>Thuật toán tách nền</span></label>
+            <select class="select" id="addLeafSeg" name="seg_method">
+              <option value="birefnet" selected>BiRefNet_lite</option>
+              <option value="otsu">Otsu + Morphology</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="addLeafFile"><span>Tệp ảnh lá (JPG/PNG)</span></label>
+            <input type="file" class="input" id="addLeafFile" name="image" accept="image/*" required style="padding-top: 6px;">
+          </div>
+          <div class="status-banner is-error hidden" id="addLeafError">
+            <div class="status-banner-desc" id="addLeafErrorText"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" data-close-modal="addLeafModal">Hủy</button>
+          <button type="submit" class="btn btn-primary" id="submitAddLeafBtn">Trích rút &amp; Lưu vào CSDL</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-function showPreview(src) {
-    document.getElementById('previewImg').src = src;
-    document.getElementById('previewWrap').classList.add('show');
-    document.getElementById('uploadZone').style.display = 'none';
-}
-function resetUpload() {
-    selectedFile = null; selectedSample = null;
-    document.getElementById('fileInput').value = '';
-    document.getElementById('previewWrap').classList.remove('show');
-    document.getElementById('uploadZone').style.display = '';
-    document.getElementById('btnGo').disabled = true;
-    clearChips();
-}
-function pickSample(el) {
-    clearChips(); el.classList.add('on');
-    selectedSample = el.dataset.name; selectedFile = null;
-    document.getElementById('fileInput').value = '';
-    showPreview('/data/test_queries/' + selectedSample);
-    document.getElementById('btnGo').disabled = false;
-}
-function clearChips() { document.querySelectorAll('.chip').forEach(c => c.classList.remove('on')); }
+  <!-- ══════════════ MODAL 4: WIKI DEEP-DIVE (Species & Formula Steps) ══════════════ -->
+  <div class="modal-backdrop" id="wikiDetailModal" role="dialog" aria-modal="true" aria-labelledby="wikiDetailTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div class="card-title" id="wikiDetailTitle">—</div>
+          <div class="card-subtitle" id="wikiDetailSubtitle">—</div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="wikiDetailModal">Đóng</button>
+      </div>
+      <div class="modal-body" id="wikiDetailBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="wikiDetailModal">Đóng</button>
+        <div class="row-actions" id="wikiDetailFooterAction"></div>
+      </div>
+    </div>
+  </div>
 
-/* ─── Tabs ─── */
-function switchTab(name, el) {
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-    if (el) {
-        el.classList.add('active');
-    } else {
-        document.querySelectorAll('.tab').forEach(t => {
-            if (t.getAttribute('data-tab') === name) t.classList.add('active');
-        });
-    }
-    const target = document.getElementById('tc-' + name);
-    if (target) target.classList.add('active');
-}
-
-/* ─── Mode & Custom Weights ─── */
-function onModeChange(val) {
-    const box = document.getElementById('customWeightsBox');
-    if (val === 'custom') {
-        box.style.display = 'block';
-    } else {
-        box.style.display = 'none';
-    }
-}
-
-function updateSliders() {
-    const s = parseInt(document.getElementById('sliderShape').value) || 0;
-    const t = parseInt(document.getElementById('sliderTexture').value) || 0;
-    const c = parseInt(document.getElementById('sliderColor').value) || 0;
-    const sum = s + t + c || 1;
-
-    document.getElementById('lblWeightShape').textContent = Math.round((s / sum) * 100) + '%';
-    document.getElementById('lblWeightTexture').textContent = Math.round((t / sum) * 100) + '%';
-    document.getElementById('lblWeightColor').textContent = Math.round((c / sum) * 100) + '%';
-}
-
-/* ─── Search ─── */
-async function doSearch() {
-    const btn = document.getElementById('btnGo');
-    btn.disabled = true;
-    document.getElementById('emptyState').style.display = 'none';
-    document.getElementById('resultsWrap').style.display = 'none';
-    document.getElementById('loader').classList.add('on');
-
-    const fd = new FormData();
-    if (selectedFile) fd.append('query_image', selectedFile);
-    else if (selectedSample) fd.append('sample_name', selectedSample);
-
-    const mode = document.getElementById('searchModeSelect').value;
-    fd.append('search_mode', mode);
-
-    if (mode === 'custom') {
-        fd.append('w_shape', document.getElementById('sliderShape').value);
-        fd.append('w_texture', document.getElementById('sliderTexture').value);
-        fd.append('w_color', document.getElementById('sliderColor').value);
-    }
-
-    try {
-        const resp = await fetch('/search', { method: 'POST', body: fd });
-        const data = await resp.json();
-        if (data.error) { alert(data.error); return; }
-        renderAll(data);
-    } catch (err) { alert('Error: ' + err.message); }
-    finally { document.getElementById('loader').classList.remove('on'); btn.disabled = false; }
-}
-
-
-let lastSearchData = null;
-
-/* ─── Render ─── */
-function renderAll(data) {
-    lastSearchData = data;
-    document.getElementById('resultsWrap').style.display = '';
-    const I = data.intermediate;
-    const feat = I.features_dict;
-
-    // Update active criteria badge
-    const badge = document.getElementById('activeCriteriaBadge');
-    if (I.search_mode === 'finetuned_cnn') {
-        badge.textContent = '🔥 Tiêu chí: Fine-tuned ResNet-18 (512D) [Độ chính xác 100%]';
-        badge.style.color = '#10b981';
-    } else if (I.search_mode === 'deep_cnn') {
-        badge.textContent = '🧠 Tiêu chí: Pretrained ResNet-18 (Zero-shot 512D)';
-        badge.style.color = 'var(--accent)';
-    } else if (I.active_weights) {
-        badge.style.color = 'var(--accent)';
-        const ws = Math.round(I.active_weights.shape * 100);
-        const wt = Math.round(I.active_weights.texture * 100);
-        const wc = Math.round(I.active_weights.color * 100);
-        if (ws === 100) badge.textContent = 'Tiêu chí: 100% Hình dạng';
-        else if (wc === 100) badge.textContent = 'Tiêu chí: 100% Màu sắc';
-        else if (wt === 100) badge.textContent = 'Tiêu chí: 100% Gân lá';
-        else if (wc === 0) badge.textContent = `Tiêu chí: Hình dạng ${ws}% + Gân ${wt}%`;
-        else badge.textContent = `Tiêu chí: S:${ws}% T:${wt}% C:${wc}%`;
-    }
-
-    // ── Top 5
-    const isFT = (I.search_mode === 'finetuned_cnn');
-    const isCNN = (I.search_mode === 'deep_cnn');
-    const g = document.getElementById('top5Grid'); g.innerHTML = '';
-    data.results.forEach((r, idx) => {
-        const breakdownText = isFT
-            ? `Fine-tuned · CosDist: ${r.total_dist.toFixed(4)}`
-            : (isCNN
-                ? `Pretrained · CosDist: ${r.total_dist.toFixed(4)}`
-                : `S ${r.dist_shape.toFixed(3)} · T ${r.dist_texture.toFixed(3)} · C ${r.dist_color.toFixed(3)}`);
-        g.innerHTML += `<div class="res-card" onclick="openCompareModal(${idx})" title="Nhấp để xem bảng so sánh chi tiết giữa lá này và lá truy vấn">
-            <div class="thumb"><div class="res-badge">${r.rank}</div><img src="data:image/jpeg;base64,${r.image_base64}"></div>
-            <div class="meta"><div class="cat">${r.category}</div><div class="sim">${r.similarity_pct.toFixed(1)}%</div>
-            <div class="breakdown">${breakdownText}</div></div></div>`;
-    });
-
-    // ── Segmentation tab
-    document.getElementById('segGrid').innerHTML = [
-        ['contour_base64', 'Contour Detection'],
-        ['mask_base64', 'Binary Mask'],
-        ['masked_crop_base64', 'Leaf Isolation'],
-        ['hue_heatmap_base64', 'Hue Heatmap']
-    ].map(([k,t]) => `<div class="vis-item"><img src="data:image/png;base64,${I[k]}"><div class="caption">${t}</div></div>`).join('');
-
-    // ── Shape tab
-    document.getElementById('shapeImgWrap').innerHTML = `<img src="data:image/png;base64,${I.shape_overlay_base64}">
-        <div class="caption"><span style="color:#0f0">■</span> Contour  <span style="color:#f00">■</span> Convex Hull  <span style="color:#ff0">■</span> Bounding Rect  <span style="color:#f0f">■</span> Fitted Ellipse</div>`;
-    const sRows = [];
-    feat.shape.hu_moments.forEach((v, i) => sRows.push(['Hu Moment φ' + (i+1), v.toFixed(4)]));
-    sRows.push(['Aspect Ratio', feat.shape.aspect_ratio.toFixed(4)]);
-    sRows.push(['Circularity', feat.shape.circularity.toFixed(4)]);
-    sRows.push(['Solidity', feat.shape.solidity.toFixed(4)]);
-    sRows.push(['Extent', feat.shape.extent.toFixed(4)]);
-    fillFeatTable('shapeTable', sRows);
-
-    // ── Color tab
-    document.getElementById('swatchRow').innerHTML = `<div class="swatch-box" style="background:${I.color_swatch_hex}"></div>
-        <div class="swatch-info"><div class="hex">${I.color_swatch_hex}</div><div class="desc">Average leaf color (HSV→RGB)</div></div>`;
-    fillFeatTable('colorTable', [
-        ['Hue Mean', feat.color.h_mean.toFixed(2)], ['Hue Std', feat.color.h_std.toFixed(2)],
-        ['Saturation Mean', feat.color.s_mean.toFixed(2)], ['Saturation Std', feat.color.s_std.toFixed(2)],
-        ['Value Mean', feat.color.v_mean.toFixed(2)], ['Value Std', feat.color.v_std.toFixed(2)]
-    ]);
-    renderHueHist(I.hist_h);
-    renderSVHist(I.hist_s, I.hist_v);
-
-    // ── Texture tab
-    document.getElementById('edgeImgWrap').innerHTML = `<img src="data:image/png;base64,${I.edge_map_base64}"><div class="caption">Canny Edge Map — explains Contrast</div>`;
-    document.getElementById('glcmImgWrap').innerHTML = `<img src="data:image/png;base64,${I.glcm_heatmap_base64}"><div class="caption">GLCM Matrix (32×32) — diagonal = homogeneous</div>`;
-    fillFeatTable('textureTable', [
-        ['GLCM Contrast', feat.texture.glcm_contrast.toFixed(4)],
-        ['GLCM Dissimilarity', feat.texture.glcm_dissimilarity.toFixed(4)],
-        ['GLCM Homogeneity', feat.texture.glcm_homogeneity.toFixed(4)],
-        ['GLCM Energy', feat.texture.glcm_energy.toFixed(4)],
-        ['GLCM Correlation', feat.texture.glcm_correlation.toFixed(4)],
-        ['GLCM ASM', feat.texture.glcm_asm.toFixed(6)],
-        ['Gray Mean', feat.texture.gray_mean.toFixed(2)],
-        ['Gray Std', feat.texture.gray_std.toFixed(2)]
-    ]);
-
-    // ── HOG & DAISY tab (Edge & Local Descriptors)
-    if (I.hog_overlay_base64) {
-        document.getElementById('hogImgWrap').innerHTML = `<img src="data:image/png;base64,${I.hog_overlay_base64}"><div class="caption">HOG Gradient Field (Inferno) — 9 Bins, 8×8 Cells, 2×2 Blocks</div>`;
-    }
-    if (I.hog_stats) {
-        fillFeatTable('hogTable', [
-            ['Vector Dimension', `${I.hog_stats.dim} chiều`],
-            ['Orientations (Bins)', `${I.hog_stats.orientations} bins [0°, 180°]`],
-            ['Pixels per Cell', I.hog_stats.cells],
-            ['Cells per Block', I.hog_stats.blocks],
-            ['Gradient Mean', I.hog_stats.mean.toFixed(4)],
-            ['Gradient Std', I.hog_stats.std.toFixed(4)],
-            ['Gradient Max', I.hog_stats.max.toFixed(4)],
-            ['Gradient Energy', I.hog_stats.energy.toFixed(4)]
-        ]);
-    }
-
-    if (I.daisy_overlay_base64) {
-        document.getElementById('daisyImgWrap').innerHTML = `<img src="data:image/png;base64,${I.daisy_overlay_base64}"><div class="caption">DAISY Concentric Descriptors — 2 Rings, 6 Histograms, 8 Orientations</div>`;
-    }
-    if (I.daisy_stats) {
-        fillFeatTable('daisyTable', [
-            ['Vector Dimension', `${I.daisy_stats.dim} chiều (Dense Spatial Pool)`],
-            ['Concentric Rings', `${I.daisy_stats.rings} vòng tròn đồng tâm`],
-            ['Histograms per Ring', `${I.daisy_stats.histograms} bộ biểu đồ`],
-            ['Gradient Orientations', `${I.daisy_stats.orientations} hướng gradient`],
-            ['Descriptor Mean', I.daisy_stats.mean.toFixed(4)],
-            ['Descriptor Std', I.daisy_stats.std.toFixed(4)],
-            ['Descriptor Max', I.daisy_stats.max.toFixed(4)],
-            ['Descriptor Energy', I.daisy_stats.energy.toFixed(4)]
-        ]);
-    }
-
-    // ── Radar tab
-    renderRadar(I.radar);
-    renderVectorBar(I.raw_vector, I.feature_names);
-
-    // ── Distances tab
-    const tbody = document.querySelector('#distTable tbody'); tbody.innerHTML = '';
-    data.results.forEach(r => {
-        tbody.innerHTML += `<tr><td style="font-weight:700">#${r.rank}</td><td style="color:var(--accent)">${r.category}</td>
-            <td style="color:var(--gold);font-weight:700">${r.similarity_pct.toFixed(2)}%</td>
-            <td>${r.dist_shape.toFixed(4)}</td><td>${r.dist_texture.toFixed(4)}</td>
-            <td>${r.dist_color.toFixed(4)}</td><td>${r.total_dist.toFixed(4)}</td></tr>`;
-    });
-
-    // reset to first tab
-    switchTabTo('segmentation');
-}
-
-function switchTabTo(name) {
-    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.getAttribute('data-tab') === name));
-    document.querySelectorAll('.tab-content').forEach(t => t.classList.toggle('active', t.id === 'tc-' + name));
-}
-
-function fillFeatTable(id, rows) {
-    document.getElementById(id).innerHTML = '<thead><tr><th>Feature</th><th>Value</th></tr></thead><tbody>' +
-        rows.map(r => `<tr><td class="feat-label">${r[0]}</td><td class="feat-val">${r[1]}</td></tr>`).join('') + '</tbody>';
-}
-
-/* ─── Charts ─── */
-function destroyChart(key) { if (chartInstances[key]) { chartInstances[key].destroy(); delete chartInstances[key]; } }
-
-function renderHueHist(data) {
-    destroyChart('hue');
-    const ctx = document.getElementById('histHueChart').getContext('2d');
-    chartInstances['hue'] = new Chart(ctx, {
-        type: 'bar',
-        data: { labels: Array.from({length: data.length}, (_, i) => i),
-            datasets: [{ data, backgroundColor: Array.from({length: data.length}, (_, i) => `hsl(${i*2}, 80%, 55%)`), borderWidth: 0 }] },
-        options: { responsive: true, plugins: { legend: { display: false }, title: { display: true, text: 'Hue Histogram (H channel)', color: '#94a3b8', font: { family: 'Space Grotesk' } } },
-            scales: { x: { display: false }, y: { ticks: { color: '#475569' }, grid: { color: '#1a2535' } } } }
-    });
-}
-
-function renderSVHist(sData, vData) {
-    destroyChart('sv');
-    const labels = Array.from({length: sData.length}, (_, i) => Math.round(i * 4));
-    const ctx = document.getElementById('histSVChart').getContext('2d');
-    chartInstances['sv'] = new Chart(ctx, {
-        type: 'line',
-        data: { labels, datasets: [
-            { label: 'Saturation', data: sData, borderColor: '#2dd4bf', backgroundColor: '#2dd4bf22', fill: true, tension: 0.3, pointRadius: 0, borderWidth: 2 },
-            { label: 'Value', data: vData, borderColor: '#f59e0b', backgroundColor: '#f59e0b22', fill: true, tension: 0.3, pointRadius: 0, borderWidth: 2 }
-        ] },
-        options: { responsive: true, plugins: { title: { display: true, text: 'Saturation & Value Distribution', color: '#94a3b8', font: { family: 'Space Grotesk' } },
-            legend: { labels: { color: '#94a3b8', font: { family: 'Space Grotesk' } } } },
-            scales: { x: { ticks: { color: '#475569', maxTicksLimit: 8 }, grid: { color: '#1a2535' } }, y: { ticks: { color: '#475569' }, grid: { color: '#1a2535' } } } }
-    });
-}
-
-function renderRadar(radar) {
-    destroyChart('radar');
-    const ctx = document.getElementById('radarChart').getContext('2d');
-    chartInstances['radar'] = new Chart(ctx, {
-        type: 'radar',
-        data: { labels: radar.labels, datasets: [{
-            data: radar.values, backgroundColor: '#2dd4bf22', borderColor: '#2dd4bf', borderWidth: 2, pointBackgroundColor: '#2dd4bf', pointRadius: 4
-        }] },
-        options: { responsive: true, plugins: { legend: { display: false }, title: { display: true, text: 'Feature Radar Profile', color: '#94a3b8', font: { family: 'Space Grotesk', size: 14 } } },
-            scales: { r: { min: 0, max: 1, ticks: { color: '#475569', backdropColor: 'transparent', stepSize: 0.25 },
-                grid: { color: '#1c2d42' }, pointLabels: { color: '#94a3b8', font: { family: 'Space Grotesk', size: 11 } } } } }
-    });
-}
-
-function renderVectorBar(vec, names) {
-    destroyChart('vecbar');
-    const colors = vec.map((_, i) => i < 6 ? '#fb7185' : i < 17 ? '#38bdf8' : '#a78bfa');
-    const ctx = document.getElementById('vectorBarChart').getContext('2d');
-    chartInstances['vecbar'] = new Chart(ctx, {
-        type: 'bar',
-        data: { labels: names, datasets: [{ data: vec, backgroundColor: colors, borderWidth: 0 }] },
-        options: { responsive: true, indexAxis: 'y', plugins: { legend: { display: false },
-            title: { display: true, text: 'Raw Feature Vector (25D)', color: '#94a3b8', font: { family: 'Space Grotesk' } } },
-            scales: { x: { ticks: { color: '#475569' }, grid: { color: '#1a2535' } },
-                y: { ticks: { color: '#64748b', font: { family: 'JetBrains Mono', size: 9 } }, grid: { display: false } } } }
-    });
-}
-
-/* ─── MODAL SO SÁNH CHI TIẾT ─── */
-let currentCompareQueryInter = null;
-let currentCompareMatchData = null;
-let currentCompareView = 'shape';
-
-function switchCompareView(viewMode) {
-    currentCompareView = viewMode;
-    ['Shape', 'Hog', 'Daisy'].forEach(k => {
-        const btn = document.getElementById('btnView' + k);
-        if (btn) btn.classList.toggle('active', k.toLowerCase() === viewMode);
-    });
-
-    if (!currentCompareQueryInter || !currentCompareMatchData) return;
-
-    const qImg = document.getElementById('modalQueryShape');
-    const mImg = document.getElementById('modalMatchShape');
-    const qLbl = document.getElementById('modalQueryOverlayLbl');
-    const mLbl = document.getElementById('modalMatchOverlayLbl');
-
-    if (viewMode === 'shape') {
-        qImg.src = 'data:image/png;base64,' + currentCompareQueryInter.shape_overlay_base64;
-        mImg.src = 'data:image/png;base64,' + currentCompareMatchData.shape_overlay_base64;
-        if (qLbl) qLbl.textContent = 'Khung hình học & Đường bao';
-        if (mLbl) mLbl.textContent = 'Khung hình học & Đường bao';
-    } else if (viewMode === 'hog') {
-        qImg.src = 'data:image/png;base64,' + (currentCompareQueryInter.hog_overlay_base64 || currentCompareQueryInter.shape_overlay_base64);
-        mImg.src = 'data:image/png;base64,' + (currentCompareMatchData.hog_overlay_base64 || currentCompareMatchData.shape_overlay_base64);
-        if (qLbl) qLbl.textContent = 'Gradient mép lá HOG (1764D)';
-        if (mLbl) mLbl.textContent = 'Gradient mép lá HOG (1764D)';
-    } else if (viewMode === 'daisy') {
-        qImg.src = 'data:image/png;base64,' + (currentCompareQueryInter.daisy_overlay_base64 || currentCompareQueryInter.shape_overlay_base64);
-        mImg.src = 'data:image/png;base64,' + (currentCompareMatchData.daisy_overlay_base64 || currentCompareMatchData.shape_overlay_base64);
-        if (qLbl) qLbl.textContent = 'Bộ mô tả cục bộ DAISY (104D)';
-        if (mLbl) mLbl.textContent = 'Bộ mô tả cục bộ DAISY (104D)';
-    }
-}
-
-function closeCompareModal() {
-    const modal = document.getElementById('compareModal');
-    modal.classList.remove('open');
-    destroyChart('compareRadar');
-}
-
-async function openCompareModal(rankIdx) {
-    if (!lastSearchData || !lastSearchData.results[rankIdx]) return;
-    const match = lastSearchData.results[rankIdx];
-    const queryInter = lastSearchData.intermediate;
-
-    const modal = document.getElementById('compareModal');
-    modal.classList.add('open');
-
-    document.getElementById('modalLoading').style.display = 'block';
-    document.getElementById('modalContent').style.display = 'none';
-
-    try {
-        const resp = await fetch('/compare', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ filepath: match.filepath })
-        });
-        const matchData = await resp.json();
-        if (matchData.error) throw new Error(matchData.error);
-
-        renderCompareModalContent(match, queryInter, matchData);
-    } catch (err) {
-        alert('Không thể tải chi tiết đối sánh: ' + err.message);
-        closeCompareModal();
-    } finally {
-        document.getElementById('modalLoading').style.display = 'none';
-    }
-}
-
-function renderCompareModalContent(match, queryInter, matchData) {
-    document.getElementById('modalContent').style.display = 'block';
-
-    currentCompareQueryInter = queryInter;
-    currentCompareMatchData = matchData;
-
-    // 1. Query info
-    const queryName = selectedSample ? selectedSample.replace('query_', '').split('_')[0] : (selectedFile ? selectedFile.name : 'Query Leaf');
-    document.getElementById('modalQueryName').textContent = queryName.toUpperCase();
-    document.getElementById('modalQueryImg').src = 'data:image/jpeg;base64,' + lastSearchData.query_image;
-    document.getElementById('modalQuerySwatch').style.backgroundColor = queryInter.color_swatch_hex;
-    document.getElementById('modalQueryHex').textContent = queryInter.color_swatch_hex;
-
-    // 2. Match info
-    document.getElementById('modalMatchRank').textContent = `Hạng #${match.rank} trong CSDL (${match.similarity_pct.toFixed(1)}%)`;
-    document.getElementById('modalMatchName').textContent = match.category.toUpperCase() + ' (' + match.filename.substring(0, 16) + '...)';
-    document.getElementById('modalMatchImg').src = 'data:image/jpeg;base64,' + match.image_base64;
-    document.getElementById('modalMatchSwatch').style.backgroundColor = matchData.color_swatch_hex;
-    document.getElementById('modalMatchHex').textContent = matchData.color_swatch_hex;
-
-    // Reset default view to shape
-    switchCompareView('shape');
-
-    // 3. Summary stats
-    document.getElementById('modalSimPct').textContent = match.similarity_pct.toFixed(2) + '%';
-    document.getElementById('modalTotalDist').textContent = match.total_dist.toFixed(4);
-    document.getElementById('modalDistShape').textContent = match.dist_shape.toFixed(4);
-    document.getElementById('modalDistTexture').textContent = match.dist_texture.toFixed(4);
-    document.getElementById('modalDistColor').textContent = match.dist_color.toFixed(4);
-
-    // 4. Comparison Radar Chart
-    destroyChart('compareRadar');
-    const ctx = document.getElementById('compareRadarChart').getContext('2d');
-    chartInstances['compareRadar'] = new Chart(ctx, {
-        type: 'radar',
-        data: {
-            labels: queryInter.radar.labels,
-            datasets: [
-                {
-                    label: 'Query Leaf',
-                    data: queryInter.radar.values,
-                    borderColor: '#2dd4bf',
-                    backgroundColor: 'rgba(45, 212, 191, 0.25)',
-                    pointBackgroundColor: '#2dd4bf',
-                    pointRadius: 4,
-                    borderWidth: 2
-                },
-                {
-                    label: match.category + ' (#' + match.rank + ')',
-                    data: matchData.radar_values,
-                    borderColor: '#f59e0b',
-                    backgroundColor: 'rgba(245, 158, 11, 0.25)',
-                    pointBackgroundColor: '#f59e0b',
-                    pointRadius: 4,
-                    borderWidth: 2
-                }
-            ]
-        },
-        options: {
-            responsive: true,
-            plugins: {
-                title: { display: true, text: 'Trực Quan Hóa Đối Sánh Radar Profile (Query vs Match)', color: '#94a3b8', font: { family: 'Space Grotesk', size: 13 } },
-                legend: { labels: { color: '#e0e7ef', font: { family: 'Space Grotesk' } } }
-            },
-            scales: {
-                r: {
-                    min: 0, max: 1,
-                    ticks: { color: '#475569', backdropColor: 'transparent', stepSize: 0.25 },
-                    grid: { color: '#1c2d42' },
-                    pointLabels: { color: '#94a3b8', font: { family: 'Space Grotesk', size: 10 } }
-                }
-            }
-        }
-    });
-
-    // 5. Compare 25 Features Table
-    const tbody = document.querySelector('#compareFeaturesTable tbody');
-    tbody.innerHTML = '';
-
-    const qF = queryInter.features_dict;
-    const mF = matchData.features;
-
-    const rows = [
-        // SHAPE
-        { group: '📐 Hình dạng', name: 'Circularity (Độ tròn/gọn)', q: qF.shape.circularity, m: mF.shape.circularity, maxRef: 1.0 },
-        { group: '📐 Hình dạng', name: 'Solidity (Độ lồi/xẻ thùy)', q: qF.shape.solidity, m: mF.shape.solidity, maxRef: 1.0 },
-        { group: '📐 Hình dạng', name: 'Aspect Ratio (Tỉ lệ khung)', q: qF.shape.aspect_ratio, m: mF.shape.aspect_ratio, maxRef: 2.0 },
-        { group: '📐 Hình dạng', name: 'Extent (Chiếm diện tích hộp)', q: qF.shape.extent, m: mF.shape.extent, maxRef: 1.0 },
-        { group: '📐 Hình dạng', name: 'Hu Moment φ1 (Độ dẹt trục)', q: qF.shape.hu_moments[0], m: mF.shape.hu_moments[0], maxRef: 5.0 },
-        { group: '📐 Hình dạng', name: 'Hu Moment φ2 (Độ bất đối xứng)', q: qF.shape.hu_moments[1], m: mF.shape.hu_moments[1], maxRef: 10.0 },
-        { group: '📐 Hình dạng', name: 'Hu Moment φ3', q: qF.shape.hu_moments[2], m: mF.shape.hu_moments[2], maxRef: 15.0 },
-        { group: '📐 Hình dạng', name: 'Hu Moment φ4', q: qF.shape.hu_moments[3], m: mF.shape.hu_moments[3], maxRef: 15.0 },
-        { group: '📐 Hình dạng', name: 'Hu Moment φ5', q: qF.shape.hu_moments[4], m: mF.shape.hu_moments[4], maxRef: 25.0 },
-        { group: '📐 Hình dạng', name: 'Hu Moment φ6', q: qF.shape.hu_moments[5], m: mF.shape.hu_moments[5], maxRef: 20.0 },
-        { group: '📐 Hình dạng', name: 'Hu Moment φ7', q: qF.shape.hu_moments[6], m: mF.shape.hu_moments[6], maxRef: 25.0 },
-
-        // COLOR
-        { group: '🎨 Màu sắc', name: 'Hue Mean (Sắc thái chủ đạo H)', q: qF.color.h_mean, m: mF.color.h_mean, maxRef: 180.0 },
-        { group: '🎨 Màu sắc', name: 'Hue Std (Biến thiên sắc H)', q: qF.color.h_std, m: mF.color.h_std, maxRef: 50.0 },
-        { group: '🎨 Màu sắc', name: 'Saturation Mean (Độ bão hòa S)', q: qF.color.s_mean, m: mF.color.s_mean, maxRef: 255.0 },
-        { group: '🎨 Màu sắc', name: 'Saturation Std (Biến thiên S)', q: qF.color.s_std, m: mF.color.s_std, maxRef: 80.0 },
-        { group: '🎨 Màu sắc', name: 'Value Mean (Độ sáng V)', q: qF.color.v_mean, m: mF.color.v_mean, maxRef: 255.0 },
-        { group: '🎨 Màu sắc', name: 'Value Std (Biến thiên sáng V)', q: qF.color.v_std, m: mF.color.v_std, maxRef: 80.0 },
-
-        // TEXTURE
-        { group: '🧬 Gân lá', name: 'GLCM Contrast (Độ tương phản gân)', q: qF.texture.glcm_contrast, m: mF.texture.glcm_contrast, maxRef: 10.0 },
-        { group: '🧬 Gân lá', name: 'GLCM Dissimilarity (Độ dị biệt)', q: qF.texture.glcm_dissimilarity, m: mF.texture.glcm_dissimilarity, maxRef: 5.0 },
-        { group: '🧬 Gân lá', name: 'GLCM Homogeneity (Độ đồng nhất)', q: qF.texture.glcm_homogeneity, m: mF.texture.glcm_homogeneity, maxRef: 1.0 },
-        { group: '🧬 Gân lá', name: 'GLCM Energy (Năng lượng trật tự)', q: qF.texture.glcm_energy, m: mF.texture.glcm_energy, maxRef: 1.0 },
-        { group: '🧬 Gân lá', name: 'GLCM Correlation (Tương quan điểm)', q: qF.texture.glcm_correlation, m: mF.texture.glcm_correlation, maxRef: 1.0 },
-        { group: '🧬 Gân lá', name: 'GLCM ASM (Angular Second Moment)', q: qF.texture.glcm_asm, m: mF.texture.glcm_asm, maxRef: 0.5 },
-        { group: '🧬 Gân lá', name: 'Gray Mean (Trung bình mức xám)', q: qF.texture.gray_mean, m: mF.texture.gray_mean, maxRef: 255.0 },
-        { group: '🧬 Gân lá', name: 'Gray Std (Độ lệch chuẩn mức xám)', q: qF.texture.gray_std, m: mF.texture.gray_std, maxRef: 80.0 },
-
-        // EDGE & LOCAL DESCRIPTORS (HOG & DAISY)
-        { group: '⚡ HOG (Mục 3.3.4)', name: 'HOG Gradient Mean (Độ dốc vi sai)', q: (queryInter.hog_stats ? queryInter.hog_stats.mean : 0), m: (matchData.hog_stats ? matchData.hog_stats.mean : 0), maxRef: 0.2 },
-        { group: '⚡ HOG (Mục 3.3.4)', name: 'HOG Gradient Energy (Năng lượng biên)', q: (queryInter.hog_stats ? queryInter.hog_stats.energy : 0), m: (matchData.hog_stats ? matchData.hog_stats.energy : 0), maxRef: 50.0 },
-        { group: '🌸 DAISY (Mục 3.3.5)', name: 'DAISY Descriptor Mean (Mô tả hoa cúc)', q: (queryInter.daisy_stats ? queryInter.daisy_stats.mean : 0), m: (matchData.daisy_stats ? matchData.daisy_stats.mean : 0), maxRef: 0.1 },
-        { group: '🌸 DAISY (Mục 3.3.5)', name: 'DAISY Descriptor Energy (Năng lượng cục bộ)', q: (queryInter.daisy_stats ? queryInter.daisy_stats.energy : 0), m: (matchData.daisy_stats ? matchData.daisy_stats.energy : 0), maxRef: 2.0 }
-    ];
-
-    rows.forEach(r => {
-        const diff = Math.abs(r.q - r.m);
-        const rel = r.maxRef ? (diff / r.maxRef) : (diff / (Math.abs(r.q) + 1e-6));
-        
-        let pillClass = 'diff-good';
-        let pillText = 'Rất tương đồng';
-        if (rel > 0.35) {
-            pillClass = 'diff-far';
-            pillText = 'Khác biệt';
-        } else if (rel > 0.15) {
-            pillClass = 'diff-mid';
-            pillText = 'Tương đối';
-        }
-
-        tbody.innerHTML += `<tr>
-            <td style="color:var(--text); font-weight:500;">
-                <span style="color:var(--text-dim); font-size:0.7rem; display:block;">${r.group}</span>
-                ${r.name}
-            </td>
-            <td style="color:var(--accent);">${typeof r.q === 'number' ? r.q.toFixed(4) : r.q}</td>
-            <td style="color:var(--gold);">${typeof r.m === 'number' ? r.m.toFixed(4) : r.m}</td>
-            <td style="color:var(--text-dim);">${diff.toFixed(4)}</td>
-            <td><span class="diff-pill ${pillClass}">${pillText}</span></td>
-        </tr>`;
-    });
-}
-</script>
-</body>
-</html>
+  <script src="{{ url_for('static', filename='js/api.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/search-view.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/pipeline-view.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/database-view.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/evaluation-view.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/wiki-content.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/wiki-view.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body></html>

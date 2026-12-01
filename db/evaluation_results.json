@@ -1,0 +1,174 @@
+{
+  "num_queries": 40,
+  "num_db_images": 1200,
+  "pca_95_dims": 225,
+  "pca_vis_evr": [
+    32.07,
+    16.9,
+    12.22,
+    7.67,
+    6.66,
+    4.85,
+    3.6,
+    3.42,
+    2.59,
+    2.12
+  ],
+  "pca_vis_cumulative": [
+    32.07,
+    48.97,
+    61.19,
+    68.86,
+    75.53,
+    80.38,
+    83.98,
+    87.4,
+    89.99,
+    92.11
+  ],
+  "benchmarks": [
+    {
+      "feature_set": "core_16d",
+      "feature_set_label": "Bộ 1 — Core (16D) [Block L2]",
+      "metric": "euclidean",
+      "metric_label": "Euclidean",
+      "p_at_1": 65.0,
+      "p_at_3": 65.0,
+      "p_at_5": 60.5,
+      "map_at_5": 73.91
+    },
+    {
+      "feature_set": "core_16d",
+      "feature_set_label": "Bộ 1 — Core (16D) [Block L2]",
+      "metric": "manhattan",
+      "metric_label": "Manhattan",
+      "p_at_1": 62.5,
+      "p_at_3": 62.5,
+      "p_at_5": 59.5,
+      "map_at_5": 72.25
+    },
+    {
+      "feature_set": "core_16d",
+      "feature_set_label": "Bộ 1 — Core (16D) [Block L2]",
+      "metric": "cosine",
+      "metric_label": "Cosine",
+      "p_at_1": 65.0,
+      "p_at_3": 65.0,
+      "p_at_5": 60.5,
+      "map_at_5": 73.91
+    },
+    {
+      "feature_set": "ext_lbp_75d",
+      "feature_set_label": "Bộ 2A — Core + LBP (75D) [Block L2]",
+      "metric": "cosine",
+      "metric_label": "Cosine",
+      "p_at_1": 65.0,
+      "p_at_3": 68.33,
+      "p_at_5": 66.5,
+      "map_at_5": 75.25
+    },
+    {
+      "feature_set": "ext_lbp_75d",
+      "feature_set_label": "Bộ 2A — Core + LBP (75D) [Block L2]",
+      "metric": "euclidean",
+      "metric_label": "Euclidean",
+      "p_at_1": 65.0,
+      "p_at_3": 68.33,
+      "p_at_5": 66.5,
+      "map_at_5": 75.25
+    },
+    {
+      "feature_set": "ext_lbp_75d",
+      "feature_set_label": "Bộ 2A — Core + LBP (75D) [Z-Score thuần]",
+      "metric": "cosine",
+      "metric_label": "Cosine",
+      "p_at_1": 75.0,
+      "p_at_3": 73.33,
+      "p_at_5": 72.5,
+      "map_at_5": 81.4
+    },
+    {
+      "feature_set": "ext_hog_1780d",
+      "feature_set_label": "Bộ 2B — Core + HOG (1780D) [Block L2]",
+      "metric": "cosine",
+      "metric_label": "Cosine",
+      "p_at_1": 75.0,
+      "p_at_3": 70.0,
+      "p_at_5": 66.0,
+      "map_at_5": 82.22
+    },
+    {
+      "feature_set": "ext_hog_1780d",
+      "feature_set_label": "Bộ 2B — Core + HOG (1780D) [Block L2]",
+      "metric": "euclidean",
+      "metric_label": "Euclidean",
+      "p_at_1": 75.0,
+      "p_at_3": 70.0,
+      "p_at_5": 66.0,
+      "map_at_5": 82.22
+    },
+    {
+      "feature_set": "ext_hog_1780d",
+      "feature_set_label": "Bộ 2B — Core + HOG (1780D) [Z-Score thuần]",
+      "metric": "cosine",
+      "metric_label": "Cosine",
+      "p_at_1": 75.0,
+      "p_at_3": 70.0,
+      "p_at_5": 66.0,
+      "map_at_5": 78.41
+    },
+    {
+      "feature_set": "ext_pca_95",
+      "feature_set_label": "Bộ 2C — Full + PCA (95% var) [Block L2]",
+      "metric": "cosine",
+      "metric_label": "Cosine",
+      "p_at_1": 80.0,
+      "p_at_3": 75.83,
+      "p_at_5": 71.0,
+      "map_at_5": 82.76
+    },
+    {
+      "feature_set": "hue_hist_180d",
+      "feature_set_label": "Hue Histogram (180D)",
+      "metric": "chi_square",
+      "metric_label": "Chi-Square",
+      "p_at_1": 60.0,
+      "p_at_3": 49.17,
+      "p_at_5": 44.5,
+      "map_at_5": 66.73
+    },
+    {
+      "feature_set": "hue_hist_180d",
+      "feature_set_label": "Hue Histogram (180D)",
+      "metric": "intersection",
+      "metric_label": "Histogram Intersection",
+      "p_at_1": 52.5,
+      "p_at_3": 42.5,
+      "p_at_5": 43.0,
+      "map_at_5": 63.09
+    },
+    {
+      "feature_set": "rgb_hist_96d",
+      "feature_set_label": "RGB Histogram (96D)",
+      "metric": "chi_square",
+      "metric_label": "Chi-Square",
+      "p_at_1": 42.5,
+      "p_at_3": 32.5,
+      "p_at_5": 34.5,
+      "map_at_5": 49.45
+    }
+  ],
+  "best_per_species": {
+    "config": "Bộ 2C — Full + PCA (95% var) [Block L2] · Cosine",
+    "scores": {
+      "APPL": 20.0,
+      "CHER": 76.0,
+      "GRAP": 84.0,
+      "PEAC": 68.0,
+      "PEPP": 80.0,
+      "POTA": 92.0,
+      "STRA": 76.0,
+      "TOMA": 72.0
+    }
+  }
+}

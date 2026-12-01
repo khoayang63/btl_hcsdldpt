@@ -1,0 +1,218 @@
+/* CBLIR Single Token Source — adapted from Paperclip Design Kit
+ * Follows DESIGN.md: OKLCH Light/Dark semantic tokens, multiplicative radius ladder,
+ * InterVariable + Paper Mono, WCAG-tuned status palette, and focus ring tokens.
+ */
+@import "./motion-tokens.css";
+
+@font-face {
+  font-family: "InterVariable";
+  src: url("/static/fonts/InterVariable.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: "InterVariable";
+  src: url("/static/fonts/InterVariable-Italic.woff2") format("woff2");
+  font-display: swap;
+  font-style: italic;
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: "Paper Mono";
+  src: url("/static/fonts/PaperMono-Variable.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 800;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Typography families */
+  --font-sans: "InterVariable", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Paper Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* Named typography ramp (Paperclip ladder: normal 400 + semibold 600) */
+  --text-nano: 0.625rem;      /* 10px */
+  --text-micro: 0.6875rem;    /* 11px */
+  --text-xs: 0.75rem;         /* 12px */
+  --text-compact: 0.8125rem;  /* 13px */
+  --text-sm: 0.875rem;        /* 14px */
+  --text-base: 1rem;          /* 16px */
+  --text-lg: 1.125rem;        /* 18px */
+  --text-xl: 1.25rem;         /* 20px */
+  --text-2xl: 1.5rem;         /* 24px */
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.5;
+
+  --weight-normal: 400;
+  --weight-semibold: 600;
+
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.04em;
+  --tracking-eyebrow: 0.08em;
+  --tracking-caps: 0.1em;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+
+  /* Layout shell geometry */
+  --shell-sidebar-width: 15rem;      /* 240px */
+  --shell-header-height: 3.75rem;    /* 60px */
+  --row-height-comfortable: 2.75rem; /* 44px */
+  --row-height-compact: 2rem;        /* 32px */
+  --control-height: 2.25rem;         /* 36px */
+  --control-height-sm: 1.875rem;     /* 30px */
+
+  /* Multiplicative radius ladder driven by a single --radius knob */
+  --radius: 0.5rem;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-full: 9999px;
+
+  /* Semantic tier — Light Mode (OKLCH) */
+  --background: oklch(0.99 0 0);
+  --background-alt: oklch(0.965 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.955 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.965 0 0);
+  --muted-alt: oklch(0.945 0 0);
+  --muted-highlight: oklch(0.915 0 0);
+  --muted-foreground: oklch(0.47 0 0);
+  --accent: oklch(0.955 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.55 0.22 27.3);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.145 0 0 / 10%);
+  --control-border: oklch(0.84 0 0);
+  --input: oklch(0.86 0 0);
+  --ring: oklch(0.205 0 0);
+
+  /* Focus ring & scrollbar */
+  --focus-ring-stroke-width: 1px;
+  --focus-ring-halo-width: 3px;
+  --focus-ring-halo: color-mix(in srgb, var(--ring) 18%, transparent);
+  --focus-ring-shadow: 0 0 0 var(--focus-ring-halo-width) var(--focus-ring-halo);
+  --scrollbar-thumb: oklch(0.75 0 0);
+  --scrollbar-thumb-hover: oklch(0.6 0 0);
+  --scrollbar-size: 6px;
+
+  /* Sidebar */
+  --sidebar: oklch(0.97 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-accent: oklch(0.92 0 0);
+  --sidebar-border: oklch(0.145 0 0 / 10%);
+
+  /* Status tier (WCAG-tuned) */
+  --status-idle: #6b7280;
+  --status-running: #2563eb;
+  --status-paused: #d97706;
+  --status-review: #7c3aed;
+  --status-done: #15803d;
+  --status-error: #dc2626;
+
+  /* Tinted status surfaces via color-mix */
+  --status-running-bg: color-mix(in srgb, var(--status-running) 12%, transparent);
+  --status-done-bg: color-mix(in srgb, var(--status-done) 12%, transparent);
+  --status-paused-bg: color-mix(in srgb, var(--status-paused) 14%, transparent);
+  --status-error-bg: color-mix(in srgb, var(--status-error) 12%, transparent);
+  --status-review-bg: color-mix(in srgb, var(--status-review) 12%, transparent);
+  --status-idle-bg: color-mix(in srgb, var(--status-idle) 12%, transparent);
+
+  /* Chart & species palette (8 distinct botanical/data-viz hues) */
+  --chart-1: #2563eb;
+  --chart-2: #16a34a;
+  --chart-3: #d97706;
+  --chart-4: #dc2626;
+  --chart-5: #7c3aed;
+  --chart-6: #0891b2;
+  --chart-7: #db2777;
+  --chart-8: #65a30d;
+
+  /* Overlay backdrop */
+  --backdrop: oklch(0 0 0 / 55%);
+  --shadow-popover: 0 12px 32px oklch(0 0 0 / 12%);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Semantic tier — Paperclip Dark Mode neutral palette */
+  --background: #1a1a1a;
+  --background-alt: #141414;
+  --foreground: #fafafa;
+  --card: #1f1f1f;
+  --card-foreground: #fafafa;
+  --popover: #1a1a1a;
+  --popover-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #141414;
+  --secondary: #262626;
+  --secondary-foreground: #fafafa;
+  --muted: #222222;
+  --muted-alt: #282828;
+  --muted-highlight: #333333;
+  --muted-foreground: #a1a1aa;
+  --accent: #2c2c2c;
+  --accent-foreground: #fafafa;
+  --destructive: #ef4444;
+  --destructive-foreground: #fafafa;
+  --border: oklch(1 0 0 / 10%);
+  --control-border: #3a3a3a;
+  --input: #2e2e2e;
+  --ring: #fafafa;
+
+  --focus-ring-halo: color-mix(in srgb, var(--ring) 20%, transparent);
+  --scrollbar-thumb: oklch(0.38 0 0);
+  --scrollbar-thumb-hover: oklch(0.5 0 0);
+
+  --sidebar: #222222;
+  --sidebar-foreground: #fafafa;
+  --sidebar-accent: #333333;
+  --sidebar-border: oklch(1 0 0 / 10%);
+
+  /* Dark-mode status hues */
+  --status-idle: #9ca3af;
+  --status-running: #60a5fa;
+  --status-paused: #fbbf24;
+  --status-review: #a78bfa;
+  --status-done: #34d06f;
+  --status-error: #f87171;
+
+  --chart-1: #60a5fa;
+  --chart-2: #34d399;
+  --chart-3: #fbbf24;
+  --chart-4: #f87171;
+  --chart-5: #a78bfa;
+  --chart-6: #22d3ee;
+  --chart-7: #f472b6;
+  --chart-8: #a3e635;
+
+  --backdrop: oklch(0 0 0 / 72%);
+  --shadow-popover: 0 16px 40px oklch(0 0 0 / 48%);
+}
+
+/* ── ALLOWLIST (used by scripts/check-token-gates.mjs) ────────────────────
+ * Add justified exceptions here in the format:
+ * allow path/to/file — reason why value cannot be tokenized
+ */
