@@ -10,8 +10,6 @@
   - Dương Đăng Khoa — `B23DCCN441`
   - Ngô Thanh Hải — `B23DCCN273`
 
-> **Ghi chú đồng bộ:** Mọi điểm đối chiếu chi tiết giữa Báo cáo lần 1 và hệ thống thực tế (các phần khớp 100%, các phần nâng cấp và các điểm nhỏ cần lưu ý) được tổng hợp riêng tại tệp [`report/doi_chieu_dong_bo_bao_cao_1_va_2.md`](./doi_chieu_dong_bo_bao_cao_1_va_2.md).
-
 ---
 
 ## MỤC LỤC
@@ -49,7 +47,7 @@ Trước khi trích đặc trưng, mọi ảnh đầu vào (cả ảnh nạp và
 
 ### 1.2.1. Chuẩn hóa ảnh về khung vuông `256 × 256` bảo toàn tỷ lệ
 
-**Công thức tỷ lệ (đồng bộ Mục 1.3.2 Báo cáo 1):** Với ảnh gốc kích thước $W \times H$ và cạnh đích $S = 256$:
+**Công thức tỷ lệ:** Với ảnh gốc kích thước $W \times H$ và cạnh đích $S = 256$:
 
 $$s = \frac{S}{\max(W, H)}, \qquad W' = \text{round}(W \cdot s), \qquad H' = \text{round}(H \cdot s)$$
 
@@ -139,7 +137,7 @@ def _segment_otsu(img_bgr):
 
 Trong quá trình thực nghiệm trên 1.200 ảnh thực tế, thuật toán Otsu dễ bị lỗi trên các mẫu lá có đốm vàng sáng hoặc nền xám gần độ sáng của lá (tạo mặt nạ bị khuyết hình chữ C làm sai lệch mạnh `Circularity` và `Solidity`). Do đó hệ thống nâng cấp tách nền mặc định bằng mô hình phân đoạn **`ZhengPeng7/BiRefNet_lite`** (suy luận không huấn luyện lại ở kích thước $1024 \times 1024$, lấy xác suất `sigmoid > 0.5` rồi đưa qua `_largest_contour_from_mask`), đồng thời vẫn giữ `Otsu` làm tùy chọn thứ 2 trên Web UI và cơ chế dự phòng (`otsu_fallback`). Toàn bộ 1.200 mặt nạ trong `dataset/masks/` được tạo sẵn bằng `BiRefNet_lite`.
 
-> **[HÌNH 1 — PLACEHOLDER: Dán ảnh chụp Tab `1. Segmentation` trong Web Demo hiển thị 4 khung: Ảnh chuẩn hóa 256×256, Binary Mask, Contour xanh lá, và Leaf Cutout]**
+![Hình 1: Kết quả phân đoạn tách nền (Tab 1. Segmentation) hiển thị 4 khung: Ảnh chuẩn hóa 256×256, Binary Mask, Contour xanh lá và Leaf Cutout](./figures/report2/fig01_tab1_segmentation.png)
 
 ---
 
@@ -231,11 +229,11 @@ $$\text{Aspect Ratio} = \frac{W_b}{H_b}, \qquad \text{Circularity} = \frac{4\pi 
 
 $$\text{Eccentricity (tham khảo)} = \sqrt{1 - \left(\frac{b}{a}\right)^2}$$
 
-**Ý nghĩa trực quan:**
-- `Aspect Ratio` phân biệt lá thuôn dài (*Đào*) với lá bầu rộng (*Khoai tây, Nho*).
-- `Circularity` gần `1` với lá tròn mép trơn (*Ớt chuông*), tụt mạnh khi mép răng cưa sâu hoặc xẻ thùy (*Cà chua, Nho*) vì chu vi $P$ tăng vọt.
-- `Solidity` phát hiện các vết lõm/xẻ thùy sâu (*Cà chua* có `Solidity` thấp nhất vì nhiều khe trống giữa đường bao và bao lồi).
-- `Extent` đo mức độ phiến lá lấp đầy khung bao chữ nhật.
+**Ý nghĩa trực quan (đối chứng trên 1.200 ảnh trong CSDL SQLite, 150 lá/loài):**
+- `Aspect Ratio` ($W_b/H_b$) đạt giá trị trung bình cao ở nhóm lá bầu rộng (*Dâu tây* `0.970`, *Khoai tây* `0.957`, *Nho* `0.951`) và thấp hơn ở nhóm lá thon dài hoặc xẻ không đều (*Đào* `0.853`, *Cà chua* `0.853`). Tuy nhiên do khung bao `cv2.boundingRect` thẳng đứng nhạy với góc đặt lá nghiêng, chỉ số `Eccentricity` (*Đào* `0.884` cao nhất vs *Nho* `0.422` thấp nhất) và `Extent` (*Đào* `0.450` thấp nhất) phản ánh rõ hơn độ thon dài của phiến lá.
+- `Circularity` đạt giá trị trung bình cao nhất ở nhóm lá bầu, mép trơn hoặc ít khía (*Khoai tây* `0.678`, *Ớt chuông* `0.659`), giảm mạnh xuống `0.44–0.48` khi lá xẻ thùy sâu (*Cà chua* `0.476`, *Nho* `0.465`) hoặc quá thon dài (*Đào* `0.444`) do chu vi $P$ tăng lớn so với diện tích $A$.
+- `Solidity` phát hiện các vết lõm/xẻ thùy sâu (*Cà chua* và *Nho* đồng hạng thấp nhất với `0.852` vì nhiều khe trống giữa đường bao và bao lồi, so với *Khoai tây* `0.945`, *Dâu tây* `0.925` và *Ớt chuông* `0.918`).
+- `Extent` đo mức độ phiến lá lấp đầy khung bao chữ nhật (cao nhất ở *Dâu tây* `0.683`, *Khoai tây* `0.647`; thấp nhất ở *Đào* `0.450`).
 
 **Code triển khai (`extract_geometric_morphology`):**
 
@@ -309,7 +307,7 @@ def extract_hog_features(gray_img, mask=None, target_size=(64, 64)):
 **Giải thích từng bước:**
 1. **`cv2.bitwise_and(gray_img, gray_img, mask=mask)`**: Đưa toàn bộ nền về màu đen tuyệt đối (`0`), nhờ đó gradient $M$ chỉ nổi mạnh đúng tại **đường viền mép lá** và **hệ gân chính**, triệt tiêu gradient nhiễu từ phông nền.
 2. **`cv2.resize(..., (64, 64), cv2.INTER_AREA)`**: Đưa về đúng kích thước $64 \times 64$ để đảm bảo số chiều cố định `1764D`.
-3. **`skimage.feature.hog(...)`**: Tự động thực hiện tính đạo hàm, gán bin 9 hướng có nội suy tuyến tính, trượt khối $2 \times 2$ và chuẩn hóa `L2-Hys`.
+3. **`skimage.feature.hog(...)`**: Tự động thực hiện tính đạo hàm sai phân trung tâm `[-1, 0, 1]`, gán độ lớn gradient vào 9 bin góc rời `[0°–20°), [20°–40°), ..., [160°–180°)` của từng cell, trượt khối $2 \times 2$ và chuẩn hóa `L2-Hys` (chặn trần `0.2` chống viền quá chói rồi chuẩn hóa L2 lại).
 
 ---
 
@@ -361,7 +359,7 @@ def extract_glcm_features(gray_img, mask=None):
 
 $$\text{LBP}_{8,1}(x_c, y_c) = \sum_{p=0}^{7} s(g_p - g_c)\cdot 2^p, \qquad s(u) = \begin{cases} 1, & u \ge 0 \\ 0, & u < 0 \end{cases}$$
 
-Một mã nhị phân 8-bit được gọi là **đồng nhất (Uniform)** nếu có **tối đa 2 lần chuyển bit** $0 \leftrightarrow 1$ trên vòng tròn 8 bit (tương ứng các cấu trúc cơ bản: đốm, cạnh phẳng, góc, viền gân). Số mẫu đồng nhất là $P(P-1) + 2 = 8 \times 7 + 2 = 58$, cộng thêm **1 bin gom tất cả mẫu nhiễu không đồng nhất** $\Rightarrow$ đúng **$59$ bins**.
+Một mã nhị phân 8-bit được gọi là **đồng nhất (Uniform)** nếu có **tối đa 2 lần chuyển bit** $0 \leftrightarrow 1$ trên vòng tròn 8 bit (tương ứng các cấu trúc cơ bản: đốm, cạnh phẳng, góc, viền gân). Theo định nghĩa gốc không bất biến xoay (`nri_uniform`), có $P(P-1) + 2 = 58$ mẫu đồng nhất cộng `1` bin gom mẫu không đồng nhất $\Rightarrow$ khung vector chuẩn **`59` bins**. Trong triển khai thực tế bằng `skimage.feature.local_binary_pattern(..., method="uniform")`, thư viện áp dụng biến thể **Uniform bất biến xoay (`riu2`)** chỉ sinh đúng **$P + 2 = 10$ mã nguyên (`0..9`)** (bin `0..8` phân loại theo số bit `1`, bin `9` gom toàn bộ mẫu không đồng nhất); vector `59D` lưu trong SQLite chứa toàn bộ phân bố xác suất ở `10` bin đầu (`sum(bin 0..9) = 1.0`, các bin `10..58` bằng `0`).
 
 **Code triển khai (`extract_lbp_features`):**
 
@@ -378,8 +376,8 @@ def extract_lbp_features(gray_img, mask=None, P=8, R=1, method="uniform"):
 ```
 
 **Giải thích từng bước:**
-1. **`local_binary_pattern(gray_img, P=8, R=1, method="uniform")`**: Sinh bản đồ mã kết cấu `lbp_map` mang giá trị nguyên `0..58` tại từng pixel. Vì chỉ so sánh dấu lớn hơn/nhỏ hơn (`g_p >= g_c`), LBP **bất biến hoàn toàn với sự tăng/giảm độ sáng đơn điệu**.
-2. **`lbp_map[mask > 0]` + `np.histogram(..., bins=59)`**: Chỉ thống kê phân bố vi kết cấu trên bề mặt biểu bì lá, chuẩn hóa L1 về tổng `1.0`.
+1. **`local_binary_pattern(gray_img, P=8, R=1, method="uniform")`**: Sinh bản đồ mã kết cấu `lbp_map` gồm 10 mã đồng nhất bất biến xoay (`0..9`) tại từng pixel. Vì chỉ so sánh dấu lớn hơn/nhỏ hơn (`g_p >= g_c`), LBP **bất biến hoàn toàn với sự tăng/giảm độ sáng đơn điệu và góc xoay của lá**.
+2. **`lbp_map[mask > 0]` + `np.histogram(..., bins=59)`**: Chỉ thống kê phân bố vi kết cấu trên bề mặt biểu bì lá, chuẩn hóa L1 về tổng `1.0` trên khung 59 chiều.
 
 ---
 
@@ -495,7 +493,9 @@ Mã khởi tạo lược đồ tại `src/database.py` (`init_db`):
      Phục vụ lọc, tìm kiếm và sắp xếp trực tiếp bằng SQL trên giao diện Quản lý CSDL.
 - **Đồng bộ tự động với Cache tìm kiếm (`db/feature_cache.npz`):** Script `extract_features.py` nạp trọn vẹn 1.200 ảnh vào SQLite chỉ trong **`25.6 giây`** (`46.9 ảnh/giây`), đồng thời gọi `rebuild_cache_from_db()` để tính Z-Score, ma trận Block L2-Norm, mô hình PCA 2D/3D/95% và ngưỡng P95 OOD. Khi người dùng **Thêm** hoặc **Xóa** ảnh qua Web UI (CRUD), hệ thống tự động gọi lại `rebuild_cache_from_db()` và `engine.reload()` để chỉ mục tìm kiếm luôn đồng bộ tức thời với SQLite.
 
-> **[HÌNH 2 — PLACEHOLDER: Dán ảnh chụp tab `Quản lý CSDL` (bảng 1.200 đối tượng) và Modal `Chi tiết` hiển thị Metadata + Bảng 16D + JSON Vector lưu trong SQLite]**
+![Hình 2a: Giao diện Quản trị CSDL SQLite hiển thị thống kê và bảng 1.200 đối tượng ảnh lá](./figures/report2/fig02a_db_table.png)
+
+![Hình 2b: Modal Chi tiết đối tượng lá hiển thị Metadata, bảng 16 đặc trưng cốt lõi và JSON Vector lưu trong SQLite](./figures/report2/fig02b_db_detail_modal.png)
 
 ---
 
@@ -582,7 +582,7 @@ Một điểm quan trọng của Yêu cầu 4 là hệ thống phải xử lý t
 - Kích thước chuẩn hóa: `256 × 256 px` · Phương pháp tách nền: **`birefnet`**
 - Diện tích phiến lá `Area`: **`36,882.5 px²`** · Chu vi `Perimeter`: **`762.4 px`** · `Eccentricity` (tham khảo): **`0.5583`**
 
-> **[HÌNH 3 — PLACEHOLDER: Dán ảnh chụp Tab `1. Segmentation` và Tab `2. Shape & HOG` của ảnh truy vấn `query_potato_291`]**
+![Hình 3: Kết quả trích rút hình dạng & biên dạng HOG (Tab 2. Shape & HOG) của ảnh truy vấn query_potato_291](./figures/report2/fig03_tab2_shape_hog.png)
 
 #### Bước 2 — Bảng giá trị 16 đặc trưng cốt lõi (Raw → Z-Score) & Thống kê LBP/HOG
 
@@ -610,7 +610,11 @@ Một điểm quan trọng của Yêu cầu 4 là hệ thống phải xử lý t
   - **Uniform LBP (`59D`):** `Entropy = 3.2751`, đỉnh tần suất tại `Bin 9` (`0.1467`).
   - **HOG (`1764D`):** `Mean = 0.1265`, `Std = 0.1085`, `Max = 0.9107`, tổng năng lượng $\sum h_i^2 = 49.0000$ (đúng bằng 49 block chuẩn L2).
 
-> **[HÌNH 4 — PLACEHOLDER: Dán ảnh chụp Tab `3. Color (HSV & RGB)`, Tab `4. Texture (GLCM & LBP)` và Tab `5. Vector 16D & Z-Score`]**
+![Hình 4a: Kết quả phân tích phổ màu HSV Color Moments, Hue Histogram (180D) và RGB Histogram (96D) tại Tab 3. Color](./figures/report2/fig04a_tab3_color.png)
+
+![Hình 4b: Bản đồ nhiệt ma trận đồng xuất hiện GLCM và biểu đồ phân bố Uniform LBP tại Tab 4. Texture](./figures/report2/fig04b_tab4_texture.png)
+
+![Hình 4c: Bảng đối chiếu 16 đặc trưng cốt lõi từ giá trị thô (Raw) sang chuẩn hóa Z-Score tại Tab 5. Vector 16D](./figures/report2/fig04c_tab5_vector16d.png)
 
 #### Bước 3 — Cân bằng khối Block L2-Norm & Chiếu PCA 225D
 5 khối Z-Score được chuẩn hóa L2 từng khối về độ dài đơn vị `1.0`, sau đó nhân $\sqrt{w_k}$ theo trọng số: `HOG 30%` (thay vì `95.9%` nếu để thô) · `LBP 25%` (`3.2%` thô) · `Shape 20%` (`0.2%` thô) · `GLCM 15%` (`0.3%` thô) · `Color 10%` (`0.3%` thô), rồi chiếu qua ma trận PCA đã huấn luyện từ `1839D → 225D`.
@@ -631,25 +635,24 @@ Một điểm quan trọng của Yêu cầu 4 là hệ thống phải xử lý t
   - `nearest_distance = 0.3200` < ngưỡng nội bộ `P95 = 0.3755` (trung vị `0.2548`, tỷ lệ `0.852×`).
   - Mức đồng thuận Top-5: **`100%` (`5/5` đều là `POTA`)** → Trạng thái: **`known` — Khớp tin cậy với loài trong CSDL**.
 
-> **[HÌNH 5 — PLACEHOLDER: Dán ảnh chụp Danh sách Top-5 & Tab `6. Similarity & Distances` của truy vấn `query_potato_291`]**
->
-> **[HÌNH 6 — PLACEHOLDER: Dán ảnh chụp Modal `Đối chiếu Side-by-Side` (4 tab: Tổng quan & Hình học, Segmentation, Color, Texture) giữa Query và `LEAF_POTA_0044`]**
+![Hình 5: Phân bổ trọng số khối Block L2-Norm và bảng khoảng cách thành phần Top-5 tại Tab 6. Similarity & Distances](./figures/report2/fig05_tab6_similarity.png)
+
+![Hình 6: Modal Đối chiếu Side-by-Side (Tab 1. Tổng quan & Hình học) giữa ảnh truy vấn query_potato_291 và kết quả #1 LEAF_POTA_0044](./figures/report2/fig06_compare_tab1.png)
 
 ---
 
 ### 2.2.2. Trường hợp 2: Ảnh đầu vào thuộc loài KHÔNG CÓ trong CSDL (Kiểm chứng OOD)
 
-Khi đưa vào một ảnh đối tượng có hình thái sắc cạnh và phổ màu không thuộc bất kỳ loài nào trong 8 loài đã lưu (ví dụ lá/vật thể ngoài CSDL mang sắc tím đỏ và đường bao sao nhọn):
-- **Khoảng cách đánh giá OOD:** `nearest_distance = 2.3163` vượt xa ngưỡng `P95 = 0.5946` (**tỷ lệ `3.90×`**).
-- **Đồng thuận loài Top-5:** Chỉ đạt `60%` (phân tán giữa `APPL`, `CHER`, `PEAC`), `confidence = 18.0%`.
-- **Phản hồi hệ thống:** Bật banner cảnh báo **`out_of_distribution — Cảnh báo: Khả năng thuộc loài ngoài CSDL`**, đồng thời **vẫn trả đầy đủ 5 ảnh gần nhất** theo thứ tự giảm dần độ tương đồng:
-  1. `LEAF_APPL_0115` (`56.77%`, `Dist 0.4323`)
-  2. `LEAF_APPL_0081` (`54.53%`, `Dist 0.4547`)
-  3. `LEAF_CHER_0142` (`54.31%`, `Dist 0.4569`)
-  4. `LEAF_PEAC_0112` (`54.14%`, `Dist 0.4586`)
-  5. `LEAF_APPL_0114` (`54.07%`, `Dist 0.4593`)
+Khi tải lên một ảnh **lá Phong đỏ (*Acer palmatum*)** — loài không tồn tại trong 8 loài đã lưu, mang sắc đỏ thẫm (`H Mean = 167.72`, độ lệch `Z = +10.65σ`) và dáng 7 thùy chân vịt xẻ sâu (`Solidity = 0.4397`, `Z = -6.78σ`; `Circularity = 0.0892`, `Z = -3.46σ`):
+- **Khoảng cách đánh giá OOD (kiểm tra kép Core 16D thô):** `nearest_distance = 2.9017` vượt xa ngưỡng nội bộ `P95 = 0.5946` (**tỷ lệ `4.88×`**), `Tin cậy ước lượng = 30%`. Dù khoảng cách trên không gian PCA-Cosine chuẩn hóa L2 vẫn hội tụ về một loài (`100% APPL`), lớp kiểm tra kép `Core 16D` thô đã chặn đứng hiện tượng kéo ngoại lai về mặt cầu đơn vị và phát hiện chính xác loài ngoài CSDL.
+- **Phản hồi hệ thống:** Bật banner cảnh báo đỏ **`out_of_distribution — Cảnh báo: Khả năng thuộc loài ngoài CSDL`**, đồng thời **vẫn trả đầy đủ 5 ảnh gần nhất** theo thứ tự giảm dần độ tương đồng:
+  1. `LEAF_APPL_0115` (`68.70%`, `Dist 0.3130`)
+  2. `LEAF_APPL_0030` (`66.36%`, `Dist 0.3364`)
+  3. `LEAF_APPL_0046` (`65.88%`, `Dist 0.3412`)
+  4. `LEAF_APPL_0009` (`65.42%`, `Dist 0.3458`)
+  5. `LEAF_APPL_0033` (`63.29%`, `Dist 0.3671`)
 
-> **[HÌNH 7 — PLACEHOLDER: Dán ảnh chụp màn hình Demo khi tải lên 1 ảnh lá thuộc loài KHÔNG CÓ trong 8 loài (ví dụ lá Phong/lá Xoài/lá Bàng) hiển thị banner cảnh báo đỏ OOD + Top-5 ảnh gần nhất]**
+![Hình 7: Kiểm chứng truy vấn loài ngoài CSDL (lá Phong đỏ Acer palmatum) — Hệ thống bật banner cảnh báo đỏ OOD (tỷ lệ 4.88× ngưỡng P95) và vẫn xuất đủ Top-5 mẫu lá gần nhất](./figures/report2/fig07_ood_maple_leaf.png)
 
 ---
 
@@ -691,21 +694,21 @@ $$\text{AP@5}(q) = \frac{1}{\min(5, R_q)} \sum_{k=1}^{5} P_q@k \cdot \text{rel}_
    - Với **Bộ 2C (`Full + PCA 95%`)**: So với Z-Score thuần trước nâng cấp (`394D · P@1 = 72.5% · P@5 = 66.0% · mAP@5 = 77.95%`), áp dụng Block L2-Norm giúp tăng **`+4.81% mAP@5`** (`→ 82.76%`), **`+7.5% P@1`** (`→ 80.0%`), **`+5.0% P@5`** (`→ 71.0%`), đồng thời nén gọn số chiều PCA từ **`394D` xuống `225D`** (giảm `87.8%` kích thước so với vector gốc `1839D`) vì PCA không còn bị 1764 chiều HOG áp đảo.
    - Với **Bộ 2B (`Core + HOG 1780D`)**: `mAP@5` tăng **`+3.81%`** (`78.41% → 82.22%`).
    - *Ghi nhận toán học:* Trên vector chuẩn hóa Block L2 có độ dài đơn vị $\|u\|_2 = 1$, $\|u-v\|_2^2 = 2(1 - \cos\theta)$ nên **Cosine và Euclidean cho thứ tự xếp hạng Top-K hoàn toàn tương đương nhau** (khớp 100% số liệu bảng trên).
-3. **Thử nghiệm đối chứng xoay trục chính PCA (Lý do giữ nguyên tư thế ảnh chuẩn hóa):**
-   - Nhóm đã thử nghiệm bước xoay thẳng trục chính bằng PCA về `0°` (theo gợi ý Mục 1.5.2d Báo cáo 1). Tuy nhiên trên các loài lá bầu tròn/xẻ thùy rộng (*Cherry, Apple, Pepper, Grape*), hai trị riêng xấp xỉ nhau ($\lambda_1/\lambda_2 \approx 1.04$) nên trục PCA dễ nhảy lệch $90^\circ/180^\circ$ ngẫu nhiên và phép nội suy xoay làm mờ mép răng cưa, kéo `P@5` của Bộ 2C tụt từ `71.0%` xuống `64.0%`. Giữ nguyên ảnh chuẩn hóa sắc nét kết hợp Block L2-Norm cho kết quả tối ưu nhất.
+3. **Lý do giữ nguyên tư thế ảnh chuẩn hóa (không xoay trục chính bằng PCA):**
+   - Đối với các loài lá gần tròn hoặc xẻ thùy rộng (*Nho* `Ecc = 0.422`, *Dâu tây* `0.538`, *Ớt chuông* `0.553`), hai bán trục chính chênh lệch nhỏ nên hướng trục chính PCA dễ bị đảo chiều ngẫu nhiên $90^\circ/180^\circ$, đồng thời phép nội suy xoay ảnh làm mờ chi tiết mép răng cưa. Do các đặc trưng `HSV Color`, `GLCM` (trung bình 8 hướng), `Uniform LBP` (bất biến xoay `riu2`), `Circularity` và `Solidity` đã có tính bất biến xoay tốt, hệ thống giữ nguyên ảnh chuẩn hóa sắc nét kết hợp `Block L2-Norm`.
 
 ### 2.3.4. Đánh giá chi tiết `P@5` theo từng loài (Cấu hình tốt nhất Bộ 2C — `225D · Cosine`)
 
-| Loài lá cây | Mã | `P@5` | Phân tích nguyên nhân hình thái |
+| Loài lá cây | Mã | `P@5` | Phân tích nguyên nhân hình thái (kèm số liệu trung bình 1.200 lá DB) |
 | :--- | :---: | :---: | :--- |
-| **Khoai tây (Potato)** | `POTA` | **`92.0%`** | Bề mặt sần nhám có lông tơ + dáng trứng rộng tạo cụm rất tách biệt về LBP & GLCM. |
-| **Nho (Grape)** | `GRAP` | **`84.0%`** | Lá xẻ thùy chân vịt + răng cưa tam giác to bản giúp HOG và Circularity nhận diện cực rõ. |
-| **Ớt chuông (Pepper)** | `PEPP` | **`80.0%`** | Mép lá trơn nguyên 100% (`Entire margin`), đường bao mượt khác hẳn các loài răng cưa. |
-| **Anh đào (Cherry)** | `CHER` | **`76.0%`** | Bề mặt bóng sáp (`Homogeneity` cao) + răng cưa kép nhỏ mịn. |
-| **Dâu tây (Strawberry)** | `STRA` | **`76.0%`** | Răng cưa bản rộng sắc + gân phụ nổi cộm rõ rệt trên GLCM và HOG. |
-| **Cà chua (Tomato)** | `TOMA` | **`72.0%`** | Xẻ thùy sâu phức tạp (`Solidity` thấp nhất); tăng vọt từ `44% → 72%` nhờ Block L2-Norm. |
-| **Đào (Peach)** | `PEAC` | **`68.0%`** | Dáng mũi mác thuôn dài dễ nhận diện; một số mẫu đặt chéo làm `Aspect Ratio` bị nhiễu. |
-| **Táo tây (Apple)** | `APPL` | **`20.0%`** | **Điểm nghẽn chính:** Dáng bầu dục cân đối + răng cưa nhỏ mịn + gân lông chim rất trung tính, trùng lặp vùng hình thái với `Cherry`, `Peach` và `Strawberry` (cùng họ *Rosaceae*). |
+| **Khoai tây (Potato)** | `POTA` | **`92.0%`** | Dáng trứng rộng (`Circularity = 0.678` `#1`, `Solidity = 0.945` `#1`) kết hợp bề mặt nhám (`GLCM Contrast = 8.29` `#3`, `Homogeneity = 0.607` `#7`) tạo cụm tách biệt rõ trên Shape, GLCM và LBP. |
+| **Nho (Grape)** | `GRAP` | **`84.0%`** | Phiến lá xòe rộng xẻ thùy chân vịt (`Eccentricity = 0.422` `#8`, `Solidity = 0.852` đồng hạng thấp nhất, `Circularity = 0.465` `#7`) và độ biến thiên biên mạnh (`HOG Mean = 0.124` `#1`, `GLCM Contrast = 8.48` `#2`). |
+| **Ớt chuông (Pepper)** | `PEPP` | **`80.0%`** | Mép lá trơn nguyên (`Entire margin`), đường bao mượt và ổn định (`Circularity = 0.659` `#2`, `Solidity = 0.918 ± 0.040` `#3`). |
+| **Anh đào (Cherry)** | `CHER` | **`76.0%`** | Bề mặt bóng mịn và đồng đều màu sắc (`GLCM Homogeneity = 0.747` `#2`, `Correlation = 0.945` `#1`, `LBP Entropy = 3.13` và `H_std = 6.07` thấp nhất 8 loài). |
+| **Dâu tây (Strawberry)** | `STRA` | **`76.0%`** | Răng cưa bản rộng và hệ gân phụ nổi cộm rõ rệt nhất 8 loài (`GLCM Contrast = 11.00` `#1`, `Homogeneity = 0.563` `#8`, `HOG Mean = 0.119` `#2`). |
+| **Cà chua (Tomato)** | `TOMA` | **`72.0%`** | Lá xẻ thùy sâu phức tạp (`Solidity = 0.852` đồng hạng thấp nhất cùng `GRAP`, `Circularity = 0.476` `#6`, `Aspect Ratio = 0.853` `#8`). |
+| **Đào (Peach)** | `PEAC` | **`68.0%`** | Dáng mũi mác rất thuôn dài và bề mặt mịn (`Eccentricity = 0.884` `#1`, `Extent = 0.450` `#8`, `Homogeneity = 0.783` `#1`); tuy nhiên `82.6%` (`90/109`) mẫu lá rất dài trong DB đặt nghiêng làm `boundingRect Aspect Ratio > 0.75`, gây nhầm chủ yếu sang `APPL` (`7/25` kết quả Top-5). |
+| **Táo tây (Apple)** | `APPL` | **`20.0%`** | **Điểm nghẽn chính:** Các chỉ số hình học và kết cấu đều nằm ở vùng trung tính giữa bảng (`AR #6`, `Circ #4`, `Solid #5`, `GLCM Cont #6`, `Homog #3`), dẫn tới trùng lặp mạnh nhất với **`Cherry` (`8/25` kết quả Top-5)** và **`Peach` (`6/25` kết quả Top-5)** (cùng họ *Rosaceae*). |
 
 ### 2.3.5. Đánh giá hiệu năng thời gian & lưu trữ
 
@@ -715,12 +718,14 @@ $$\text{AP@5}(q) = \frac{1}{\min(5, R_q)} \sum_{k=1}^{5} P_q@k \cdot \text{rel}_
   - Với **`BiRefNet_lite`** (trên GPU RTX 4060 sau khi nạp model): **`402.0 ms/query`** (~0.4 giây).
 - **Dung lượng lưu trữ:** SQLite `db/leaf_database.db` = **`14.57 MB`**; Cache chỉ mục `db/feature_cache.npz` = **`13.67 MB`**; PCA 95% nén vector truy vấn từ `1839D` còn **`225D`** (tiết kiệm **`87.8%`** dung lượng tìm kiếm).
 
-> **[HÌNH 8 — PLACEHOLDER: Dán ảnh chụp tab `Đánh giá & PCA` hiển thị Biểu đồ Benchmark 13 cấu hình, biểu đồ `P@5` theo 8 loài và Bản đồ phân cụm PCA 2D/3D]**
+![Hình 8a: Biểu đồ đối sánh Benchmark 13 cấu hình (P@1, P@3, P@5, mAP@5) và biểu đồ P@5 theo 8 loài trên tab Đánh giá & PCA](./figures/report2/fig08a_eval_benchmark.png)
+
+![Hình 8b: Bản đồ phân cụm 1.200 lá trong không gian PCA và đường cong phương sai tích lũy](./figures/report2/fig08b_eval_pca.png)
 
 ### 2.3.6. Tổng kết ưu điểm và hạn chế
 
 - **Ưu điểm:** Hệ thống minh bạch hoàn toàn (*Explainable CBIR*), mọi đặc trưng đều giải thích được về mặt thực vật học; độ chính xác cao (`mAP@5 = 82.76%`, `P@1 = 80.0%`); phát hiện tin cậy loài ngoài CSDL (OOD); quản trị CRUD SQLite đồng bộ chỉ mục tức thì; tốc độ truy vấn dưới `0.5 giây`.
-- **Hạn chế:** Các loài cùng họ *Rosaceae* có dáng bầu dục trung tính và răng cưa rất mịn (đặc biệt là `Apple`, `P@5 = 20%`) khó phân tách chỉ bằng đặc trưng thủ công ở độ phân giải `64×64` của HOG; một số lá thuôn dài đặt nghiêng $45^\circ$ (như `Peach`) làm khung bao thẳng đứng `cv2.boundingRect` thay đổi `Aspect Ratio`.
+- **Hạn chế:** Các loài cùng họ *Rosaceae* có dáng bầu dục trung tính và răng cưa mịn (đặc biệt là `Apple`, `P@5 = 20%`, nhầm chủ yếu sang `Cherry` và `Peach`) khó phân tách chỉ bằng đặc trưng thủ công ở độ phân giải `64×64` của HOG; các lá thuôn dài đặt nghiêng (như `Peach`, nơi `82.6%` mẫu lá rất dài có `boundingRect Aspect Ratio > 0.75`) làm khung bao thẳng đứng `cv2.boundingRect` giảm khả năng phân biệt độ thon dài.
 
 ---
 
@@ -739,19 +744,20 @@ $$\text{AP@5}(q) = \frac{1}{\min(5, R_q)} \sum_{k=1}^{5} P_q@k \cdot \text{rel}_
 .\venv\Scripts\python.exe app.py
 ```
 
-Kết quả kiểm thử tự động (`test/verify_cblir.py`): **ALL 7 VERIFICATION SUITES PASSED** (xác nhận 1.200 ảnh, 8 loài, `IR = 1.0`, 9 cấu hình truy vấn, phát hiện OOD, API đối chiếu 9 ảnh trực quan, thêm/xóa CRUD `1200 → 1201 → 1200` và 13 cấu hình benchmark).
+Kết quả kiểm thử tự động (`test/verify_cblir.py`): **ALL 8 VERIFICATION SUITES PASSED** (xác nhận 1.200 ảnh, 8 loài, `IR = 1.0`, 9 cấu hình truy vấn, phát hiện OOD, API đối chiếu 9 ảnh trực quan, thêm/xóa CRUD `1200 → 1201 → 1200`, 13 cấu hình benchmark và Pipeline Debugger 6 bước).
 
 ## 3.2. Các phân hệ giao diện Web Demo & Danh mục REST API
 
-Hệ thống Web được xây dựng theo kiến trúc Single-Page App Shell gồm **5 phân hệ điều hướng** (hỗ trợ cả giao diện Sáng / Tối):
+Hệ thống Web được xây dựng theo kiến trúc Single-Page App Shell gồm **6 phân hệ điều hướng** (hỗ trợ cả giao diện Sáng / Tối):
 
 | Phân hệ trên Web Demo | API phục vụ (`app.py`) | Chức năng chính khi trình diễn |
 | :--- | :--- | :--- |
-| **1. Truy vấn ảnh** | `POST /api/search`<br/>`POST /api/compare` | Tải ảnh mới (kéo–thả), chọn 1 trong 40 mẫu kiểm thử hoặc chọn từ CSDL; tùy chỉnh Bộ đặc trưng (6 bộ), Độ đo (6 độ đo), Tách nền (`BiRefNet/Otsu`), Trọng số (`Block L2 / Z-Score / Preset / Custom slider`), `Top-K (5/10/15/20)`; xem Top-K, Banner OOD, **6 Tab Kết quả trung gian** và **Modal Đối chiếu Side-by-Side 4 Tab**. |
-| **2. Quản lý CSDL** | `GET /api/db/stats`<br/>`GET/POST /api/db/leaves`<br/>`GET/DELETE /api/db/leaves/<id>` | Xem thống kê CSDL, tìm kiếm/lọc theo loài, sắp xếp theo thuộc tính hình thái SQL; mở Modal **Chi tiết** xem Metadata, ảnh, mask, bảng 16D, JSON vector (có nút `Trước / Sau`); **Thêm ảnh lá mới** hoặc **Xóa** với tự động cập nhật chỉ mục tìm kiếm. |
-| **3. Đánh giá & PCA** | `GET /api/evaluation` | Biểu đồ đối sánh 13 cấu hình (`P@1, P@3, P@5, mAP@5`), biểu đồ `P@5` theo 8 loài, biểu đồ phân cụm PCA 2D/3D của 1.200 ảnh (hiển thị vị trí ảnh Query vừa tìm) và đường cong phương sai tích lũy PCA. |
-| **4. Kiến trúc & Quy trình** | Tĩnh (`templates/index.html`) | Trình bày sơ đồ pipeline 2 luồng Offline/Online, lược đồ 3 bảng SQLite và ánh xạ mã nguồn từng module. |
-| **5. Wiki Đặc trưng** | `GET /api/wiki` | Tra cứu hình thái 8 loài lá kèm ảnh mẫu + 12 công thức toán học hiển thị bằng KaTeX (bấm xem chi tiết từng bước tính). |
+| **1. Truy vấn & Phân tích** | `POST /api/search`<br/>`POST /api/compare` | Tải ảnh mới (kéo–thả), chọn 1 trong 40 mẫu kiểm thử hoặc chọn từ CSDL; tùy chỉnh Bộ đặc trưng (6 bộ), Độ đo (6 độ đo), Tách nền (`BiRefNet/Otsu`), Trọng số (`Block L2 / Z-Score / Preset / Custom slider`), `Top-K (5/10/15/20)`; xem Top-K, Banner OOD, **6 Tab Kết quả trung gian** và **Modal Đối chiếu Side-by-Side 4 Tab**. |
+| **2. Quản trị CSDL** | `GET /api/db/stats`<br/>`GET/POST /api/db/leaves`<br/>`GET/DELETE /api/db/leaves/<id>` | Xem thống kê CSDL, tìm kiếm/lọc theo loài, sắp xếp theo thuộc tính hình thái SQL; mở Modal **Chi tiết** xem Metadata, ảnh, mask, bảng 16D, JSON vector (có nút `Trước / Sau`); **Thêm ảnh lá mới** hoặc **Xóa** với tự động cập nhật chỉ mục tìm kiếm. |
+| **3. Pipeline Debugger** | `POST /api/pipeline/init`<br/>`POST /api/pipeline/step` | Gỡ lỗi & chạy **từng bước độc lập (Bước 1 → Bước 6)** theo yêu cầu: chỉ khi nhấn nút mới thực thi bước đó, đo thời gian thực (`ms`), xem trọn bộ **7 ảnh trung gian OpenCV** (Otsu) hoặc **Probability Map** (`BiRefNet_lite`), đổi tham số trực tiếp tại từng bước và profiling thời gian tổng. |
+| **4. Đánh giá & PCA** | `GET /api/evaluation` | Biểu đồ đối sánh 13 cấu hình (`P@1, P@3, P@5, mAP@5`), biểu đồ `P@5` theo 8 loài, biểu đồ phân cụm PCA 2D/3D của 1.200 ảnh (hiển thị vị trí ảnh Query vừa tìm) và đường cong phương sai tích lũy PCA. |
+| **5. Kiến trúc hệ thống** | Tĩnh (`templates/index.html`) | Trình bày sơ đồ pipeline 2 luồng Offline/Online, lược đồ 3 bảng SQLite và ánh xạ mã nguồn từng module. |
+| **6. Wiki** | `GET /api/wiki` | Tra cứu hình thái 8 loài lá kèm ảnh mẫu + 12 công thức toán học hiển thị bằng KaTeX (bấm xem chi tiết từng bước tính). |
 
 ## 3.3. Kịch bản trình diễn (Demo Script)
 
@@ -761,11 +767,13 @@ Hệ thống Web được xây dựng theo kiến trúc Single-Page App Shell g�
 4. **Demo Quản trị CSDL SQLite (CRUD):** Chuyển sang tab `Quản lý CSDL` → lọc loài, mở **Chi tiết** 1 đối tượng kiểm tra vector JSON → nhấn **+ Thêm ảnh lá vào CSDL** để thấy tổng số ảnh tăng `1200 → 1201` và truy vấn tìm thấy ngay ảnh vừa thêm → sau đó nhấn **Xóa** để khôi phục sạch về `1200`.
 5. **Demo Đánh giá & PCA:** Mở tab `Đánh giá & PCA` trình bày bảng 13 cấu hình và bản đồ phân cụm 1.200 lá trong không gian PCA.
 
-> **[HÌNH 9 — PLACEHOLDER: Dán ảnh chụp tổng thể màn hình chính Tab `Truy vấn ảnh` hiển thị Top-5 kết quả]**
->
-> **[HÌNH 10 — PLACEHOLDER: Dán ảnh chụp Modal `Đối chiếu Side-by-Side` ở Tab `3. Color (HSV & RGB)` và Tab `4. Texture (GLCM & LBP)`]**
->
-> **[HÌNH 11 — PLACEHOLDER: Dán ảnh chụp chức năng `Thêm ảnh lá mới vào CSDL` trong Tab `Quản lý CSDL`]**
+![Hình 9: Toàn cảnh giao diện chính Tab Truy vấn & Phân tích hiển thị ảnh truy vấn, banner Khớp tin cậy và Top-5 kết quả xếp giảm dần độ tương đồng](./figures/report2/fig09_search_main_top5.png)
+
+![Hình 10a: Modal Đối chiếu Side-by-Side ở Tab 3. Color (chồng phổ Hue 180D và RGB 96D giữa Query và kết quả #1)](./figures/report2/fig10a_compare_tab3_color.png)
+
+![Hình 10b: Modal Đối chiếu Side-by-Side ở Tab 4. Texture (so sánh bản đồ GLCM Heatmap và phân bố Uniform LBP giữa Query và kết quả #1)](./figures/report2/fig10b_compare_tab4_texture.png)
+
+![Hình 11: Chức năng Thêm ảnh lá mới vào CSDL SQLite (CRUD tự động trích rút đặc trưng và đồng bộ chỉ mục tìm kiếm)](./figures/report2/fig11_db_add_modal.png)
 
 ---
 

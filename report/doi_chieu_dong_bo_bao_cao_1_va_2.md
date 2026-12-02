@@ -41,7 +41,7 @@
 6. **Chú thích các biến thể trong Bảng 5 đã được chốt cấu hình:**
    - `HSV Color Moments`: Báo cáo 1 ghi `6D (hoặc 9D)` → Chốt **`6D`** vào Bộ 1 (vẫn tính `Skewness` lưu tham khảo trong `features_dict`).
    - `RGB Histogram`: Báo cáo 1 ghi `512 hoặc 96` → Chốt **`96D`** (`32 bins × 3 kênh`).
-   - `LBP`: Báo cáo 1 ghi `256 hoặc 59` → Chốt **Uniform LBP `59D`** (`P=8, R=1`).
+   - `LBP`: Báo cáo 1 ghi `256 hoặc 59` → Chốt khung **Uniform LBP `59D`** (`P=8, R=1`); hàm `skimage.feature.local_binary_pattern(..., method="uniform")` sinh 10 mã đồng nhất bất biến xoay (`0..9`) chiếm `100%` phân bố trên khung `59` bins (`bin 10..58 = 0`).
    - `Eccentricity` (Mục 3.3.1e): Giữ đúng 4 chỉ số vào Bộ 1 như Báo cáo 1 nêu, đồng thời vẫn tính và lưu cột `eccentricity` trong SQLite để hiển thị tham khảo.
 
 ---
@@ -58,6 +58,6 @@
 2. **Lỗi đánh máy ví dụ mã loài cũ còn sót trong Báo cáo 1:**
    - *Mục 1.2.2 (P54):* Ví dụ ghi `LEAF_MANG_0001.jpg`, `LEAF_GUAV_0015.jpg` (mã Xoài/Ổi cũ) — cần đổi thành `LEAF_APPL_0001.jpg`, `LEAF_TOMA_0015.jpg`.
    - *Bảng 2 (dòng `Image_Path`):* Ví dụ ghi `processed/01_MANG/LEAF_TOMA_0001.jpg` — cần sửa thành `processed/08_Tomato/LEAF_TOMA_0001.jpg`.
-3. **Chưa áp dụng xoay chuẩn hóa trục chính (Orientation Alignment) như gợi ý ở Mục 1.5.2d:**
+3. **Không áp dụng xoay chuẩn hóa trục chính bằng PCA (Orientation Alignment) như gợi ý ở Mục 1.5.2d:**
    - *Báo cáo 1 (Mục 1.5.2d):* Gợi ý dùng đặc trưng bất biến xoay hoặc chuẩn hóa hướng lá.
-   - *Kết quả kiểm chứng thực tế:* Nhóm đã thử nghiệm xoay trục chính bằng PCA về `0°`, nhưng trên các loài lá gần tròn/xẻ thùy rộng (*Cherry, Apple, Pepper, Grape*) có tỷ lệ trị riêng $\lambda_1/\lambda_2 \approx 1.04$, trục PCA bị nhảy lệch $90^\circ/180^\circ$ ngẫu nhiên và nội suy xoay làm mờ mép răng cưa, khiến `P@5` của Bộ 2C tụt từ `71.0%` xuống `64.0%`. Vì dữ liệu gốc đã được chuẩn hóa tư thế khá đồng đều và các đặc trưng `Color, GLCM (8 hướng), LBP, Circularity, Solidity` đã bất biến xoay, hệ thống chủ động **không xoay ảnh bằng PCA** và giữ nguyên ảnh chuẩn hóa sắc nét để đạt `mAP@5 = 82.76%`.
+   - *Lý do triển khai thực tế:* Trên các loài lá gần tròn/xẻ thùy rộng (*Nho* `Ecc = 0.422`, *Dâu tây* `0.538`, *Ớt chuông* `0.553`), hai trục chính chênh lệch nhỏ nên hướng PCA dễ đảo lệch $90^\circ/180^\circ$ ngẫu nhiên và nội suy xoay làm mờ mép răng cưa. Vì các đặc trưng `Color, GLCM (8 hướng), Uniform LBP (riu2 bất biến xoay), Circularity, Solidity` đã có tính bất biến xoay tốt, hệ thống giữ nguyên ảnh chuẩn hóa sắc nét kết hợp `Block L2-Norm` (`mAP@5 = 82.76%`).

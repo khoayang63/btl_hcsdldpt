@@ -428,11 +428,11 @@ SPECIES_HIGHLIGHTS = {
     "APPL": "Viền răng cưa nhỏ đều đặn quanh mép, phiến lá bầu dục cân đối.",
     "CHER": "Bề mặt lá nhẵn bóng, trơn láng do lớp cutin sáp; răng cưa kép nhỏ mịn.",
     "GRAP": "Phiến xòe rộng dạng chân vịt 3–5 thùy, khía răng tam giác to bản.",
-    "PEAC": "Dáng lá vuốt dài thon hẹp như mũi mác, đỉnh nhọn dài, Aspect Ratio thấp.",
+    "PEAC": "Dáng lá vuốt dài thon hẹp như mũi mác, đỉnh nhọn dài (Eccentricity cao nhất, Extent thấp nhất).",
     "PEPP": "Mép lá trơn nguyên vẹn 100%, không răng cưa, đường bao mượt.",
     "POTA": "Bề mặt thô ráp sần sùi có lông tơ mịn, gân phụ chìm nổi rõ (LBP & GLCM đặc trưng).",
-    "STRA": "Răng cưa rất to sắc bản rộng, gân lá phụ cộm nhám rõ rệt.",
-    "TOMA": "Thùy lá xẻ sâu ngoằn ngoèo bất đối xứng, Solidity và Circularity thấp nhất.",
+    "STRA": "Răng cưa rất to sắc bản rộng, gân lá phụ cộm nhám rõ rệt (GLCM Contrast cao nhất).",
+    "TOMA": "Thùy lá xẻ sâu ngoằn ngoèo bất đối xứng, Solidity thấp nhất (đồng hạng với Nho) và Circularity thuộc nhóm thấp nhất.",
 }
 
 
