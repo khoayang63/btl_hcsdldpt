@@ -33,7 +33,7 @@
 
 ## 1.1. Công cụ và công nghệ triển khai
 
-Tiếp nối 7 đặc trưng thị giác đã thiết kế tại **Bảng 5 — Báo cáo lần 1** trên tập dữ liệu chuẩn **1.200 ảnh thuộc 8 loài** (`150 ảnh/loài`, `256 × 256 px`, `IR = 1.0`), nhóm triển khai toàn bộ hệ thống bằng **Python** với các thư viện chuẩn mực:
+Trên tập dữ liệu chuẩn **1.200 ảnh thuộc 8 loài** (`150 ảnh/loài`, `256 × 256 px`, `IR = 1.0`), hệ thống trích rút 7 đặc trưng thị giác và quản trị CSDL được triển khai bằng **Python** với các thư viện sau:
 
 | Thành phần | Công cụ / Thư viện | Vai trò trong hệ thống |
 | :--- | :--- | :--- |
@@ -94,7 +94,7 @@ def normalize_leaf_image(img_bgr, target_size=256):
 
 Hệ thống triển khai song song **2 phương pháp tách nền** trả về bộ ba `(binary_mask, largest_contour, used_method)`:
 
-#### a) Phương pháp truyền thống `Otsu + Saturation + Morphology` (theo Mục III Báo cáo 1)
+#### a) Phương pháp truyền thống `Otsu + Saturation + Morphology`
 
 **Nguyên lý Otsu:** Tìm ngưỡng xám $t^* \in [0, 255]$ cực đại hóa phương sai giữa 2 lớp nền và vật thể:
 
@@ -148,7 +148,7 @@ Trong quá trình thực nghiệm trên 1.200 ảnh thực tế, thuật toán O
 
 ## 1.3. Triển khai trích rút 7 đặc trưng (Công thức, Code & Giải thích từng bước)
 
-Toàn bộ 7 đặc trưng thuộc 3 nhóm (**Màu sắc, Hình dạng, Kết cấu**) được cài đặt tập trung trong `src/feature_extractor.py`, bám sát 100% **Bảng 5 — Báo cáo lần 1**.
+Toàn bộ 7 đặc trưng thuộc 3 nhóm (**Màu sắc, Hình dạng, Kết cấu**) được cài đặt tập trung trong `src/feature_extractor.py`.
 
 ### 1.3.1. Nhóm đặc trưng Màu sắc (Color Features)
 
@@ -429,7 +429,7 @@ def compose_block_weighted(blocks, weights):
 
 ## 1.4. Thiết kế & Xây dựng Hệ CSDL Quản trị Đặc trưng (SQLite 3NF + Cache NumPy)
 
-Thay vì lưu bảng phẳng Excel dư thừa dữ liệu, nhóm thiết kế CSDL quan hệ chuẩn hóa **3NF** trong **SQLite** (`db/leaf_database.db`, dung lượng `14.57 MB`) gắn chặt với mô hình **Đối tượng Ảnh lá (Leaf Object)** của Mục 1.2.4 Báo cáo 1, kết hợp kho ảnh vật lý `dataset/` và bộ nhớ đệm ma trận chỉ mục `db/feature_cache.npz` (`13.67 MB`).
+Thay vì lưu bảng phẳng dư thừa dữ liệu, nhóm thiết kế CSDL quan hệ chuẩn hóa **3NF** trong **SQLite** (`db/leaf_database.db`, dung lượng `14.57 MB`) xoay quanh thực thể **Đối tượng Ảnh lá (Leaf Object)**, kết hợp kho ảnh vật lý `dataset/` và bộ nhớ đệm ma trận chỉ mục `db/feature_cache.npz` (`13.67 MB`).
 
 ### 1.4.1. Sơ đồ quan hệ thực thể (ERD)
 
@@ -541,7 +541,7 @@ flowchart TD
 | STT | Khối / Module | Tệp mã nguồn | Dữ liệu đầu vào (Input) | Chức năng xử lý chính | Dữ liệu đầu ra (Output) |
 | :-: | :--- | :--- | :--- | :--- | :--- |
 | **1** | **Tiền xử lý & Phân đoạn nền** | `src/feature_extractor.py` | Ảnh RGB/BGR kích thước bất kỳ; tùy chọn `birefnet` hoặc `otsu` | Đưa về chuẩn `256 × 256` có đệm nền bảo toàn tỷ lệ; tách phiến lá khỏi phông nền, trích đúng 1 đường bao kín lớn nhất. | Ảnh chuẩn `256×256` (`uint8`), `binary_mask` (`0/255`), `largest_contour`. |
-| **2** | **Trích rút đặc trưng nội dung** | `src/feature_extractor.py` | Ảnh `256×256`, `binary_mask`, `contour` | Tính đủ 7 đặc trưng Bảng 5: HSV Moments 6D, Hue 180D, RGB 96D, Morphology 4D, HOG 1764D, GLCM 6D, Uniform LBP 59D. | Dict chứa các vector `float32` (`core_16d`, `lbp_59d`, `hog_1764d`, `hue_180d`, `rgb_96d`) và `lbp_map`. |
+| **2** | **Trích rút đặc trưng nội dung** | `src/feature_extractor.py` | Ảnh `256×256`, `binary_mask`, `contour` | Tính 7 đặc trưng thị giác: HSV Moments 6D, Hue 180D, RGB 96D, Morphology 4D, HOG 1764D, GLCM 6D, Uniform LBP 59D. | Dict chứa các vector `float32` (`core_16d`, `lbp_59d`, `hog_1764d`, `hue_180d`, `rgb_96d`) và `lbp_map`. |
 | **3** | **Quản trị CSDL SQLite 3NF** | `src/database.py` | Metadata 15 trường + gói vector đặc trưng từ Khối 2 | Lưu trữ bền vững vào 3 bảng `species`, `leaves`, `leaf_features` (BLOB + JSON + 17 cột `REAL`), hỗ trợ truy vấn SQL, lọc, phân trang và CRUD. | Tệp `db/leaf_database.db`, danh sách đối tượng lá, thống kê `IR`. |
 | **4** | **Chuẩn hóa, PCA & Lập chỉ mục** | `extract_features.py` | Ma trận đặc trưng toàn bộ $N$ lá lấy từ SQLite | Fit tham số Z-Score ($\mu, \sigma$), lập ma trận Block L2-Norm, huấn luyện PCA 95% (`225D`) & PCA 3D, tính phân vị `P95` Leave-One-Out cho OOD. | Tệp chỉ mục `db/feature_cache.npz` & cập nhật tọa độ `(pca_x, pca_y, pca_z)` vào SQLite. |
 | **5** | **Bộ máy So khớp & Xếp hạng** | `src/search_engine.py` | Vector ảnh Query + cấu hình (`feature_set`, `metric`, `weight_mode`, `top_k`) + Cache | Áp dụng cùng phép biến đổi ($\mu, \sigma$, Block L2, PCA) lên Query; tính khoảng cách với toàn bộ $N$ lá bằng 1 trong 6 độ đo; sắp xếp `argsort` tăng dần theo khoảng cách (giảm dần % tương đồng); tính thêm 5 khoảng cách thành phần (`Shape, GLCM, Color, LBP, HOG`). | Danh sách Top-K (mặc định 5 ảnh) xếp giảm dần độ tương đồng + gói 9 ảnh trung gian trực quan. |
@@ -754,7 +754,7 @@ Bảng dưới đây đối sánh đầy đủ tất cả các nhóm bộ đặc
 ## 3.1. Tổng kết kết quả đạt được
 
 Báo cáo lần 2 đã triển khai 2 yêu cầu chính của đề tài **CBLIR**:
-- **Yêu cầu 3:** Cài đặt 7 đặc trưng thị giác (theo Bảng 5 Báo cáo 1) cùng hệ quản trị CSDL quan hệ **SQLite 3NF** (`1.200` đối tượng ảnh lá, `5` loại vector BLOB/JSON, `17` cột thuộc tính, `3` chỉ mục B-Tree) đồng bộ với chỉ mục tìm kiếm trên RAM.
+- **Yêu cầu 3:** Cài đặt 7 đặc trưng thị giác cùng hệ quản trị CSDL quan hệ **SQLite 3NF** (`1.200` đối tượng ảnh lá, `5` loại vector BLOB/JSON, `17` cột thuộc tính, `3` chỉ mục B-Tree) đồng bộ với chỉ mục tìm kiếm trên RAM.
 - **Yêu cầu 4:** Xây dựng hệ thống tìm kiếm ảnh tương đồng Top-5 hỗ trợ 6 không gian đặc trưng × 6 độ đo khoảng cách, đối sánh **23 cấu hình** (bao gồm Full `1839D` không PCA và `Bhattacharyya`), áp dụng **Cân bằng trọng số khối Block L2-Norm** đạt mức cao nhất **`mAP@5 = 86.94%`** (`Full 1839D · Manhattan`, `P@1 = 87.50%`) và cấu hình vận hành mặc định **`Bộ 2C Full + PCA 225D · Cosine`** đạt **`mAP@5 = 82.76%`**, **`P@1 = 80.0%`**, **`P@5 = 71.0%`** (giảm `87.8%` số chiều); tích hợp cơ chế cảnh báo **loài ngoài CSDL (OOD)** bằng ngưỡng thực nghiệm `P95`.
 
 ## 3.2. Hướng phát triển tiếp theo

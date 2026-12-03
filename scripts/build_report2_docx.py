@@ -602,13 +602,13 @@ def update_cover_and_tasks(doc):
         t1 = doc.tables[1]
         tasks_r2 = [
             ("1", "Triển khai tiền xử lý chuẩn hóa 256×256 & tách nền (BiRefNet_lite + Otsu Morphology)", "Dương Đăng Khoa", "15/11/2026"),
-            ("2", "Cài đặt trích rút 7 đặc trưng Bảng 5 (HSV, Hue, RGB, Morphology, HOG, GLCM, LBP)", "Ngô Thanh Hải", "18/11/2026"),
+            ("2", "Cài đặt trích rút 7 đặc trưng thị giác (HSV, Hue, RGB, Morphology, HOG, GLCM, LBP)", "Ngô Thanh Hải", "18/11/2026"),
             ("3", "Thiết kế và xây dựng hệ CSDL SQLite 3NF (species, leaves, leaf_features) & CRUD", "Dương Đăng Khoa", "21/11/2026"),
             ("4", "Xây dựng chuẩn hóa Z-Score, cân bằng khối Block L2-Norm, chiếu PCA 95% & ngưỡng P95 OOD", "Ngô Thanh Hải", "24/11/2026"),
             ("5", "Triển khai bộ máy tìm kiếm tương đồng Top-K (6 bộ đặc trưng × 6 độ đo khoảng cách)", "Dương Đăng Khoa", "26/11/2026"),
             ("6", "Xây dựng giao diện trực quan minh họa kết quả trung gian (6 tab), đối chiếu 4 tầng & Pipeline Debugger", "Dương Đăng Khoa, Ngô Thanh Hải", "29/11/2026"),
             ("7", "Thực nghiệm đánh giá đầy đủ 23 cấu hình trên 40 ảnh kiểm thử độc lập & kiểm thử tự động 9 nhóm", "Ngô Thanh Hải", "30/11/2026"),
-            ("8", "Tổng hợp số liệu trung gian, đối chiếu đồng bộ Báo cáo 1 và hoàn thiện Báo cáo lần 2 (Yêu cầu 3 & 4)", "Dương Đăng Khoa, Ngô Thanh Hải", "01/12/2026"),
+            ("8", "Tổng hợp số liệu trung gian, đánh giá kết quả và hoàn thiện Báo cáo lần 2 (Yêu cầu 3 & 4)", "Dương Đăng Khoa, Ngô Thanh Hải", "01/12/2026"),
         ]
         # Giữ lại dòng header (row 0), xóa các dòng dữ liệu cũ
         while len(t1.rows) > 1:
