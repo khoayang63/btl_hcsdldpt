@@ -296,10 +296,14 @@
           <div class="wfg-img-card" data-wii-mode="hog">
             <div class="wfg-img-frame" id="wfgHogFrame"><img src="${b64Src(h.grid_clean_b64 || h.grid_b64)}" alt="Lưới 8x8 HOG"><div class="wii-region-box" id="wfgHogBox"></div><div class="wii-crosshair-dot" id="wfgHogDot"></div></div>
             <div class="wfg-img-cap" id="wfgHogCap">Ảnh 64×64 chia 8×8 cell · Điểm chọn: (${h.pixel_x}, ${h.pixel_y})</div>
-            <div class="wfg-img-badge">Nhấp ảnh để phóng to &amp; chọn pixel tính HOG</div>
+            <div class="wfg-img-badge">Rê chuột để soi từng Cell · Nhấp ảnh để phóng to chọn pixel</div>
           </div>
-          <div class="wfg-img-card"><img src="${b64Src(vis.hog_overlay)}" alt="HOG Visualization"><div class="wfg-img-cap">Bản đồ cường độ hướng gradient HOG (viền mép &amp; gân chính sáng rõ)</div></div>
+          <div class="wfg-img-card">
+            <div class="wfg-img-frame" id="wfgHogRightFrame"><img src="${b64Src(h.hog_vis_8x8_b64 || vis.hog_overlay)}" alt="HOG 8x8 Visualization"><div class="wii-region-box" id="wfgHogRightBox"></div></div>
+            <div class="wfg-img-cap" id="wfgHogRightCap">Bản đồ hướng gradient HOG lưới 8×8 (khớp 1-1 từng Cell bên trái)</div>
+          </div>
         </div>
+        <div class="card card-muted wfg-hog-hist-card" id="wfgHogHistCard"></div>
         <div class="wfg-calc-box is-done" id="wfgHogCalcBox">
           <div class="eyebrow">Tính tay đúng tại 1 pixel biên thật (x=${h.pixel_x}, y=${h.pixel_y}) trên ảnh 64×64</div>
           <div class="wfg-calc-line">

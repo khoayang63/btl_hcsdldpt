@@ -15,9 +15,9 @@
 ## 2. Chi tiết thay đổi theo từng file
 
 - [`src/wiki_formula_demo.py`](file:///c:/Users/OS/Desktop/hcsdlpt/src/wiki_formula_demo.py):
-  - Tách các hàm tính cục bộ thuần (`_compute_hog_at`, `_compute_glcm_patch_at`, `_compute_lbp_at`) dùng chung cho cả khởi tạo lẫn truy vấn điểm bất kỳ.
-  - Bổ sung ảnh sạch cho Modal: `grid_clean_b64` (lưới HOG `64×64`), `gray_quant_b64` (ảnh lá xám lượng tử 32 mức cho GLCM) và `gray_leaf_b64` (ảnh lá xám cho LBP).
-  - Thêm `inspect_formula_point(engine, dataset_dir, leaf_id, mode, x, y)` xử lý 3 chế độ `lbp`, `glcm`, `hog` trong `1–5 ms`.
+  - Tách các hàm tính cục bộ thuần (`_compute_hog_at`, `_compute_hog_cell_hists_8x8`, `_compute_glcm_patch_at`, `_compute_lbp_at`) dùng chung cho cả khởi tạo lẫn truy vấn điểm bất kỳ.
+  - Bổ sung ảnh sạch cho Modal & đối chiếu 1-1: `grid_clean_b64` (lưới HOG `64×64`), `hog_vis_8x8_b64` (ảnh trực quan HOG đúng lưới `8×8` cell khớp 1-1 với ảnh trái), `cell_hists_8x8x9` (histogram 9 bin góc của cả 64 cell), `gray_quant_b64` (ảnh lá xám lượng tử 32 mức đã áp `mask` cho GLCM) và `gray_leaf_b64` (ảnh lá xám cho LBP).
+  - Thêm `inspect_formula_point(engine, dataset_dir, leaf_id, mode, x, y)` xử lý 3 chế độ `lbp`, `glcm`, `hog` (trả kèm `cell_hist_9`) trong `1–5 ms`.
 - [`app.py`](file:///c:/Users/OS/Desktop/hcsdlpt/app.py):
   - Thêm endpoint `GET /api/wiki/inspect-point?leaf_id=<id>&mode=<lbp|glcm|hog>&x=<int>&y=<int>`.
 - [`static/js/wiki-image-inspector.js`](file:///c:/Users/OS/Desktop/hcsdlpt/static/js/wiki-image-inspector.js) *(mới, 456 dòng)*:

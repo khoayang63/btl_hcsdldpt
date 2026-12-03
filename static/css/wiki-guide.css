@@ -591,6 +591,76 @@
   visibility: hidden;
 }
 
+/* 9-bin HOG Cell Orientation Histogram (60fps hover + modal) */
+.wfg-hog-hist-card {
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+
+.wii-hog-bars {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: var(--space-1);
+  align-items: end;
+  height: 118px;
+  padding: var(--space-2) var(--space-1) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.wii-hog-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  height: 100%;
+  min-width: 0;
+}
+
+.wii-hog-bar-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-nano);
+  color: var(--muted-foreground);
+  line-height: 1;
+}
+
+.wii-hog-bar-fill {
+  width: 72%;
+  min-height: 2px;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: var(--chart-1);
+  transition: height var(--duration-fast) var(--ease-standard);
+}
+
+.wii-hog-bar-col.is-peak .wii-hog-bar-fill {
+  background: var(--status-done);
+}
+
+.wii-hog-bar-col.is-active .wii-hog-bar-fill {
+  background: var(--status-paused);
+}
+
+.wii-hog-bar-col.is-active .wii-hog-bar-val,
+.wii-hog-bar-col.is-peak .wii-hog-bar-val {
+  color: var(--foreground);
+  font-weight: var(--weight-semibold);
+}
+
+.wii-hog-labels {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: var(--space-1);
+  text-align: center;
+}
+
+.wii-hog-lbl {
+  font-family: var(--font-mono);
+  font-size: var(--text-nano);
+  color: var(--muted-foreground);
+  line-height: var(--leading-tight);
+}
+
 @media (max-width: 980px) {
   .wfg-shell,
   .wii-layout.has-inspector {

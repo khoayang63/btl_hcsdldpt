@@ -9,6 +9,7 @@ import os
 import math
 import cv2
 import numpy as np
+from skimage.feature import hog as skimage_hog
 
 from src.feature_extractor import extract_leaf_features, _segment_otsu, CORE_FEATURE_NAMES, CORE_FEATURE_LABELS
 from src.search_engine import (
@@ -214,7 +215,29 @@ def _build_shape_demo(contour, feat_res):
     }
 
 
-def _compute_hog_at(small, px, py):
+def _compute_hog_cell_hists_8x8(small):
+    """Tính histogram 9 bin góc [0°–180°) cho toàn bộ lưới 8×8 cell trên ảnh 64×64 (khớp skimage.feature.hog)."""
+    gx = np.zeros_like(small, dtype=np.float32)
+    gy = np.zeros_like(small, dtype=np.float32)
+    gx[:, 1:-1] = small[:, 2:].astype(np.float32) - small[:, :-2].astype(np.float32)
+    gy[1:-1, :] = small[2:, :].astype(np.float32) - small[:-2, :].astype(np.float32)
+    mag = np.sqrt(gx * gx + gy * gy)
+    theta = np.degrees(np.arctan2(gy, gx)) % 180.0
+    bins = np.minimum(8, (theta // 20.0).astype(np.int32))
+
+    grid = []
+    for r in range(8):
+        row_list = []
+        for c in range(8):
+            m_cell = mag[r * 8 : (r + 1) * 8, c * 8 : (c + 1) * 8]
+            b_cell = bins[r * 8 : (r + 1) * 8, c * 8 : (c + 1) * 8]
+            h9 = [round(float(m_cell[b_cell == k].sum()) / 64.0, 2) for k in range(9)]
+            row_list.append(h9)
+        grid.append(row_list)
+    return grid
+
+
+def _compute_hog_at(small, px, py, cell_grid=None):
     px = max(1, min(62, int(px)))
     py = max(1, min(62, int(py)))
     i_right = int(small[py, px + 1])
@@ -227,11 +250,14 @@ def _compute_hog_at(small, px, py):
     mag_v = math.sqrt(gx_v * gx_v + gy_v * gy_v)
     theta_deg = (math.degrees(math.atan2(gy_v, gx_v)) % 180.0)
     bin_idx = min(8, int(theta_deg // 20.0))
+    cell_col, cell_row = px // 8, py // 8
+    if cell_grid is None:
+        cell_grid = _compute_hog_cell_hists_8x8(small)
     return {
         "pixel_x": px,
         "pixel_y": py,
-        "cell_col": px // 8,
-        "cell_row": py // 8,
+        "cell_col": cell_col,
+        "cell_row": cell_row,
         "i_center": i_center,
         "i_left": i_left,
         "i_right": i_right,
@@ -243,6 +269,7 @@ def _compute_hog_at(small, px, py):
         "theta_deg": round(theta_deg, 1),
         "bin_idx": bin_idx,
         "bin_range": f"[{bin_idx * 20}°, {(bin_idx + 1) * 20}°)",
+        "cell_hist_9": cell_grid[cell_row][cell_col],
     }
 
 
@@ -315,7 +342,8 @@ def _build_hog_demo(img_bgr, mask, feat_res):
     inner_mag = mag[8:56, 8:56]
     rel_y, rel_x = np.unravel_index(int(np.argmax(inner_mag)), inner_mag.shape)
     py, px = int(rel_y + 8), int(rel_x + 8)
-    pt = _compute_hog_at(small, px, py)
+    cell_grid = _compute_hog_cell_hists_8x8(small)
+    pt = _compute_hog_at(small, px, py, cell_grid=cell_grid)
 
     grid_clean = cv2.resize(cv2.cvtColor(small, cv2.COLOR_GRAY2BGR), (256, 256), interpolation=cv2.INTER_NEAREST)
     for step in range(32, 256, 32):
@@ -327,10 +355,19 @@ def _build_hog_demo(img_bgr, mask, feat_res):
     cv2.rectangle(grid_vis, (cx0, cy0), (cx0 + 32, cy0 + 32), (0, 200, 255), 2)
     cv2.circle(grid_vis, (px * 4 + 2, py * 4 + 2), 4, (60, 60, 255), -1)
 
+    # Ảnh trực quan HOG đúng lưới 8×8 cell (32×32 px/cell trên 256×256) khớp 1-1 với ảnh trái
+    _, hog_8x8 = skimage_hog(leaf_only, orientations=9, pixels_per_cell=(32, 32), cells_per_block=(2, 2), visualize=True)
+    hog_8x8_cm = cv2.applyColorMap((hog_8x8 / (hog_8x8.max() + 1e-10) * 255.0).astype(np.uint8), cv2.COLORMAP_INFERNO)
+    for step in range(32, 256, 32):
+        cv2.line(hog_8x8_cm, (step, 0), (step, 255), (55, 65, 80), 1)
+        cv2.line(hog_8x8_cm, (0, step), (255, step), (55, 65, 80), 1)
+
     hog_vec = feat_res["hog_1764d"]
     pt.update({
         "grid_b64": _encode_png_b64(grid_vis),
         "grid_clean_b64": _encode_png_b64(grid_clean),
+        "hog_vis_8x8_b64": _encode_png_b64(hog_8x8_cm),
+        "cell_hists_8x8x9": cell_grid,
         "dims": int(hog_vec.size),
         "mean": round(float(hog_vec.mean()), 4),
         "std": round(float(hog_vec.std()), 4),

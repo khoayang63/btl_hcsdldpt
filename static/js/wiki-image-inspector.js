@@ -15,6 +15,35 @@
     9: "Mẫu không đồng nhất (>2 lần chuyển bit — vùng nhám / lông tơ)",
   };
 
+  const HOG_BIN_LABELS = ["0–20°", "20–40°", "40–60°", "60–80°", "80–100°", "100–120°", "120–140°", "140–160°", "160–180°"];
+
+  function buildHogHistHtml(hist9, col, row, activeBin, isHover) {
+    const vals = Array.isArray(hist9) && hist9.length === 9 ? hist9 : [0, 0, 0, 0, 0, 0, 0, 0, 0];
+    const maxV = Math.max(...vals, 1e-6);
+    let peakIdx = 0;
+    vals.forEach((v, i) => { if (v > vals[peakIdx]) peakIdx = i; });
+
+    const bars = vals
+      .map((v, i) => {
+        const pct = Math.max(2, Math.round((v / maxV) * 84));
+        const cls = i === activeBin ? " is-active" : (i === peakIdx && v > 0 ? " is-peak" : "");
+        return `<div class="wii-hog-bar-col${cls}" title="Bin ${i} [${HOG_BIN_LABELS[i]}]: ${v}"><span class="wii-hog-bar-val">${v > 0 ? v.toFixed(1) : "0"}</span><div class="wii-hog-bar-fill" style="height:${pct}%"></div></div>`;
+      })
+      .join("");
+    const labels = HOG_BIN_LABELS.map((lb, i) => `<div class="wii-hog-lbl">B${i}<br>${lb}</div>`).join("");
+    const statusBadge = isHover
+      ? `<span class="badge is-paused mono">Đang rê chuột · Cell (${col}, ${row})</span>`
+      : `<span class="badge is-done mono">Cell đang chọn (${col}, ${row}) · Đỉnh Bin ${peakIdx} (${HOG_BIN_LABELS[peakIdx]})</span>`;
+
+    return `
+      <div class="card-header">
+        <div class="card-title">Histogram 9 bin hướng gradient của Cell (${col}, ${row})</div>
+        ${statusBadge}
+      </div>
+      <div class="wii-hog-bars">${bars}</div>
+      <div class="wii-hog-labels">${labels}</div>`;
+  }
+
   let ctx = null;
   let zoom = 1;
   let activeLayerIdx = 0;
@@ -200,6 +229,7 @@
             <div class="wfg-calc-line">• \\(M = \\sqrt{(${data.gx})^2 + (${data.gy})^2} = \\mathbf{${data.magnitude}}\\)</div>
             <div class="wfg-calc-line">• \\(\\theta = \\mathbf{${data.theta_deg}^\\circ} \\implies\\) cộng <span class="mono">${data.magnitude}</span> vào <strong>Bin ${data.bin_idx}</strong> (<span class="mono">${ns.escapeHtml(data.bin_range)}</span>)</div>
           </div>
+          ${data.cell_hist_9 ? `<div class="wfg-hog-hist-card">${buildHogHistHtml(data.cell_hist_9, data.cell_col, data.cell_row, data.bin_idx, false)}</div>` : ""}
         </div>`;
     }
     renderMath(col);
@@ -333,6 +363,26 @@
       if (!content || !d) return;
       const leafId = d.leaf_a.leaf_id;
 
+      function positionHogCellBoxes(col, row) {
+        const leftPct = `${(col / 8) * 100}%`;
+        const topPct = `${(row / 8) * 100}%`;
+        ["wfgHogBox", "wfgHogRightBox"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.style.left = leftPct;
+          el.style.top = topPct;
+          el.style.width = "12.5%";
+          el.style.height = "12.5%";
+        });
+      }
+
+      function renderOutsideHogHist(col, row, activeBin, isHover) {
+        const card = document.getElementById("wfgHogHistCard");
+        const grid = d.hog && d.hog.cell_hists_8x8x9;
+        if (!card || !grid || !grid[row] || !grid[row][col]) return;
+        card.innerHTML = buildHogHistHtml(grid[row][col], col, row, activeBin, isHover);
+      }
+
       function placeThumbMarker(mode, x, y) {
         const map = {
           hog: { box: "wfgHogBox", dot: "wfgHogDot", dim: 64 },
@@ -346,31 +396,50 @@
           dot.style.left = `${((x + 0.5) / map.dim) * 100}%`;
           dot.style.top = `${((y + 0.5) / map.dim) * 100}%`;
         }
-        if (box) {
-          if (mode === "hog") {
-            box.style.left = `${(Math.floor(x / 8) * 8 / map.dim) * 100}%`;
-            box.style.top = `${(Math.floor(y / 8) * 8 / map.dim) * 100}%`;
-            box.style.width = `${(8 / map.dim) * 100}%`;
-            box.style.height = `${(8 / map.dim) * 100}%`;
-          } else {
-            const radius = mode === "glcm" ? 2 : 1;
-            const span = radius * 2 + 1;
-            box.style.left = `${((x - radius) / map.dim) * 100}%`;
-            box.style.top = `${((y - radius) / map.dim) * 100}%`;
-            box.style.width = `${Math.max((span / map.dim) * 100, 3.2)}%`;
-            box.style.height = `${Math.max((span / map.dim) * 100, 3.2)}%`;
-          }
+        if (mode === "hog") {
+          positionHogCellBoxes(Math.floor(x / 8), Math.floor(y / 8));
+        } else if (box) {
+          const radius = mode === "glcm" ? 2 : 1;
+          const span = radius * 2 + 1;
+          box.style.left = `${((x - radius) / map.dim) * 100}%`;
+          box.style.top = `${((y - radius) / map.dim) * 100}%`;
+          box.style.width = `${Math.max((span / map.dim) * 100, 3.2)}%`;
+          box.style.height = `${Math.max((span / map.dim) * 100, 3.2)}%`;
         }
       }
 
-      // Đặt vị trí đánh dấu ban đầu lên cả 3 ảnh ngoài thẻ
+      // Đặt vị trí đánh dấu ban đầu lên cả 3 ảnh ngoài thẻ + Histogram 9 bin của Cell HOG đang chọn
       placeThumbMarker("hog", d.hog.pixel_x, d.hog.pixel_y);
+      renderOutsideHogHist(d.hog.cell_col, d.hog.cell_row, d.hog.bin_idx, false);
       placeThumbMarker("glcm", d.glcm.patch_x, d.glcm.patch_y);
       placeThumbMarker("lbp", d.lbp.pixel_x, d.lbp.pixel_y);
+
+      // Rê chuột qua ảnh trái HOẶC ảnh phải HOG -> đồng bộ ô vuông vàng 2 bên + cập nhật Histogram 9 bin tức thì
+      ["wfgHogFrame", "wfgHogRightFrame"].forEach((frameId) => {
+        const frame = document.getElementById(frameId);
+        if (!frame) return;
+        let lastKey = "";
+        frame.addEventListener("mousemove", (e) => {
+          const rect = frame.getBoundingClientRect();
+          const col = Math.max(0, Math.min(7, Math.floor(((e.clientX - rect.left) / rect.width) * 8)));
+          const row = Math.max(0, Math.min(7, Math.floor(((e.clientY - rect.top) / rect.height) * 8)));
+          const key = `${col},${row}`;
+          if (key === lastKey) return;
+          lastKey = key;
+          positionHogCellBoxes(col, row);
+          renderOutsideHogHist(col, row, -1, true);
+        });
+        frame.addEventListener("mouseleave", () => {
+          lastKey = "";
+          positionHogCellBoxes(d.hog.cell_col, d.hog.cell_row);
+          renderOutsideHogHist(d.hog.cell_col, d.hog.cell_row, d.hog.bin_idx, false);
+        });
+      });
 
       function syncHogCard(pt) {
         Object.assign(d.hog, pt);
         placeThumbMarker("hog", pt.pixel_x, pt.pixel_y);
+        renderOutsideHogHist(pt.cell_col, pt.cell_row, pt.bin_idx, false);
         const cap = document.getElementById("wfgHogCap");
         if (cap) cap.textContent = `Ảnh 64×64 chia 8×8 cell · Điểm chọn: (${pt.pixel_x}, ${pt.pixel_y})`;
         const box = document.getElementById("wfgHogCalcBox");
