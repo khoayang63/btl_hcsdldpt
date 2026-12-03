@@ -349,7 +349,7 @@ def _build_glcm_and_lbp_demo(img_bgr, mask, feat_res):
     cy, cx = int(np.median(ys)), int(np.median(xs))
     if mask[cy, cx] == 0 and ys.size > 0:
         cy, cx = int(ys[ys.size // 2]), int(xs[xs.size // 2])
-    glcm_pt = _compute_glcm_patch_at(gray, mask, cx, cy)
+    glcm_pt = _compute_glcm_patch_at(gray_leaf, mask, cx, cy)
 
     best_y, best_x = glcm_pt["patch_y"], glcm_pt["patch_x"]
     best_score = -1
@@ -654,10 +654,11 @@ def inspect_formula_point(engine, dataset_dir, leaf_id, mode, x, y):
         mask_img = (mask_img > 127).astype(np.uint8) * 255
 
     gray = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY)
+    gray_leaf = cv2.bitwise_and(gray, gray, mask=mask_img)
     if mode == "lbp":
         res = _compute_lbp_at(gray, mask_img, x, y)
     elif mode == "glcm":
-        res = _compute_glcm_patch_at(gray, mask_img, x, y)
+        res = _compute_glcm_patch_at(gray_leaf, mask_img, x, y)
     else:
         leaf_only = cv2.bitwise_and(gray, gray, mask=mask_img)
         small = cv2.resize(leaf_only, (64, 64), interpolation=cv2.INTER_AREA)
