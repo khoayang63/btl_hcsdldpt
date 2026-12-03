@@ -39,7 +39,7 @@
 
     tbody.innerHTML = rows
       .map((r) => {
-        const isBest = r.feature_set === best.feature_set && r.metric === best.metric;
+        const isBest = r === best;
         return `
           <tr class="${isBest ? "best-row" : ""}">
             <td class="cell-primary">${ns.escapeHtml(r.feature_set_label)}</td>

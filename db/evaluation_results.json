@@ -1,6 +1,7 @@
 {
   "num_queries": 40,
   "num_db_images": 1200,
+  "seg_method": "birefnet",
   "pca_95_dims": 225,
   "pca_vis_evr": [
     32.07,
@@ -29,146 +30,315 @@
   "benchmarks": [
     {
       "feature_set": "core_16d",
+      "weight_mode": "balanced",
       "feature_set_label": "Bộ 1 — Core (16D) [Block L2]",
       "metric": "euclidean",
       "metric_label": "Euclidean",
+      "dim": 16,
       "p_at_1": 65.0,
       "p_at_3": 65.0,
       "p_at_5": 60.5,
-      "map_at_5": 73.91
+      "map_at_5": 73.91,
+      "avg_search_ms": 5.322
     },
     {
       "feature_set": "core_16d",
+      "weight_mode": "balanced",
       "feature_set_label": "Bộ 1 — Core (16D) [Block L2]",
       "metric": "manhattan",
       "metric_label": "Manhattan",
+      "dim": 16,
       "p_at_1": 62.5,
       "p_at_3": 62.5,
       "p_at_5": 59.5,
-      "map_at_5": 72.25
+      "map_at_5": 72.25,
+      "avg_search_ms": 5.787
     },
     {
       "feature_set": "core_16d",
+      "weight_mode": "balanced",
       "feature_set_label": "Bộ 1 — Core (16D) [Block L2]",
       "metric": "cosine",
       "metric_label": "Cosine",
+      "dim": 16,
       "p_at_1": 65.0,
       "p_at_3": 65.0,
       "p_at_5": 60.5,
-      "map_at_5": 73.91
+      "map_at_5": 73.91,
+      "avg_search_ms": 12.414
     },
     {
       "feature_set": "ext_lbp_75d",
+      "weight_mode": "balanced",
       "feature_set_label": "Bộ 2A — Core + LBP (75D) [Block L2]",
       "metric": "cosine",
       "metric_label": "Cosine",
+      "dim": 75,
       "p_at_1": 65.0,
       "p_at_3": 68.33,
       "p_at_5": 66.5,
-      "map_at_5": 75.25
+      "map_at_5": 75.25,
+      "avg_search_ms": 13.732
     },
     {
       "feature_set": "ext_lbp_75d",
+      "weight_mode": "balanced",
       "feature_set_label": "Bộ 2A — Core + LBP (75D) [Block L2]",
       "metric": "euclidean",
       "metric_label": "Euclidean",
+      "dim": 75,
       "p_at_1": 65.0,
       "p_at_3": 68.33,
       "p_at_5": 66.5,
-      "map_at_5": 75.25
+      "map_at_5": 75.25,
+      "avg_search_ms": 13.769
     },
     {
       "feature_set": "ext_lbp_75d",
+      "weight_mode": "balanced",
+      "feature_set_label": "Bộ 2A — Core + LBP (75D) [Block L2]",
+      "metric": "manhattan",
+      "metric_label": "Manhattan",
+      "dim": 75,
+      "p_at_1": 80.0,
+      "p_at_3": 67.5,
+      "p_at_5": 61.0,
+      "map_at_5": 80.19,
+      "avg_search_ms": 14.503
+    },
+    {
+      "feature_set": "ext_lbp_75d",
+      "weight_mode": "raw_zscore",
       "feature_set_label": "Bộ 2A — Core + LBP (75D) [Z-Score thuần]",
       "metric": "cosine",
       "metric_label": "Cosine",
+      "dim": 75,
       "p_at_1": 75.0,
       "p_at_3": 73.33,
       "p_at_5": 72.5,
-      "map_at_5": 81.4
+      "map_at_5": 81.4,
+      "avg_search_ms": 12.579
     },
     {
       "feature_set": "ext_hog_1780d",
+      "weight_mode": "balanced",
       "feature_set_label": "Bộ 2B — Core + HOG (1780D) [Block L2]",
       "metric": "cosine",
       "metric_label": "Cosine",
+      "dim": 1780,
       "p_at_1": 75.0,
       "p_at_3": 70.0,
       "p_at_5": 66.0,
-      "map_at_5": 82.22
+      "map_at_5": 82.22,
+      "avg_search_ms": 63.58
     },
     {
       "feature_set": "ext_hog_1780d",
+      "weight_mode": "balanced",
       "feature_set_label": "Bộ 2B — Core + HOG (1780D) [Block L2]",
       "metric": "euclidean",
       "metric_label": "Euclidean",
+      "dim": 1780,
       "p_at_1": 75.0,
       "p_at_3": 70.0,
       "p_at_5": 66.0,
-      "map_at_5": 82.22
+      "map_at_5": 82.22,
+      "avg_search_ms": 65.2
     },
     {
       "feature_set": "ext_hog_1780d",
+      "weight_mode": "balanced",
+      "feature_set_label": "Bộ 2B — Core + HOG (1780D) [Block L2]",
+      "metric": "manhattan",
+      "metric_label": "Manhattan",
+      "dim": 1780,
+      "p_at_1": 75.0,
+      "p_at_3": 68.33,
+      "p_at_5": 64.0,
+      "map_at_5": 80.86,
+      "avg_search_ms": 35.467
+    },
+    {
+      "feature_set": "ext_hog_1780d",
+      "weight_mode": "raw_zscore",
       "feature_set_label": "Bộ 2B — Core + HOG (1780D) [Z-Score thuần]",
       "metric": "cosine",
       "metric_label": "Cosine",
+      "dim": 1780,
       "p_at_1": 75.0,
       "p_at_3": 70.0,
       "p_at_5": 66.0,
-      "map_at_5": 78.41
+      "map_at_5": 78.41,
+      "avg_search_ms": 17.135
+    },
+    {
+      "feature_set": "ext_full_1839d",
+      "weight_mode": "balanced",
+      "feature_set_label": "Bộ 2C-Raw — Full (1839D, không PCA) [Block L2]",
+      "metric": "cosine",
+      "metric_label": "Cosine",
+      "dim": 1839,
+      "p_at_1": 80.0,
+      "p_at_3": 75.83,
+      "p_at_5": 69.5,
+      "map_at_5": 84.33,
+      "avg_search_ms": 6.189
+    },
+    {
+      "feature_set": "ext_full_1839d",
+      "weight_mode": "balanced",
+      "feature_set_label": "Bộ 2C-Raw — Full (1839D, không PCA) [Block L2]",
+      "metric": "euclidean",
+      "metric_label": "Euclidean",
+      "dim": 1839,
+      "p_at_1": 80.0,
+      "p_at_3": 75.83,
+      "p_at_5": 69.5,
+      "map_at_5": 84.33,
+      "avg_search_ms": 9.878
+    },
+    {
+      "feature_set": "ext_full_1839d",
+      "weight_mode": "balanced",
+      "feature_set_label": "Bộ 2C-Raw — Full (1839D, không PCA) [Block L2]",
+      "metric": "manhattan",
+      "metric_label": "Manhattan",
+      "dim": 1839,
+      "p_at_1": 87.5,
+      "p_at_3": 79.17,
+      "p_at_5": 71.5,
+      "map_at_5": 86.94,
+      "avg_search_ms": 9.27
+    },
+    {
+      "feature_set": "ext_full_1839d",
+      "weight_mode": "raw_zscore",
+      "feature_set_label": "Bộ 2C-Raw — Full (1839D, không PCA) [Z-Score thuần]",
+      "metric": "cosine",
+      "metric_label": "Cosine",
+      "dim": 1839,
+      "p_at_1": 72.5,
+      "p_at_3": 70.83,
+      "p_at_5": 67.0,
+      "map_at_5": 78.33,
+      "avg_search_ms": 6.645
     },
     {
       "feature_set": "ext_pca_95",
+      "weight_mode": "balanced",
       "feature_set_label": "Bộ 2C — Full + PCA (95% var) [Block L2]",
       "metric": "cosine",
       "metric_label": "Cosine",
+      "dim": 225,
       "p_at_1": 80.0,
       "p_at_3": 75.83,
       "p_at_5": 71.0,
-      "map_at_5": 82.76
+      "map_at_5": 82.76,
+      "avg_search_ms": 11.763
+    },
+    {
+      "feature_set": "ext_pca_95",
+      "weight_mode": "balanced",
+      "feature_set_label": "Bộ 2C — Full + PCA (95% var) [Block L2]",
+      "metric": "euclidean",
+      "metric_label": "Euclidean",
+      "dim": 225,
+      "p_at_1": 77.5,
+      "p_at_3": 76.67,
+      "p_at_5": 71.0,
+      "map_at_5": 83.89,
+      "avg_search_ms": 12.356
     },
     {
       "feature_set": "hue_hist_180d",
+      "weight_mode": "balanced",
       "feature_set_label": "Hue Histogram (180D)",
       "metric": "chi_square",
       "metric_label": "Chi-Square",
+      "dim": 180,
       "p_at_1": 60.0,
       "p_at_3": 49.17,
       "p_at_5": 44.5,
-      "map_at_5": 66.73
+      "map_at_5": 66.73,
+      "avg_search_ms": 12.371
     },
     {
       "feature_set": "hue_hist_180d",
+      "weight_mode": "balanced",
       "feature_set_label": "Hue Histogram (180D)",
       "metric": "intersection",
       "metric_label": "Histogram Intersection",
+      "dim": 180,
       "p_at_1": 52.5,
       "p_at_3": 42.5,
       "p_at_5": 43.0,
-      "map_at_5": 63.09
+      "map_at_5": 63.09,
+      "avg_search_ms": 11.312
+    },
+    {
+      "feature_set": "hue_hist_180d",
+      "weight_mode": "balanced",
+      "feature_set_label": "Hue Histogram (180D)",
+      "metric": "bhattacharyya",
+      "metric_label": "Bhattacharyya",
+      "dim": 180,
+      "p_at_1": 62.5,
+      "p_at_3": 45.0,
+      "p_at_5": 46.5,
+      "map_at_5": 66.7,
+      "avg_search_ms": 11.328
     },
     {
       "feature_set": "rgb_hist_96d",
+      "weight_mode": "balanced",
       "feature_set_label": "RGB Histogram (96D)",
       "metric": "chi_square",
       "metric_label": "Chi-Square",
+      "dim": 96,
       "p_at_1": 42.5,
       "p_at_3": 32.5,
       "p_at_5": 34.5,
-      "map_at_5": 49.45
+      "map_at_5": 49.45,
+      "avg_search_ms": 12.492
+    },
+    {
+      "feature_set": "rgb_hist_96d",
+      "weight_mode": "balanced",
+      "feature_set_label": "RGB Histogram (96D)",
+      "metric": "intersection",
+      "metric_label": "Histogram Intersection",
+      "dim": 96,
+      "p_at_1": 37.5,
+      "p_at_3": 32.5,
+      "p_at_5": 34.0,
+      "map_at_5": 46.88,
+      "avg_search_ms": 12.408
+    },
+    {
+      "feature_set": "rgb_hist_96d",
+      "weight_mode": "balanced",
+      "feature_set_label": "RGB Histogram (96D)",
+      "metric": "bhattacharyya",
+      "metric_label": "Bhattacharyya",
+      "dim": 96,
+      "p_at_1": 45.0,
+      "p_at_3": 35.83,
+      "p_at_5": 35.0,
+      "map_at_5": 50.99,
+      "avg_search_ms": 12.235
     }
   ],
   "best_per_species": {
-    "config": "Bộ 2C — Full + PCA (95% var) [Block L2] · Cosine",
+    "config": "Bộ 2C-Raw — Full (1839D, không PCA) [Block L2] · Manhattan",
     "scores": {
-      "APPL": 20.0,
-      "CHER": 76.0,
-      "GRAP": 84.0,
-      "PEAC": 68.0,
-      "PEPP": 80.0,
-      "POTA": 92.0,
+      "APPL": 48.0,
+      "CHER": 64.0,
+      "GRAP": 96.0,
+      "PEAC": 76.0,
+      "PEPP": 72.0,
+      "POTA": 76.0,
       "STRA": 76.0,
-      "TOMA": 72.0
+      "TOMA": 64.0
     }
   }
 }

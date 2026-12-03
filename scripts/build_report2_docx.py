@@ -35,11 +35,11 @@ from scripts.omml_math import latex_to_omath
 
 REPORT_DIR = os.path.join(PROJECT_ROOT, "report")
 MD_PATH = os.path.join(REPORT_DIR, "BAO_CAO_LAN_2_YEU_CAU_3_4_5.md")
-OUT_DOCX = os.path.join(REPORT_DIR, "Báo_cáo_CSDL_ĐPT_yêu_cầu_3_4_5_lop2_nhom1.docx")
+OUT_DOCX = os.path.join(REPORT_DIR, "Báo_cáo_CSDL_ĐPT_yêu_cầu_3_4_lop2_nhom1.docx")
 DIAG_DIR = os.path.join(PROJECT_ROOT, "temp", "report2_assets")
 os.makedirs(DIAG_DIR, exist_ok=True)
 
-plt.rcParams["font.family"] = "DejaVu Sans"
+plt.rcParams["font.family"] = "Times New Roman"
 
 
 # =========================================================================
@@ -323,8 +323,8 @@ def add_formatted_runs(paragraph, text, base_size=13, base_font="Times New Roman
             add_formatted_runs(paragraph, tok[1:-1], base_size=base_size, base_font=base_font, force_bold=force_bold, force_italic=True)
         elif tok.startswith("`") and tok.endswith("`"):
             r = paragraph.add_run(tok[1:-1])
-            r.font.name = "Courier New"
-            r.font.size = Pt(max(base_size - 1.5, 9))
+            r.font.name = "Times New Roman"
+            r.font.size = Pt(max(base_size - 0.5, 10))
             r.font.color.rgb = RGBColor(30, 58, 138)
             if force_bold:
                 r.bold = True
@@ -363,6 +363,13 @@ def add_code_box(doc, code_lines, lang="python"):
     r.font.name = "Consolas"
     r.font.size = Pt(9.0)
     r.font.color.rgb = RGBColor(15, 23, 42)
+    rPr = r._r.get_or_add_rPr()
+    rFonts = rPr.find(qn("w:rFonts"))
+    if rFonts is None:
+        rFonts = OxmlElement("w:rFonts")
+        rPr.insert(0, rFonts)
+    for attr in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
+        rFonts.set(qn(attr), "Consolas")
 
     sp = doc.add_paragraph()
     sp.paragraph_format.space_before = Pt(0)
@@ -599,9 +606,9 @@ def update_cover_and_tasks(doc):
             ("3", "Thiết kế và xây dựng hệ CSDL SQLite 3NF (species, leaves, leaf_features) & CRUD", "Dương Đăng Khoa", "21/11/2026"),
             ("4", "Xây dựng chuẩn hóa Z-Score, cân bằng khối Block L2-Norm, chiếu PCA 95% & ngưỡng P95 OOD", "Ngô Thanh Hải", "24/11/2026"),
             ("5", "Triển khai bộ máy tìm kiếm tương đồng Top-K (6 bộ đặc trưng × 6 độ đo khoảng cách)", "Dương Đăng Khoa", "26/11/2026"),
-            ("6", "Xây dựng Web Demo Flask (Truy vấn, Quản trị CSDL, Đối chiếu 4 tab, Pipeline Debugger, Wiki)", "Dương Đăng Khoa, Ngô Thanh Hải", "29/11/2026"),
-            ("7", "Thực nghiệm đánh giá 13 cấu hình trên 40 ảnh kiểm thử độc lập & kiểm thử tự động 8 nhóm", "Ngô Thanh Hải", "30/11/2026"),
-            ("8", "Tổng hợp số liệu trung gian, đối chiếu đồng bộ Báo cáo 1 và hoàn thiện Báo cáo lần 2", "Dương Đăng Khoa, Ngô Thanh Hải", "01/12/2026"),
+            ("6", "Xây dựng giao diện trực quan minh họa kết quả trung gian (6 tab), đối chiếu 4 tầng & Pipeline Debugger", "Dương Đăng Khoa, Ngô Thanh Hải", "29/11/2026"),
+            ("7", "Thực nghiệm đánh giá đầy đủ 23 cấu hình trên 40 ảnh kiểm thử độc lập & kiểm thử tự động 9 nhóm", "Ngô Thanh Hải", "30/11/2026"),
+            ("8", "Tổng hợp số liệu trung gian, đối chiếu đồng bộ Báo cáo 1 và hoàn thiện Báo cáo lần 2 (Yêu cầu 3 & 4)", "Dương Đăng Khoa, Ngô Thanh Hải", "01/12/2026"),
         ]
         # Giữ lại dòng header (row 0), xóa các dòng dữ liệu cũ
         while len(t1.rows) > 1:
@@ -645,11 +652,10 @@ def enforce_margins_and_auto_toc(doc):
         sec.top_margin = Cm(2.0)
         sec.bottom_margin = Cm(2.0)
 
+    # Gỡ w:updateFields để Microsoft Word không bật hộp thoại cảnh báo khi mở file
     settings_el = doc.settings.element
-    if settings_el.find(qn("w:updateFields")) is None:
-        uf = OxmlElement("w:updateFields")
-        uf.set(qn("w:val"), "true")
-        settings_el.append(uf)
+    for uf in list(settings_el.findall(qn("w:updateFields"))):
+        settings_el.remove(uf)
 
 
 def build_docx():
@@ -671,8 +677,8 @@ def build_docx():
     p_intro_h = doc.add_paragraph("Lời nói đầu", style="Heading 1")
     p_intro_h.alignment = WD_ALIGN_PARAGRAPH.CENTER
     intro_paras = [
-        "Tiếp nối Báo cáo lần 1 đã hoàn thành việc xây dựng bộ dữ liệu chuẩn hóa 1.200 ảnh lá cây thuộc 8 loài (kích thước 256 × 256 px, hệ số cân bằng IR = 1.0) cùng thiết kế 7 đặc trưng thị giác cốt lõi thuộc 3 nhóm Màu sắc, Hình dạng và Kết cấu, Báo cáo lần 2 tập trung triển khai trọn vẹn hệ thống Cơ sở dữ liệu và Tìm kiếm ảnh lá cây dựa trên nội dung (CBLIR) ứng với Yêu cầu 3, Yêu cầu 4 và Yêu cầu 5 của đề tài.",
-        "Nội dung báo cáo trình bày chi tiết công thức toán học và mã nguồn thực tế (OpenCV, scikit-image, SQLite3) cho từng bước trích rút đặc trưng và quản trị CSDL chuẩn hóa 3NF; kiến trúc tổng thể cùng dữ liệu vào/ra từng khối; minh họa đầy đủ số liệu trung gian của quá trình truy vấn (cả trường hợp lá thuộc 8 loài đã có lẫn ảnh ngoài CSDL — OOD); đánh giá thực nghiệm 13 cấu hình trên 40 ảnh kiểm thử độc lập và kịch bản trình diễn hệ thống Web Demo.",
+        "Tiếp nối Báo cáo lần 1 đã hoàn thành việc xây dựng bộ dữ liệu chuẩn hóa 1.200 ảnh lá cây thuộc 8 loài (kích thước 256 × 256 px, hệ số cân bằng IR = 1.0) cùng thiết kế 7 đặc trưng thị giác thuộc 3 nhóm Màu sắc, Hình dạng và Kết cấu, Báo cáo lần 2 trình bày quá trình triển khai hệ thống Cơ sở dữ liệu và Tìm kiếm ảnh lá cây dựa trên nội dung (CBLIR) ứng với Yêu cầu 3 và Yêu cầu 4 (4a, 4b, 4c) của đề tài.",
+        "Nội dung báo cáo trình bày công thức toán học và mã nguồn thực tế (OpenCV, scikit-image, SQLite3) cho từng bước trích rút đặc trưng và quản trị CSDL chuẩn hóa 3NF; kiến trúc tổng thể cùng dữ liệu vào/ra từng khối; minh họa số liệu trung gian của quá trình truy vấn (cả trường hợp lá thuộc 8 loài đã có lẫn ảnh ngoài CSDL — OOD); và kết quả đánh giá thực nghiệm 23 cấu hình trên 40 ảnh kiểm thử độc lập.",
     ]
     for txt in intro_paras:
         p = doc.add_paragraph(style="Body Text Indent")
@@ -892,10 +898,62 @@ def build_docx():
         add_formatted_runs(p, stripped, base_size=13)
         i += 1
 
+    enforce_times_new_roman(doc)
     print(f"[4/4] Saving Word report ({eq_counter} display OMML equations, 2 diagrams, {fig_counter} screenshots) -> {OUT_DOCX}")
     doc.save(OUT_DOCX)
     prune_unused_media(OUT_DOCX)
     print(f"[DONE] Created: {OUT_DOCX} ({os.path.getsize(OUT_DOCX) / 1024:.1f} KB)")
+
+
+def enforce_times_new_roman(doc):
+    """Chuẩn hóa toàn bộ font chữ trong văn bản, bảng, code và styles sang Times New Roman (giữ Cambria Math cho OMML)."""
+    tnr = "Times New Roman"
+
+    def _set_rfonts(rPr):
+        rFonts = rPr.find(qn("w:rFonts"))
+        if rFonts is None:
+            rFonts = OxmlElement("w:rFonts")
+            rPr.insert(0, rFonts)
+        for attr in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
+            rFonts.set(qn(attr), tnr)
+        for theme_attr in ("w:asciiTheme", "w:hAnsiTheme", "w:csTheme", "w:eastAsiaTheme"):
+            if qn(theme_attr) in rFonts.attrib:
+                del rFonts.attrib[qn(theme_attr)]
+
+    # 1. Styles (Normal, Heading 1..3, Body Text Indent, List Bullet, ...)
+    for st in doc.styles:
+        rPr = st.element.find(qn("w:rPr"))
+        if rPr is not None:
+            _set_rfonts(rPr)
+
+    # 2. Mọi run trong body, headers, footers (trừ run bên trong công thức toán OMML)
+    def _is_inside_math(el):
+        cur = el.getparent()
+        while cur is not None:
+            if cur.tag.endswith("}oMath") or cur.tag.endswith("}oMathPara"):
+                return True
+            cur = cur.getparent()
+        return False
+
+    roots = [doc.element.body]
+    for sec in doc.sections:
+        for hf in (sec.header, sec.footer, sec.first_page_header, sec.first_page_footer):
+            if hf is not None and hf._element is not None:
+                roots.append(hf._element)
+
+    for root in roots:
+        for r in root.iter(qn("w:r")):
+            if _is_inside_math(r):
+                continue
+            rPr = r.find(qn("w:rPr"))
+            if rPr is not None:
+                rf = rPr.find(qn("w:rFonts"))
+                if rf is not None and rf.get(qn("w:ascii")) == "Consolas":
+                    continue
+            if rPr is None:
+                rPr = OxmlElement("w:rPr")
+                r.insert(0, rPr)
+            _set_rfonts(rPr)
 
 
 def prune_unused_media(docx_path):

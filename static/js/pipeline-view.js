@@ -27,6 +27,7 @@
   };
 
   let sessionId = null;
+  let sessionMetaBase = "";
   let stepState = { 1: "idle", 2: "idle", 3: "idle", 4: "idle", 5: "idle", 6: "idle" };
   let stepData = {};
   let busy = false;
@@ -144,6 +145,15 @@
 
     document.getElementById("pipeProgressText").textContent = `${doneCount} / 6 bước đã thực thi`;
     document.getElementById("pipeTotalTimeBadge").textContent = `Tổng: ${totalMs.toFixed(1)} ms`;
+
+    const metaEl = document.getElementById("pipeInputMeta");
+    if (metaEl && sessionMetaBase) {
+      const hasStale = Object.values(stepState).includes("stale");
+      let statusLabel = "Chưa chạy bước nào";
+      if (doneCount === 6) statusLabel = "Đã hoàn tất 6/6 bước";
+      else if (doneCount > 0) statusLabel = hasStale ? `Đã chạy ${doneCount}/6 bước (cần chạy lại bước sau)` : `Đã chạy ${doneCount}/6 bước`;
+      metaEl.textContent = `${sessionMetaBase} · ${statusLabel}`;
+    }
   }
 
   function findNextRunnableStep() {
@@ -193,8 +203,8 @@
       document.getElementById("pipeDropPlaceholder").classList.add("hidden");
 
       document.getElementById("pipeSessionBadge").textContent = `Session #${info.session_id}`;
-      document.getElementById("pipeInputMeta").textContent =
-        `${info.query_label} · Kích thước gốc ${info.orig_width}×${info.orig_height} px (${info.channels} kênh) · Chưa chạy bước nào`;
+      sessionMetaBase = `${info.query_label} · Kích thước gốc ${info.orig_width}×${info.orig_height} px (${info.channels} kênh)`;
+      document.getElementById("pipeInputMeta").textContent = `${sessionMetaBase} · Chưa chạy bước nào`;
     } catch (err) {
       showError(err.message);
     } finally {

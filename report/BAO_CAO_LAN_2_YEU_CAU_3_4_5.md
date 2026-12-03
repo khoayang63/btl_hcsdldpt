@@ -4,7 +4,7 @@
 **KHOA CÔNG NGHỆ THÔNG TIN**
 
 - **Đề tài:** Nghiên cứu, xây dựng hệ CSDL và tìm kiếm ảnh lá cây dựa trên nội dung (*Content-Based Leaf Image Retrieval — CBLIR*)
-- **Phạm vi báo cáo lần 2:** Yêu cầu 3, Yêu cầu 4 (4a, 4b, 4c) và Yêu cầu 5 (Demo hệ thống)
+- **Phạm vi báo cáo lần 2:** Yêu cầu 3 và Yêu cầu 4 (4a, 4b, 4c)
 - **Giảng viên hướng dẫn:** TS. Nguyễn Đình Hóa
 - **Nhóm thực hiện:** Nhóm 1 — Lớp 02
   - Dương Đăng Khoa — `B23DCCN441`
@@ -15,12 +15,17 @@
 ## MỤC LỤC
 
 1. [PHẦN I (YÊU CẦU 3): TRIỂN KHAI TRÍCH RÚT ĐẶC TRƯNG & XÂY DỰNG HỆ CSDL QUẢN TRỊ ĐẶC TRƯNG](#phần-i-yêu-cầu-3-triển-khai-trích-rút-đặc-trưng--xây-dựng-hệ-csdl-quản-trị-đặc-trưng)
+   - [1.1. Công cụ và công nghệ triển khai](#11-công-cụ-và-công-nghệ-triển-khai)
+   - [1.2. Tiền xử lý chuẩn hóa kích thước và Phân đoạn tách nền (Segmentation)](#12-tiền-xử-lý-chuẩn-hóa-kích-thước-và-phân-đoạn-tách-nền-segmentation)
+   - [1.3. Triển khai trích rút 7 đặc trưng (Công thức, Code & Giải thích từng bước)](#13-triển-khai-trích-rút-7-đặc-trưng-công-thức-code--giải-thích-từng-bước)
+   - [1.4. Thiết kế & Xây dựng Hệ CSDL Quản trị Đặc trưng (SQLite 3NF + Cache NumPy)](#14-thiết-kế--xây-dựng-hệ-csdl-quản-trị-đặc-trưng-sqlite-3nf--cache-numpy)
 2. [PHẦN II (YÊU CẦU 4): TRIỂN KHAI HỆ THỐNG TÌM KIẾM ẢNH TƯƠNG ĐỒNG TOP-5](#phần-ii-yêu-cầu-4-triển-khai-hệ-thống-tìm-kiếm-ảnh-tương-đồng-top-5)
    - [2.1. Sơ đồ khối, chức năng & dữ liệu vào/ra từng module (Yêu cầu 4a)](#21-sơ-đồ-khối-chức-năng--dữ-liệu-vàora-từng-module-yêu-cầu-4a)
    - [2.2. Minh họa kết quả trung gian của quá trình truy vấn (Yêu cầu 4b)](#22-minh-họa-kết-quả-trung-gian-của-quá-trình-truy-vấn-yêu-cầu-4b)
    - [2.3. Đánh giá các kết quả đã đạt được (Yêu cầu 4c)](#23-đánh-giá-các-kết-quả-đã-đạt-được-yêu-cầu-4c)
-3. [PHẦN III (YÊU CẦU 5): DEMO HỆ THỐNG](#phần-iii-yêu-cầu-5-demo-hệ-thống)
-4. [PHẦN IV: KẾT LUẬN & HƯỚNG PHÁT TRIỂN](#phần-iv-kết-luận--hướng-phát-triển)
+3. [PHẦN III: KẾT LUẬN & HƯỚNG PHÁT TRIỂN](#phần-iii-kết-luận--hướng-phát-triển)
+   - [3.1. Tổng kết kết quả đạt được](#31-tổng-kết-kết-quả-đạt-được)
+   - [3.2. Hướng phát triển tiếp theo](#32-hướng-phát-triển-tiếp-theo)
 
 ---
 
@@ -34,7 +39,7 @@ Tiếp nối 7 đặc trưng thị giác đã thiết kế tại **Bảng 5 — 
 | :--- | :--- | :--- |
 | **Xử lý ảnh & Hình học** | `OpenCV (cv2)` | Chuẩn hóa ảnh, chuyển đổi không gian màu (`BGR → HSV / RGB / Gray`), lọc nhiễu, phân ngưỡng Otsu, phép hình thái học, tìm đường bao (`contour`) và tính histogram. |
 | **Kết cấu & Biên dạng** | `scikit-image (skimage.feature)` | Tính ma trận đồng xuất hiện mức xám `graycomatrix / graycoprops` (GLCM), mẫu nhị phân cục bộ `local_binary_pattern` (Uniform LBP) và biểu đồ hướng gradient `hog`. |
-| **Tách nền nâng cao** | `PyTorch + BiRefNet_lite` | Mô hình phân đoạn nền sâu (mặc định) tạo mặt nạ nhị phân sắc nét quanh mép răng cưa lá; tự động dự phòng về `Otsu + Morphology`. |
+| **Tách nền nâng cao** | `PyTorch + BiRefNet_lite` | Mô hình phân đoạn nền sâu (mặc định) tạo mặt nạ nhị phân bám sát mép răng cưa lá; tự động dự phòng về `Otsu + Morphology`. |
 | **Toán học & Giảm chiều** | `NumPy`, `scikit-learn (PCA)` | Chuẩn hóa Z-Score, cân bằng trọng số khối Block L2-Norm, chiếu giảm chiều PCA (giữ 95% phương sai & trực quan 2D/3D), tính ma trận khoảng cách vector hóa. |
 | **Hệ quản trị CSDL** | `SQLite3` + `NumPy (.npz)` | Lưu trữ quan hệ 3NF (Metadata + Vector BLOB/JSON + 17 cột thuộc tính đánh chỉ mục B-Tree) kết hợp cache ma trận trên RAM để truy vấn tức thời. |
 | **Web Demo & Trực quan** | `Flask`, `Chart.js`, `KaTeX` | Cung cấp REST API, giao diện truy vấn, quản trị CRUD SQLite, đối chiếu Side-by-Side 4 tầng và biểu đồ đánh giá thực nghiệm. |
@@ -43,7 +48,7 @@ Tiếp nối 7 đặc trưng thị giác đã thiết kế tại **Bảng 5 — 
 
 ## 1.2. Tiền xử lý chuẩn hóa kích thước và Phân đoạn tách nền (Segmentation)
 
-Trước khi trích đặc trưng, mọi ảnh đầu vào (cả ảnh nạp vào CSDL lẫn ảnh người dùng tải lên truy vấn) đều đi qua 2 bước bắt buộc nhằm bảo toàn tỷ lệ hình học và loại bỏ hoàn toàn nhiễu từ phông nền.
+Trước khi trích đặc trưng, mọi ảnh đầu vào (cả ảnh nạp vào CSDL lẫn ảnh người dùng tải lên truy vấn) đều đi qua 2 bước bắt buộc nhằm bảo toàn tỷ lệ hình học và loại bỏ nhiễu từ phông nền.
 
 ### 1.2.1. Chuẩn hóa ảnh về khung vuông `256 × 256` bảo toàn tỷ lệ
 
@@ -81,7 +86,7 @@ def normalize_leaf_image(img_bgr, target_size=256):
 ```
 
 **Giải thích từng bước hàm `cv2`:**
-1. **`cv2.resize(img_bgr, (new_w, new_h), interpolation=interp)`**: Thu phóng ảnh theo đúng hệ số `scale`. Khi thu nhỏ (`scale < 1`) dùng **`cv2.INTER_AREA`** (lấy trung bình vùng pixel, chống răng cưa/aliasing tốt nhất); khi phóng to dùng **`cv2.INTER_LINEAR`** (nội suy song tuyến mượt).
+1. **`cv2.resize(img_bgr, (new_w, new_h), interpolation=interp)`**: Thu phóng ảnh theo đúng hệ số `scale`. Khi thu nhỏ (`scale < 1`) dùng **`cv2.INTER_AREA`** (lấy trung bình vùng pixel, hạn chế răng cưa/aliasing); khi phóng to dùng **`cv2.INTER_LINEAR`** (nội suy song tuyến).
 2. **`np.median(border_pixels, axis=0)`**: Lấy giá trị trung vị (median) của các pixel viền ngoài cùng làm màu nền đệm, tránh hiện tượng tạo đường biên giả giữa ảnh gốc và phần đệm.
 3. **Đặt ảnh vào chính giữa `canvas`**: Căn giữa theo `x_off, y_off` để phiến lá nằm trọn trung tâm khung `256 × 256`.
 
@@ -175,7 +180,7 @@ def extract_color_moments(img_bgr, mask=None):
 
 **Giải thích từng bước:**
 1. **`cv2.cvtColor(img_bgr, cv2.COLOR_BGR2HSV)`**: Đổi hệ màu từ BGR sang HSV để tách riêng sắc độ thuần (`H`) khỏi cường độ sáng (`V`).
-2. **`hsv[mask > 0]`**: Chỉ lấy đúng các pixel nằm bên trong phiến lá; toàn bộ pixel nền bị loại bỏ hoàn toàn nên màu nền không làm lệch màu trung bình của lá.
+2. **`hsv[mask > 0]`**: Chỉ lấy các pixel nằm bên trong phiến lá; các pixel nền được loại bỏ để màu nền không làm lệch màu trung bình của lá.
 3. **`np.mean` / `np.std`**: Tính nhanh kỳ vọng và độ lệch chuẩn trên từng cột `H, S, V` và đóng gói thành mảng `float32` 6 chiều.
 
 ---
@@ -305,7 +310,7 @@ def extract_hog_features(gray_img, mask=None, target_size=(64, 64)):
 ```
 
 **Giải thích từng bước:**
-1. **`cv2.bitwise_and(gray_img, gray_img, mask=mask)`**: Đưa toàn bộ nền về màu đen tuyệt đối (`0`), nhờ đó gradient $M$ chỉ nổi mạnh đúng tại **đường viền mép lá** và **hệ gân chính**, triệt tiêu gradient nhiễu từ phông nền.
+1. **`cv2.bitwise_and(gray_img, gray_img, mask=mask)`**: Đưa vùng nền về giá trị `0` (màu đen), nhờ đó gradient $M$ tập trung tại **đường viền mép lá** và **hệ gân chính**, hạn chế gradient nhiễu từ phông nền.
 2. **`cv2.resize(..., (64, 64), cv2.INTER_AREA)`**: Đưa về đúng kích thước $64 \times 64$ để đảm bảo số chiều cố định `1764D`.
 3. **`skimage.feature.hog(...)`**: Tự động thực hiện tính đạo hàm sai phân trung tâm `[-1, 0, 1]`, gán độ lớn gradient vào 9 bin góc rời `[0°–20°), [20°–40°), ..., [160°–180°)` của từng cell, trượt khối $2 \times 2$ và chuẩn hóa `L2-Hys` (chặn trần `0.2` chống viền quá chói rồi chuẩn hóa L2 lại).
 
@@ -376,7 +381,7 @@ def extract_lbp_features(gray_img, mask=None, P=8, R=1, method="uniform"):
 ```
 
 **Giải thích từng bước:**
-1. **`local_binary_pattern(gray_img, P=8, R=1, method="uniform")`**: Sinh bản đồ mã kết cấu `lbp_map` gồm 10 mã đồng nhất bất biến xoay (`0..9`) tại từng pixel. Vì chỉ so sánh dấu lớn hơn/nhỏ hơn (`g_p >= g_c`), LBP **bất biến hoàn toàn với sự tăng/giảm độ sáng đơn điệu và góc xoay của lá**.
+1. **`local_binary_pattern(gray_img, P=8, R=1, method="uniform")`**: Sinh bản đồ mã kết cấu `lbp_map` gồm 10 mã đồng nhất bất biến xoay (`0..9`) tại từng pixel. Vì chỉ so sánh dấu lớn hơn/nhỏ hơn (`g_p >= g_c`), LBP **ít chịu ảnh hưởng của sự tăng/giảm độ sáng đơn điệu và góc xoay của lá**.
 2. **`lbp_map[mask > 0]` + `np.histogram(..., bins=59)`**: Chỉ thống kê phân bố vi kết cấu trên bề mặt biểu bì lá, chuẩn hóa L1 về tổng `1.0` trên khung 59 chiều.
 
 ---
@@ -391,7 +396,7 @@ Từ 7 đặc trưng trên, hệ thống hỗ trợ đầy đủ 6 không gian t
 - **Histogram độc lập:** `Hue Histogram (180D)` và `RGB Histogram (96D)`.
 
 **Vấn đề thực tế & Giải pháp Cân bằng khối (Block L2-Norm):**
-Nếu chỉ chuẩn hóa Z-Score thông thường ($z_j = \frac{x_j - \mu_j}{\sigma_j}$) rồi ghép thẳng, riêng khối `HOG (1764D)` chiếm tới **95.9%** tổng số chiều của Bộ 2C (`1764 / 1839`) và **99.1%** của Bộ 2B, làm lu mờ hoàn toàn `Shape (4D)` (`0.2%`) và `GLCM (6D)` (`0.3%`). Do đó hệ thống áp dụng **Block L2-Normalization**:
+Nếu chỉ chuẩn hóa Z-Score thông thường ($z_j = \frac{x_j - \mu_j}{\sigma_j}$) rồi ghép thẳng, riêng khối `HOG (1764D)` chiếm tới **95.9%** tổng số chiều của Bộ 2C (`1764 / 1839`) và **99.1%** của Bộ 2B, lấn át mạnh `Shape (4D)` (`0.2%`) và `GLCM (6D)` (`0.3%`). Do đó hệ thống áp dụng **Block L2-Normalization**:
 
 $$\hat{f}_k = \frac{z_k}{\|z_k\|_2 + \varepsilon}, \qquad f_{\text{weighted}} = \Big[\sqrt{w_1}\,\hat{f}_1,\;\sqrt{w_2}\,\hat{f}_2,\;\dots,\;\sqrt{w_M}\,\hat{f}_M\Big], \qquad \sum_{k=1}^{M} w_k = 1$$
 
@@ -491,7 +496,7 @@ Mã khởi tạo lược đồ tại `src/database.py` (`init_db`):
      CREATE INDEX IF NOT EXISTS idx_features_hue ON leaf_features(color_h_mean);
      ```
      Phục vụ lọc, tìm kiếm và sắp xếp trực tiếp bằng SQL trên giao diện Quản lý CSDL.
-- **Đồng bộ tự động với Cache tìm kiếm (`db/feature_cache.npz`):** Script `extract_features.py` nạp trọn vẹn 1.200 ảnh vào SQLite chỉ trong **`25.6 giây`** (`46.9 ảnh/giây`), đồng thời gọi `rebuild_cache_from_db()` để tính Z-Score, ma trận Block L2-Norm, mô hình PCA 2D/3D/95% và ngưỡng P95 OOD. Khi người dùng **Thêm** hoặc **Xóa** ảnh qua Web UI (CRUD), hệ thống tự động gọi lại `rebuild_cache_from_db()` và `engine.reload()` để chỉ mục tìm kiếm luôn đồng bộ tức thời với SQLite.
+- **Đồng bộ tự động với Cache tìm kiếm (`db/feature_cache.npz`):** Script `extract_features.py` nạp toàn bộ 1.200 ảnh vào SQLite trong **`25.6 giây`** (`46.9 ảnh/giây`), đồng thời gọi `rebuild_cache_from_db()` để tính Z-Score, ma trận Block L2-Norm, mô hình PCA 2D/3D/95% và ngưỡng P95 OOD. Khi người dùng **Thêm** hoặc **Xóa** ảnh qua giao diện CRUD, hệ thống tự động gọi lại `rebuild_cache_from_db()` và `engine.reload()` để đồng bộ chỉ mục tìm kiếm với SQLite.
 
 ![Hình 2a: Giao diện Quản trị CSDL SQLite hiển thị thống kê và bảng 1.200 đối tượng ảnh lá](./figures/report2/fig02a_db_table.png)
 
@@ -572,7 +577,7 @@ Một điểm quan trọng của Yêu cầu 4 là hệ thống phải xử lý t
 
 ## 2.2. Minh họa kết quả trung gian của quá trình truy vấn (Yêu cầu 4b)
 
-Để minh họa đầy đủ cả hai trường hợp của Yêu cầu 4, nhóm trình bày **số liệu trung gian trích xuất trực tiếp từ hệ thống** trên cấu hình tối ưu nhất: **Bộ 2C — Full + PCA (`225D`) [Block L2-Norm] · Cosine · `BiRefNet_lite`**.
+Để minh họa cả hai trường hợp của Yêu cầu 4, nhóm trình bày **số liệu trung gian trích xuất trực tiếp từ hệ thống** trên cấu hình vận hành mặc định: **Bộ 2C — Full + PCA (`225D`) [Block L2-Norm] · Cosine · `BiRefNet_lite`**.
 
 ### 2.2.1. Trường hợp 1: Ảnh lá thuộc loài ĐÃ CÓ trong CSDL (`Khoai tây — POTA`)
 
@@ -644,7 +649,7 @@ Một điểm quan trọng của Yêu cầu 4 là hệ thống phải xử lý t
 ### 2.2.2. Trường hợp 2: Ảnh đầu vào thuộc loài KHÔNG CÓ trong CSDL (Kiểm chứng OOD)
 
 Khi tải lên một ảnh **lá Phong đỏ (*Acer palmatum*)** — loài không tồn tại trong 8 loài đã lưu, mang sắc đỏ thẫm (`H Mean = 167.72`, độ lệch `Z = +10.65σ`) và dáng 7 thùy chân vịt xẻ sâu (`Solidity = 0.4397`, `Z = -6.78σ`; `Circularity = 0.0892`, `Z = -3.46σ`):
-- **Khoảng cách đánh giá OOD (kiểm tra kép Core 16D thô):** `nearest_distance = 2.9017` vượt xa ngưỡng nội bộ `P95 = 0.5946` (**tỷ lệ `4.88×`**), `Tin cậy ước lượng = 30%`. Dù khoảng cách trên không gian PCA-Cosine chuẩn hóa L2 vẫn hội tụ về một loài (`100% APPL`), lớp kiểm tra kép `Core 16D` thô đã chặn đứng hiện tượng kéo ngoại lai về mặt cầu đơn vị và phát hiện chính xác loài ngoài CSDL.
+- **Khoảng cách đánh giá OOD (kiểm tra kép Core 16D thô):** `nearest_distance = 2.9017` vượt ngưỡng nội bộ `P95 = 0.5946` (**tỷ lệ `4.88×`**), `Tin cậy ước lượng = 30%`. Dù khoảng cách trên không gian PCA-Cosine chuẩn hóa L2 vẫn quy về một loài (`100% APPL`), lớp kiểm tra kép `Core 16D` thô giúp hạn chế hiệu ứng nén ngoại lai về mặt cầu đơn vị và nhận diện được trường hợp ngoài CSDL.
 - **Phản hồi hệ thống:** Bật banner cảnh báo đỏ **`out_of_distribution — Cảnh báo: Khả năng thuộc loài ngoài CSDL`**, đồng thời **vẫn trả đầy đủ 5 ảnh gần nhất** theo thứ tự giảm dần độ tương đồng:
   1. `LEAF_APPL_0115` (`68.70%`, `Dist 0.3130`)
   2. `LEAF_APPL_0030` (`66.36%`, `Dist 0.3364`)
@@ -667,37 +672,52 @@ Khi tải lên một ảnh **lá Phong đỏ (*Acer palmatum*)** — loài khôn
 
 $$\text{AP@5}(q) = \frac{1}{\min(5, R_q)} \sum_{k=1}^{5} P_q@k \cdot \text{rel}_q(k), \qquad \text{mAP@5} = \frac{1}{|Q|}\sum_{q \in Q} \text{AP@5}(q)$$
 
-### 2.3.2. Kết quả đối sánh toàn diện 13 cấu hình (trích từ `db/evaluation_results.json`)
+### 2.3.2. Kết quả đối sánh toàn diện 23 cấu hình (trích từ `db/evaluation_results.json`)
 
-| STT | Bộ đặc trưng & Chế độ chuẩn hóa | Độ đo | `P@1` | `P@3` | `P@5` | **`mAP@5`** |
-| :-: | :--- | :--- | :---: | :---: | :---: | :---: |
-| **1** | **Bộ 2C — Full + PCA (`225D`, 95% var) `[Block L2]`** | **Cosine** | **`80.0%`** | **`75.83%`** | **`71.0%`** | **`82.76%`** |
-| **2** | **Bộ 2B — Core + HOG (`1780D`) `[Block L2]`** | **Cosine** | `75.0%` | `70.00%` | `66.0%` | **`82.22%`** |
-| **3** | Bộ 2B — Core + HOG (`1780D`) `[Block L2]` | Euclidean | `75.0%` | `70.00%` | `66.0%` | `82.22%` |
-| **4** | Bộ 2A — Core + LBP (`75D`) `[Z-Score thuần]` | Cosine | `75.0%` | `73.33%` | `72.5%` | `81.40%` |
-| **5** | Bộ 2B — Core + HOG (`1780D`) `[Z-Score thuần]` | Cosine | `75.0%` | `70.00%` | `66.0%` | `78.41%` |
-| **6** | Bộ 2A — Core + LBP (`75D`) `[Block L2]` | Cosine | `65.0%` | `68.33%` | `66.5%` | `75.25%` |
-| **7** | Bộ 2A — Core + LBP (`75D`) `[Block L2]` | Euclidean | `65.0%` | `68.33%` | `66.5%` | `75.25%` |
-| **8** | Bộ 1 — Core (`16D`) `[Block L2]` | Cosine | `65.0%` | `65.00%` | `60.5%` | `73.91%` |
-| **9** | Bộ 1 — Core (`16D`) `[Block L2]` | Euclidean | `65.0%` | `65.00%` | `60.5%` | `73.91%` |
-| **10** | Bộ 1 — Core (`16D`) `[Block L2]` | Manhattan | `62.5%` | `62.50%` | `59.5%` | `72.25%` |
-| **11** | Hue Histogram (`180D`) | Chi-Square | `60.0%` | `49.17%` | `44.5%` | `66.73%` |
-| **12** | Hue Histogram (`180D`) | Intersection | `52.5%` | `42.50%` | `43.0%` | `63.09%` |
-| **13** | RGB Histogram (`96D`) | Chi-Square | `42.5%` | `32.50%` | `34.5%` | `49.45%` |
+Bảng dưới đây đối sánh đầy đủ tất cả các nhóm bộ đặc trưng × chế độ chuẩn hóa × độ đo khoảng cách (bao gồm **Bộ 2C-Raw — Full `1839D` không nén PCA** để đối chứng trực tiếp với **PCA 95% `225D`**, cùng đủ 3 độ đo **Chi-Square, Intersection, Bhattacharyya** cho cả `Hue 180D` và `RGB 96D`):
 
-### 2.3.3. Phân tích sâu các phát hiện thực nghiệm
+| STT | Bộ đặc trưng & Chế độ chuẩn hóa | Độ đo | Số chiều | `P@1` | `P@3` | `P@5` | **`mAP@5`** |
+| :-: | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **1** | **Bộ 2C-Raw — Full (không PCA) `[Block L2]`** | **Manhattan** | `1839D` | **`87.50%`** | **`79.17%`** | **`71.50%`** | **`86.94%`** |
+| **2** | Bộ 2C-Raw — Full (không PCA) `[Block L2]` | Cosine | `1839D` | `80.00%` | `75.83%` | `69.50%` | `84.33%` |
+| **3** | Bộ 2C-Raw — Full (không PCA) `[Block L2]` | Euclidean | `1839D` | `80.00%` | `75.83%` | `69.50%` | `84.33%` |
+| **4** | **Bộ 2C — Full + PCA (95% var) `[Block L2]`** | **Euclidean** | **`225D`** | `77.50%` | `76.67%` | **`71.00%`** | **`83.89%`** |
+| **5** | **Bộ 2C — Full + PCA (95% var) `[Block L2]` *(Mặc định)*** | **Cosine** | **`225D`** | **`80.00%`** | **`75.83%`** | **`71.00%`** | **`82.76%`** |
+| **6** | Bộ 2B — Core + HOG `[Block L2]` | Cosine | `1780D` | `75.00%` | `70.00%` | `66.00%` | `82.22%` |
+| **7** | Bộ 2B — Core + HOG `[Block L2]` | Euclidean | `1780D` | `75.00%` | `70.00%` | `66.00%` | `82.22%` |
+| **8** | Bộ 2A — Core + LBP `[Z-Score thuần]` | Cosine | `75D` | `75.00%` | `73.33%` | `72.50%` | `81.40%` |
+| **9** | Bộ 2B — Core + HOG `[Block L2]` | Manhattan | `1780D` | `75.00%` | `68.33%` | `64.00%` | `80.86%` |
+| **10** | Bộ 2A — Core + LBP `[Block L2]` | Manhattan | `75D` | `80.00%` | `67.50%` | `61.00%` | `80.19%` |
+| **11** | Bộ 2B — Core + HOG `[Z-Score thuần]` | Cosine | `1780D` | `75.00%` | `70.00%` | `66.00%` | `78.41%` |
+| **12** | Bộ 2C-Raw — Full (không PCA) `[Z-Score thuần]` | Cosine | `1839D` | `72.50%` | `70.83%` | `67.00%` | `78.33%` |
+| **13** | Bộ 2A — Core + LBP `[Block L2]` | Cosine | `75D` | `65.00%` | `68.33%` | `66.50%` | `75.25%` |
+| **14** | Bộ 2A — Core + LBP `[Block L2]` | Euclidean | `75D` | `65.00%` | `68.33%` | `66.50%` | `75.25%` |
+| **15** | Bộ 1 — Core `[Block L2]` | Cosine | `16D` | `65.00%` | `65.00%` | `60.50%` | `73.91%` |
+| **16** | Bộ 1 — Core `[Block L2]` | Euclidean | `16D` | `65.00%` | `65.00%` | `60.50%` | `73.91%` |
+| **17** | Bộ 1 — Core `[Block L2]` | Manhattan | `16D` | `62.50%` | `62.50%` | `59.50%` | `72.25%` |
+| **18** | Hue Histogram (`180D`) | Chi-Square | `180D` | `60.00%` | `49.17%` | `44.50%` | `66.73%` |
+| **19** | Hue Histogram (`180D`) | Bhattacharyya | `180D` | `62.50%` | `45.00%` | `46.50%` | `66.70%` |
+| **20** | Hue Histogram (`180D`) | Intersection | `180D` | `52.50%` | `42.50%` | `43.00%` | `63.09%` |
+| **21** | RGB Histogram (`96D`) | Bhattacharyya | `96D` | `45.00%` | `35.83%` | `35.00%` | `50.99%` |
+| **22** | RGB Histogram (`96D`) | Chi-Square | `96D` | `42.50%` | `32.50%` | `34.50%` | `49.45%` |
+| **23** | RGB Histogram (`96D`) | Intersection | `96D` | `37.50%` | `32.50%` | `34.00%` | `46.88%` |
 
-1. **Chứng minh tính đúng đắn của thiết kế Báo cáo 1 (HSV vượt trội RGB; Đa đặc trưng vượt trội đơn đặc trưng):**
-   - `Hue Histogram (180D)` đạt `mAP@5 = 66.73%`, cao hơn **`+17.28%`** so với `RGB Histogram (96D)` (`49.45%`) nhờ tách sắc tố diệp lục khỏi biến thiên ánh sáng.
-   - `Bộ 1 Core (16D)` gọn nhẹ đã đạt `73.91%`, còn khi kết hợp đầy đủ 3 nhóm màu sắc + hình dạng + kết cấu (`Bộ 2C Full + PCA 225D`) đạt đỉnh **`mAP@5 = 82.76%`** và **`P@1 = 80.0%`** (vượt `RGB Histogram` tới `+33.31%`).
-2. **Hiệu quả rõ rệt của Cân bằng trọng số khối (`Block L2-Norm`):**
-   - Với **Bộ 2C (`Full + PCA 95%`)**: So với Z-Score thuần trước nâng cấp (`394D · P@1 = 72.5% · P@5 = 66.0% · mAP@5 = 77.95%`), áp dụng Block L2-Norm giúp tăng **`+4.81% mAP@5`** (`→ 82.76%`), **`+7.5% P@1`** (`→ 80.0%`), **`+5.0% P@5`** (`→ 71.0%`), đồng thời nén gọn số chiều PCA từ **`394D` xuống `225D`** (giảm `87.8%` kích thước so với vector gốc `1839D`) vì PCA không còn bị 1764 chiều HOG áp đảo.
+### 2.3.3. Phân tích các kết quả thực nghiệm
+
+1. **So sánh đặc trưng HSV với RGB và đặc trưng kết hợp với đặc trưng đơn lẻ:**
+   - Trên cả 3 độ đo histogram (`Chi-Square`, `Bhattacharyya`, `Intersection`), `Hue Histogram (180D)` đạt `mAP@5 = 63.09%–66.73%`, cao hơn **`+15.7%` đến `+17.3%`** so với `RGB Histogram (96D)` (`46.88%–50.99%`) nhờ tách thành phần sắc độ khỏi cường độ sáng. Trong nhóm màu thuần, `Bhattacharyya` cho `P@1` cao hơn hai độ đo còn lại (`62.50%` trên Hue và `45.00%` trên RGB).
+   - `Bộ 1 Core (16D)` đạt `73.91%`, trong khi kết hợp cả 5 khối màu sắc, hình dạng và kết cấu (`Bộ 2C-Raw Full 1839D`) đạt **`mAP@5 = 86.94%`** (`Manhattan`, `P@1 = 87.50%`) và **`84.33%`** (`Cosine/Euclidean`, `P@1 = 80.00%`), cao hơn nhóm `RGB Histogram` trên `+35%`.
+2. **Ảnh hưởng của chuẩn hóa cân bằng trọng số khối (`Block L2-Norm`):**
+   - Trên không gian đầy đủ `1839D` (không PCA, Cosine): `Block L2-Norm` nâng `mAP@5` từ `78.33%` (`Z-Score thuần`) lên **`84.33%` (`+6.00%`)** và `P@1` từ `72.50%` lên **`80.00%` (`+7.50%`)**.
+   - Với **Bộ 2C (`Full + PCA 95%`)**: So với Z-Score thuần (`394D · P@1 = 72.5% · P@5 = 66.0% · mAP@5 = 77.95%`), áp dụng Block L2-Norm tăng **`+4.81% mAP@5`** (`→ 82.76%` Cosine, `83.89%` Euclidean), **`+7.5% P@1`** (`→ 80.0%`), **`+5.0% P@5`** (`→ 71.0%`), đồng thời giảm số chiều PCA từ **`394D` xuống `225D`** do PCA không còn bị 1764 chiều HOG chi phối.
    - Với **Bộ 2B (`Core + HOG 1780D`)**: `mAP@5` tăng **`+3.81%`** (`78.41% → 82.22%`).
-   - *Ghi nhận toán học:* Trên vector chuẩn hóa Block L2 có độ dài đơn vị $\|u\|_2 = 1$, $\|u-v\|_2^2 = 2(1 - \cos\theta)$ nên **Cosine và Euclidean cho thứ tự xếp hạng Top-K hoàn toàn tương đương nhau** (khớp 100% số liệu bảng trên).
-3. **Lý do giữ nguyên tư thế ảnh chuẩn hóa (không xoay trục chính bằng PCA):**
-   - Đối với các loài lá gần tròn hoặc xẻ thùy rộng (*Nho* `Ecc = 0.422`, *Dâu tây* `0.538`, *Ớt chuông* `0.553`), hai bán trục chính chênh lệch nhỏ nên hướng trục chính PCA dễ bị đảo chiều ngẫu nhiên $90^\circ/180^\circ$, đồng thời phép nội suy xoay ảnh làm mờ chi tiết mép răng cưa. Do các đặc trưng `HSV Color`, `GLCM` (trung bình 8 hướng), `Uniform LBP` (bất biến xoay `riu2`), `Circularity` và `Solidity` đã có tính bất biến xoay tốt, hệ thống giữ nguyên ảnh chuẩn hóa sắc nét kết hợp `Block L2-Norm`.
+   - *Ghi nhận toán học:* Trên vector chuẩn hóa Block L2 có độ dài đơn vị $\|u\|_2 = 1$, hệ thức $\|u-v\|_2^2 = 2(1 - \cos\theta)$ cho thấy **Cosine và Euclidean tạo ra thứ tự xếp hạng Top-K tương đương nhau** (phù hợp với số liệu bảng trên cho Bộ 1, 2A, 2B và 2C-Raw).
+3. **Đánh đổi giữa nén chiều PCA (`225D`) và vector đầy đủ không nén (`1839D`):**
+   - Mặc dù `Bộ 2C-Raw (1839D, không PCA) [Block L2]` đạt mức cao nhất `mAP@5 = 86.94%` (`Manhattan`) và `84.33%` (`Cosine`), hệ thống lựa chọn **`Bộ 2C — Full + PCA (225D) [Block L2] · Cosine`** làm **cấu hình vận hành mặc định** nhằm **giảm `87.8%` số chiều lưu trữ và tính toán (`1839D → 225D`, tương đương giảm ~8× bộ nhớ)** trong khi giữ nguyên `P@1 = 80.00%`, `P@3 = 75.83%` và cải thiện **`P@5` từ `69.50%` lên `71.00%` (`+1.50%`)**.
+4. **Lý do giữ nguyên tư thế ảnh chuẩn hóa (không xoay trục chính bằng PCA):**
+   - Đối với các loài lá gần tròn hoặc xẻ thùy rộng (*Nho* `Ecc = 0.422`, *Dâu tây* `0.538`, *Ớt chuông* `0.553`), hai bán trục chính chênh lệch nhỏ nên hướng trục chính PCA dễ bị đảo chiều $90^\circ/180^\circ$, đồng thời phép nội suy xoay ảnh làm mờ chi tiết mép răng cưa. Do các đặc trưng `HSV Color`, `GLCM` (trung bình 8 hướng), `Uniform LBP` (bất biến xoay `riu2`), `Circularity` và `Solidity` đã có mức độ ổn định với phép xoay, hệ thống giữ nguyên ảnh chuẩn hóa ban đầu kết hợp `Block L2-Norm`.
 
-### 2.3.4. Đánh giá chi tiết `P@5` theo từng loài (Cấu hình tốt nhất Bộ 2C — `225D · Cosine`)
+### 2.3.4. Đánh giá chi tiết `P@5` theo từng loài (Cấu hình vận hành mặc định Bộ 2C — `225D · Cosine`)
 
 | Loài lá cây | Mã | `P@5` | Phân tích nguyên nhân hình thái (kèm số liệu trung bình 1.200 lá DB) |
 | :--- | :---: | :---: | :--- |
@@ -705,7 +725,7 @@ $$\text{AP@5}(q) = \frac{1}{\min(5, R_q)} \sum_{k=1}^{5} P_q@k \cdot \text{rel}_
 | **Nho (Grape)** | `GRAP` | **`84.0%`** | Phiến lá xòe rộng xẻ thùy chân vịt (`Eccentricity = 0.422` `#8`, `Solidity = 0.852` đồng hạng thấp nhất, `Circularity = 0.465` `#7`) và độ biến thiên biên mạnh (`HOG Mean = 0.124` `#1`, `GLCM Contrast = 8.48` `#2`). |
 | **Ớt chuông (Pepper)** | `PEPP` | **`80.0%`** | Mép lá trơn nguyên (`Entire margin`), đường bao mượt và ổn định (`Circularity = 0.659` `#2`, `Solidity = 0.918 ± 0.040` `#3`). |
 | **Anh đào (Cherry)** | `CHER` | **`76.0%`** | Bề mặt bóng mịn và đồng đều màu sắc (`GLCM Homogeneity = 0.747` `#2`, `Correlation = 0.945` `#1`, `LBP Entropy = 3.13` và `H_std = 6.07` thấp nhất 8 loài). |
-| **Dâu tây (Strawberry)** | `STRA` | **`76.0%`** | Răng cưa bản rộng và hệ gân phụ nổi cộm rõ rệt nhất 8 loài (`GLCM Contrast = 11.00` `#1`, `Homogeneity = 0.563` `#8`, `HOG Mean = 0.119` `#2`). |
+| **Dâu tây (Strawberry)** | `STRA` | **`76.0%`** | Răng cưa bản rộng và hệ gân phụ nổi rõ nhất trong 8 loài (`GLCM Contrast = 11.00` `#1`, `Homogeneity = 0.563` `#8`, `HOG Mean = 0.119` `#2`). |
 | **Cà chua (Tomato)** | `TOMA` | **`72.0%`** | Lá xẻ thùy sâu phức tạp (`Solidity = 0.852` đồng hạng thấp nhất cùng `GRAP`, `Circularity = 0.476` `#6`, `Aspect Ratio = 0.853` `#8`). |
 | **Đào (Peach)** | `PEAC` | **`68.0%`** | Dáng mũi mác rất thuôn dài và bề mặt mịn (`Eccentricity = 0.884` `#1`, `Extent = 0.450` `#8`, `Homogeneity = 0.783` `#1`); tuy nhiên `82.6%` (`90/109`) mẫu lá rất dài trong DB đặt nghiêng làm `boundingRect Aspect Ratio > 0.75`, gây nhầm chủ yếu sang `APPL` (`7/25` kết quả Top-5). |
 | **Táo tây (Apple)** | `APPL` | **`20.0%`** | **Điểm nghẽn chính:** Các chỉ số hình học và kết cấu đều nằm ở vùng trung tính giữa bảng (`AR #6`, `Circ #4`, `Solid #5`, `GLCM Cont #6`, `Homog #3`), dẫn tới trùng lặp mạnh nhất với **`Cherry` (`8/25` kết quả Top-5)** và **`Peach` (`6/25` kết quả Top-5)** (cùng họ *Rosaceae*). |
@@ -718,76 +738,27 @@ $$\text{AP@5}(q) = \frac{1}{\min(5, R_q)} \sum_{k=1}^{5} P_q@k \cdot \text{rel}_
   - Với **`BiRefNet_lite`** (trên GPU RTX 4060 sau khi nạp model): **`402.0 ms/query`** (~0.4 giây).
 - **Dung lượng lưu trữ:** SQLite `db/leaf_database.db` = **`14.57 MB`**; Cache chỉ mục `db/feature_cache.npz` = **`13.67 MB`**; PCA 95% nén vector truy vấn từ `1839D` còn **`225D`** (tiết kiệm **`87.8%`** dung lượng tìm kiếm).
 
-![Hình 8a: Biểu đồ đối sánh Benchmark 13 cấu hình (P@1, P@3, P@5, mAP@5) và biểu đồ P@5 theo 8 loài trên tab Đánh giá & PCA](./figures/report2/fig08a_eval_benchmark.png)
+![Hình 8a: Biểu đồ đối sánh Benchmark đầy đủ 23 cấu hình (P@1, P@3, P@5, mAP@5) và biểu đồ P@5 theo 8 loài trên tab Đánh giá & PCA](./figures/report2/fig08a_eval_benchmark.png)
 
 ![Hình 8b: Bản đồ phân cụm 1.200 lá trong không gian PCA và đường cong phương sai tích lũy](./figures/report2/fig08b_eval_pca.png)
 
 ### 2.3.6. Tổng kết ưu điểm và hạn chế
 
-- **Ưu điểm:** Hệ thống minh bạch hoàn toàn (*Explainable CBIR*), mọi đặc trưng đều giải thích được về mặt thực vật học; độ chính xác cao (`mAP@5 = 82.76%`, `P@1 = 80.0%`); phát hiện tin cậy loài ngoài CSDL (OOD); quản trị CRUD SQLite đồng bộ chỉ mục tức thì; tốc độ truy vấn dưới `0.5 giây`.
+- **Ưu điểm:** Hệ thống có tính giải thích (*Explainable CBIR*), các đặc trưng gắn trực tiếp với tính chất hình thái thực vật; độ chính xác đạt mức khả quan (`mAP@5 = 82.76%`, `P@1 = 80.0%` ở cấu hình mặc định `225D`); có cơ chế cảnh báo loài ngoài CSDL (OOD); quản trị CRUD SQLite đồng bộ với chỉ mục tìm kiếm; thời gian truy vấn dưới `0.5 giây`.
 - **Hạn chế:** Các loài cùng họ *Rosaceae* có dáng bầu dục trung tính và răng cưa mịn (đặc biệt là `Apple`, `P@5 = 20%`, nhầm chủ yếu sang `Cherry` và `Peach`) khó phân tách chỉ bằng đặc trưng thủ công ở độ phân giải `64×64` của HOG; các lá thuôn dài đặt nghiêng (như `Peach`, nơi `82.6%` mẫu lá rất dài có `boundingRect Aspect Ratio > 0.75`) làm khung bao thẳng đứng `cv2.boundingRect` giảm khả năng phân biệt độ thon dài.
 
 ---
 
-# PHẦN III (YÊU CẦU 5): DEMO HỆ THỐNG
+# PHẦN III: KẾT LUẬN & HƯỚNG PHÁT TRIỂN
 
-## 3.1. Cài đặt, Khởi chạy & Kiểm thử tự động
+## 3.1. Tổng kết kết quả đạt được
 
-```powershell
-# 1. (Tùy chọn) Tạo lại CSDL SQLite, cache chỉ mục và chạy benchmark 40 truy vấn
-.\venv\Scripts\python.exe extract_features.py
+Báo cáo lần 2 đã triển khai 2 yêu cầu chính của đề tài **CBLIR**:
+- **Yêu cầu 3:** Cài đặt 7 đặc trưng thị giác (theo Bảng 5 Báo cáo 1) cùng hệ quản trị CSDL quan hệ **SQLite 3NF** (`1.200` đối tượng ảnh lá, `5` loại vector BLOB/JSON, `17` cột thuộc tính, `3` chỉ mục B-Tree) đồng bộ với chỉ mục tìm kiếm trên RAM.
+- **Yêu cầu 4:** Xây dựng hệ thống tìm kiếm ảnh tương đồng Top-5 hỗ trợ 6 không gian đặc trưng × 6 độ đo khoảng cách, đối sánh **23 cấu hình** (bao gồm Full `1839D` không PCA và `Bhattacharyya`), áp dụng **Cân bằng trọng số khối Block L2-Norm** đạt mức cao nhất **`mAP@5 = 86.94%`** (`Full 1839D · Manhattan`, `P@1 = 87.50%`) và cấu hình vận hành mặc định **`Bộ 2C Full + PCA 225D · Cosine`** đạt **`mAP@5 = 82.76%`**, **`P@1 = 80.0%`**, **`P@5 = 71.0%`** (giảm `87.8%` số chiều); tích hợp cơ chế cảnh báo **loài ngoài CSDL (OOD)** bằng ngưỡng thực nghiệm `P95`.
 
-# 2. Chạy bộ kiểm thử tích hợp tự động 7 nhóm chức năng (DB, Search, OOD, Compare, CRUD, Eval)
-.\venv\Scripts\python.exe test\verify_cblir.py
+## 3.2. Hướng phát triển tiếp theo
 
-# 3. Khởi chạy Web Demo Flask tại http://localhost:5000
-.\venv\Scripts\python.exe app.py
-```
-
-Kết quả kiểm thử tự động (`test/verify_cblir.py`): **ALL 8 VERIFICATION SUITES PASSED** (xác nhận 1.200 ảnh, 8 loài, `IR = 1.0`, 9 cấu hình truy vấn, phát hiện OOD, API đối chiếu 9 ảnh trực quan, thêm/xóa CRUD `1200 → 1201 → 1200`, 13 cấu hình benchmark và Pipeline Debugger 6 bước).
-
-## 3.2. Các phân hệ giao diện Web Demo & Danh mục REST API
-
-Hệ thống Web được xây dựng theo kiến trúc Single-Page App Shell gồm **6 phân hệ điều hướng** (hỗ trợ cả giao diện Sáng / Tối):
-
-| Phân hệ trên Web Demo | API phục vụ (`app.py`) | Chức năng chính khi trình diễn |
-| :--- | :--- | :--- |
-| **1. Truy vấn & Phân tích** | `POST /api/search`<br/>`POST /api/compare` | Tải ảnh mới (kéo–thả), chọn 1 trong 40 mẫu kiểm thử hoặc chọn từ CSDL; tùy chỉnh Bộ đặc trưng (6 bộ), Độ đo (6 độ đo), Tách nền (`BiRefNet/Otsu`), Trọng số (`Block L2 / Z-Score / Preset / Custom slider`), `Top-K (5/10/15/20)`; xem Top-K, Banner OOD, **6 Tab Kết quả trung gian** và **Modal Đối chiếu Side-by-Side 4 Tab**. |
-| **2. Quản trị CSDL** | `GET /api/db/stats`<br/>`GET/POST /api/db/leaves`<br/>`GET/DELETE /api/db/leaves/<id>` | Xem thống kê CSDL, tìm kiếm/lọc theo loài, sắp xếp theo thuộc tính hình thái SQL; mở Modal **Chi tiết** xem Metadata, ảnh, mask, bảng 16D, JSON vector (có nút `Trước / Sau`); **Thêm ảnh lá mới** hoặc **Xóa** với tự động cập nhật chỉ mục tìm kiếm. |
-| **3. Pipeline Debugger** | `POST /api/pipeline/init`<br/>`POST /api/pipeline/step` | Gỡ lỗi & chạy **từng bước độc lập (Bước 1 → Bước 6)** theo yêu cầu: chỉ khi nhấn nút mới thực thi bước đó, đo thời gian thực (`ms`), xem trọn bộ **7 ảnh trung gian OpenCV** (Otsu) hoặc **Probability Map** (`BiRefNet_lite`), đổi tham số trực tiếp tại từng bước và profiling thời gian tổng. |
-| **4. Đánh giá & PCA** | `GET /api/evaluation` | Biểu đồ đối sánh 13 cấu hình (`P@1, P@3, P@5, mAP@5`), biểu đồ `P@5` theo 8 loài, biểu đồ phân cụm PCA 2D/3D của 1.200 ảnh (hiển thị vị trí ảnh Query vừa tìm) và đường cong phương sai tích lũy PCA. |
-| **5. Kiến trúc hệ thống** | Tĩnh (`templates/index.html`) | Trình bày sơ đồ pipeline 2 luồng Offline/Online, lược đồ 3 bảng SQLite và ánh xạ mã nguồn từng module. |
-| **6. Wiki** | `GET /api/wiki` | Tra cứu hình thái 8 loài lá kèm ảnh mẫu + 12 công thức toán học hiển thị bằng KaTeX (bấm xem chi tiết từng bước tính). |
-
-## 3.3. Kịch bản trình diễn (Demo Script)
-
-1. **Demo Truy vấn loài ĐÃ CÓ trong CSDL:** Chọn ảnh kiểm thử Khoai tây / Cà chua / Nho → chọn `Bộ 2C (Full + PCA 225D)` + `Cosine` + `Block L2-Norm` → nhấn **Tìm kiếm**. Chỉ rõ Top-5 xếp giảm dần độ tương đồng, banner `Khớp tin cậy`, duyệt qua 6 tab kết quả trung gian và bấm **Đối chiếu** trên kết quả `#1` để xem Modal Side-by-Side 4 tab (`Tổng quan & Hình học`, `Segmentation`, `Color`, `Texture`).
-2. **Demo So sánh chế độ Trọng số:** Chuyển từ `Block L2-Norm` sang `Z-Score thuần` (hoặc kéo thanh trượt `Custom`) trên cùng ảnh Cà chua để thấy trực tiếp thay đổi phân bổ trọng số và thứ hạng Top-5.
-3. **Demo Truy vấn loài KHÔNG CÓ trong CSDL (OOD):** Tải lên 1 ảnh lá ngoài 8 loài (ví dụ lá Xoài, lá Phong hoặc lá Bàng) → hệ thống bật cảnh báo `Khả năng thuộc loài ngoài CSDL` kèm tỷ lệ vượt ngưỡng `P95` và vẫn hiển thị 5 mẫu lá giống nhất về hình thái.
-4. **Demo Quản trị CSDL SQLite (CRUD):** Chuyển sang tab `Quản lý CSDL` → lọc loài, mở **Chi tiết** 1 đối tượng kiểm tra vector JSON → nhấn **+ Thêm ảnh lá vào CSDL** để thấy tổng số ảnh tăng `1200 → 1201` và truy vấn tìm thấy ngay ảnh vừa thêm → sau đó nhấn **Xóa** để khôi phục sạch về `1200`.
-5. **Demo Đánh giá & PCA:** Mở tab `Đánh giá & PCA` trình bày bảng 13 cấu hình và bản đồ phân cụm 1.200 lá trong không gian PCA.
-
-![Hình 9: Toàn cảnh giao diện chính Tab Truy vấn & Phân tích hiển thị ảnh truy vấn, banner Khớp tin cậy và Top-5 kết quả xếp giảm dần độ tương đồng](./figures/report2/fig09_search_main_top5.png)
-
-![Hình 10a: Modal Đối chiếu Side-by-Side ở Tab 3. Color (chồng phổ Hue 180D và RGB 96D giữa Query và kết quả #1)](./figures/report2/fig10a_compare_tab3_color.png)
-
-![Hình 10b: Modal Đối chiếu Side-by-Side ở Tab 4. Texture (so sánh bản đồ GLCM Heatmap và phân bố Uniform LBP giữa Query và kết quả #1)](./figures/report2/fig10b_compare_tab4_texture.png)
-
-![Hình 11: Chức năng Thêm ảnh lá mới vào CSDL SQLite (CRUD tự động trích rút đặc trưng và đồng bộ chỉ mục tìm kiếm)](./figures/report2/fig11_db_add_modal.png)
-
----
-
-# PHẦN IV: KẾT LUẬN & HƯỚNG PHÁT TRIỂN
-
-## 4.1. Tổng kết kết quả đạt được
-
-Báo cáo lần 2 đã hoàn thiện trọn vẹn 3 yêu cầu còn lại của đề tài **CBLIR**:
-- **Yêu cầu 3:** Cài đặt đầy đủ và chính xác 7 đặc trưng thị giác (theo Bảng 5 Báo cáo 1) cùng hệ quản trị CSDL quan hệ **SQLite 3NF** (`1.200` đối tượng ảnh lá, `5` loại vector BLOB/JSON, `17` cột thuộc tính, `3` chỉ mục B-Tree) đồng bộ tức thời với chỉ mục tìm kiếm trên RAM.
-- **Yêu cầu 4:** Xây dựng hoàn chỉnh hệ thống tìm kiếm ảnh tương đồng Top-5 hỗ trợ 6 không gian đặc trưng × 6 độ đo khoảng cách, nâng cấp **Cân bằng trọng số khối Block L2-Norm** đạt đỉnh **`mAP@5 = 82.76%`**, **`P@1 = 80.0%`**, **`P@5 = 71.0%`** trên 40 truy vấn độc lập; tích hợp cơ chế phát hiện **loài ngoài CSDL (OOD)** bằng ngưỡng thực nghiệm `P95`.
-- **Yêu cầu 5:** Hoàn thiện ứng dụng Web Demo trực quan, dễ thao tác, minh họa đầy đủ mọi kết quả trung gian và đối chiếu Side-by-Side 4 tầng.
-
-## 4.2. Hướng phát triển tiếp theo
-
-1. **Cải thiện phân biệt các loài họ *Rosaceae* (`Apple` vs `Cherry/Peach`):** Bổ sung đặc trưng biên răng cưa cục bộ độ phân giải cao (như *Fourier Descriptors* hoặc *Multi-scale Curvature*) và sử dụng khung bao xoay tối thiểu (`cv2.minAreaRect`) thay cho khung bao thẳng đứng để `Aspect Ratio` hoàn toàn bất biến xoay.
+1. **Cải thiện phân biệt các loài họ *Rosaceae* (`Apple` vs `Cherry/Peach`):** Bổ sung đặc trưng biên răng cưa cục bộ độ phân giải cao (như *Fourier Descriptors* hoặc *Multi-scale Curvature*) và sử dụng khung bao xoay tối thiểu (`cv2.minAreaRect`) thay cho khung bao thẳng đứng để giảm sự phụ thuộc của `Aspect Ratio` vào góc xoay.
 2. **Tăng tốc tìm kiếm cho quy mô hàng trăm nghìn ảnh:** Thay thế tìm kiếm tuyến tính (Linear Scan trên ma trận NumPy) bằng chỉ mục láng giềng gần đúng **FAISS (IVF-PQ / HNSW)** khi mở rộng tập dữ liệu vượt mức 100.000 ảnh.
 3. **Kết hợp truy vấn đa phương thức:** Cho phép kết hợp lọc theo siêu dữ liệu thực vật học (kiểu mép lá, hệ gân lá trong SQLite) kết hợp xếp hạng tương đồng vector nội dung (Hybrid SQL + Vector Search).

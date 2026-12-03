@@ -215,111 +215,21 @@ def rebuild_cache_from_db(db_path=DB_PATH, cache_path=CACHE_PATH):
 def run_benchmark(cache_path=CACHE_PATH, output_path=EVAL_JSON_PATH):
     """
     Chạy đánh giá định lượng thực tế (Precision@1, Precision@3, Precision@5, mAP@5)
-    trên 40 ảnh truy vấn độc lập (data/test_queries) cho từng Bộ đặc trưng × Độ đo của Báo cáo.
+    trên 40 ảnh truy vấn độc lập (data/test_queries) cho đầy đủ 23 cấu hình (gồm Full không PCA & Bhattacharyya).
     """
     if not os.path.exists(TEST_QUERIES_META):
         print(f"[Info] Test queries metadata not found at {TEST_QUERIES_META}; skipping benchmark.")
         return None
 
-    from src.search_engine import LeafSearchEngine
+    from scripts.benchmark import run_cli_benchmark
 
-    with open(TEST_QUERIES_META, "r", encoding="utf-8") as f:
-        queries = json.load(f)
-
-    engine = LeafSearchEngine(cache_file=cache_path)
-
-    # Trích xuất đặc trưng một lần cho 40 ảnh query bằng BiRefNet_lite (fallback Otsu)
-    print(f"\nRunning benchmark on {len(queries)} independent test queries...")
-    q_feats = []
-    for q in queries:
-        q_path = os.path.join(PROJECT_ROOT, q["filepath"])
-        code = EN_TO_CODE.get(q["category"].lower(), q["category"].upper()[:4])
-        feat = extract_leaf_features(q_path, seg_method="birefnet")
-        q_feats.append({"code": code, "filename": q["filename"], "feat": feat})
-
-    configs = [
-        ("core_16d", "euclidean", "balanced", "Bộ 1 — Core (16D) [Block L2]", "Euclidean"),
-        ("core_16d", "manhattan", "balanced", "Bộ 1 — Core (16D) [Block L2]", "Manhattan"),
-        ("core_16d", "cosine", "balanced", "Bộ 1 — Core (16D) [Block L2]", "Cosine"),
-        ("ext_lbp_75d", "cosine", "balanced", "Bộ 2A — Core + LBP (75D) [Block L2]", "Cosine"),
-        ("ext_lbp_75d", "euclidean", "balanced", "Bộ 2A — Core + LBP (75D) [Block L2]", "Euclidean"),
-        ("ext_lbp_75d", "cosine", "raw_zscore", "Bộ 2A — Core + LBP (75D) [Z-Score thuần]", "Cosine"),
-        ("ext_hog_1780d", "cosine", "balanced", "Bộ 2B — Core + HOG (1780D) [Block L2]", "Cosine"),
-        ("ext_hog_1780d", "euclidean", "balanced", "Bộ 2B — Core + HOG (1780D) [Block L2]", "Euclidean"),
-        ("ext_hog_1780d", "cosine", "raw_zscore", "Bộ 2B — Core + HOG (1780D) [Z-Score thuần]", "Cosine"),
-        ("ext_pca_95", "cosine", "balanced", "Bộ 2C — Full + PCA (95% var) [Block L2]", "Cosine"),
-        ("hue_hist_180d", "chi_square", "balanced", "Hue Histogram (180D)", "Chi-Square"),
-        ("hue_hist_180d", "intersection", "balanced", "Hue Histogram (180D)", "Histogram Intersection"),
-        ("rgb_hist_96d", "chi_square", "balanced", "RGB Histogram (96D)", "Chi-Square"),
-    ]
-
-    summary_rows = []
-    per_species_best = {}
-    best_map = -1.0
-
-    for fset, metric, wmode, fset_label, metric_label in configs:
-        p1_list, p3_list, p5_list, ap5_list = [], [], [], []
-        species_hits = {}
-
-        for item in q_feats:
-            results, _ = engine.search_from_extracted(
-                item["feat"], top_k=5, feature_set=fset, metric=metric, weight_mode=wmode, build_visuals=False
-            )
-            preds = [r["species_code"] for r in results]
-            truth = item["code"]
-            hits = [1 if p == truth else 0 for p in preds]
-
-            p1_list.append(hits[0])
-            p3_list.append(sum(hits[:3]) / 3.0)
-            p5_list.append(sum(hits[:5]) / 5.0)
-
-            num_rel, prec_sum = 0, 0.0
-            for idx_k, h in enumerate(hits, 1):
-                if h == 1:
-                    num_rel += 1
-                    prec_sum += num_rel / float(idx_k)
-            ap5 = prec_sum / float(num_rel) if num_rel > 0 else 0.0
-            ap5_list.append(ap5)
-
-            species_hits.setdefault(truth, []).append(sum(hits[:5]) / 5.0)
-
-        row = {
-            "feature_set": fset,
-            "feature_set_label": fset_label,
-            "metric": metric,
-            "metric_label": metric_label,
-            "p_at_1": round(float(np.mean(p1_list) * 100.0), 2),
-            "p_at_3": round(float(np.mean(p3_list) * 100.0), 2),
-            "p_at_5": round(float(np.mean(p5_list) * 100.0), 2),
-            "map_at_5": round(float(np.mean(ap5_list) * 100.0), 2),
-        }
-        summary_rows.append(row)
-        print(f"  {fset_label:30s} | {metric_label:22s} | P@1={row['p_at_1']:5.1f}% | P@3={row['p_at_3']:5.1f}% | P@5={row['p_at_5']:5.1f}% | mAP@5={row['map_at_5']:5.1f}%")
-
-        if row["map_at_5"] > best_map:
-            best_map = row["map_at_5"]
-            per_species_best = {
-                "config": f"{fset_label} · {metric_label}",
-                "scores": {
-                    code: round(float(np.mean(vals) * 100.0), 2)
-                    for code, vals in sorted(species_hits.items())
-                },
-            }
-
-    cache_data = np.load(cache_path, allow_pickle=True)
-    eval_payload = {
-        "num_queries": len(q_feats),
-        "num_db_images": int(len(cache_data["leaf_ids"])),
-        "pca_95_dims": int(cache_data["ext_pca_95"].shape[1]),
-        "pca_vis_evr": [round(float(x) * 100.0, 2) for x in cache_data["pca_vis_evr"]],
-        "pca_vis_cumulative": [round(float(x) * 100.0, 2) for x in np.cumsum(cache_data["pca_vis_evr"])],
-        "benchmarks": summary_rows,
-        "best_per_species": per_species_best,
-    }
-    with open(output_path, "w", encoding="utf-8") as f:
-        json.dump(eval_payload, f, ensure_ascii=False, indent=2)
-    print(f"Saved evaluation results -> {output_path}")
-    return eval_payload
+    return run_cli_benchmark(
+        cache_path=cache_path,
+        seg_method="birefnet",
+        top_k=5,
+        sort_by="default",
+        out_path=output_path,
+    )
 
 
 def _generate_birefnet_masks_batch(items, batch_size=2, skip_recent_sec=900):
