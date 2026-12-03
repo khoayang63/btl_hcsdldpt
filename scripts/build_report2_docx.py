@@ -19,7 +19,7 @@ if sys.platform == "win32":
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Polygon, Rectangle
 
 import docx
 from docx.shared import Cm, Pt, RGBColor
@@ -161,93 +161,137 @@ def generate_erd_diagram(out_path):
 
 
 def generate_architecture_diagram(out_path):
-    """Vẽ Sơ đồ khối kiến trúc tổng thể 2 luồng Offline & Online của hệ thống CBLIR."""
-    fig, ax = plt.subplots(figsize=(12.0, 6.4), dpi=300)
-    ax.set_xlim(0, 12.0)
-    ax.set_ylim(0, 6.4)
+    """Vẽ Sơ đồ khối (Flowchart chuẩn ISO/ANSI: Terminal, Input/Output, Process, Decision)."""
+    fig, ax = plt.subplots(figsize=(10.5, 13.4), dpi=300)
+    ax.set_xlim(0.0, 12.0)
+    ax.set_ylim(0.0, 16.6)
     ax.axis("off")
     fig.patch.set_facecolor("white")
 
-    # Lane backgrounds
-    lane_off = FancyBboxPatch((0.15, 3.45), 11.7, 2.75, boxstyle="round,pad=0.05,rounding_size=0.14",
-                              facecolor="#F8FAFC", edgecolor="#94A3B8", linewidth=1.2, linestyle="--")
-    lane_on = FancyBboxPatch((0.15, 0.20), 11.7, 2.95, boxstyle="round,pad=0.05,rounding_size=0.14",
-                             facecolor="#F0FDF4", edgecolor="#86EFAC", linewidth=1.2, linestyle="--")
-    ax.add_patch(lane_off)
-    ax.add_patch(lane_on)
+    FILL = "#4472C4"
+    EDGE = "#2F5597"
+    ARROW_C = "#4472C4"
+    FONT = "Times New Roman"
 
-    ax.text(0.35, 5.95, "LUỒNG OFFLINE — XÂY DỰNG CSDL SQLITE 3NF & CHỈ MỤC TÌM KIẾM",
-            fontsize=9.2, fontweight="bold", color="#1E3A5F", va="center")
-    ax.text(0.35, 2.92, "LUỒNG ONLINE — TRUY VẤN ẢNH TƯƠNG ĐỒNG TOP-5 & PHÁT HIỆN LOÀI NGOÀI CSDL (OOD)",
-            fontsize=9.2, fontweight="bold", color="#166534", va="center")
+    def draw_terminal(cx, cy, w, h, text):
+        box = FancyBboxPatch(
+            (cx - w / 2, cy - h / 2), w, h,
+            boxstyle="round,pad=0.02,rounding_size=0.28",
+            facecolor=FILL, edgecolor=EDGE, linewidth=1.5,
+        )
+        ax.add_patch(box)
+        ax.text(cx, cy, text, ha="center", va="center", fontsize=11.0,
+                fontweight="bold", color="white", family=FONT)
 
-    def draw_block(x, y, w, h, title, desc, bg="#FFFFFF", edge="#1E3A5F", title_color="#0F172A"):
-        b = FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.04,rounding_size=0.10",
-                           facecolor=bg, edgecolor=edge, linewidth=1.35)
-        ax.add_patch(b)
-        ax.text(x + w / 2, y + h - 0.34, title, ha="center", va="center",
-                fontsize=8.3, fontweight="bold", color=title_color)
-        ax.text(x + w / 2, y + (h - 0.50) / 2, desc, ha="center", va="center",
-                fontsize=7.2, color="#334155", linespacing=1.3)
+    def draw_io(cx, cy, w, h, text, slant=0.38):
+        x0, x1 = cx - w / 2, cx + w / 2
+        y0, y1 = cy - h / 2, cy + h / 2
+        pts = [(x0 + slant, y1), (x1 + slant, y1), (x1 - slant, y0), (x0 - slant, y0)]
+        ax.add_patch(Polygon(pts, closed=True, facecolor=FILL, edgecolor=EDGE, linewidth=1.5))
+        ax.text(cx, cy, text, ha="center", va="center", fontsize=9.8,
+                color="white", family=FONT, linespacing=1.28)
 
-    def arrow(x1, y1, x2, y2, color="#334155", style="-|>", ls="-", label=None, lx=None, ly=None):
-        a = FancyArrowPatch((x1, y1), (x2, y2), arrowstyle=style, mutation_scale=12,
-                            linewidth=1.4, color=color, linestyle=ls)
-        ax.add_patch(a)
-        if label:
-            ax.text(lx, ly, label, ha="center", va="center", fontsize=7.0,
-                    color=color, bbox=dict(boxstyle="round,pad=0.15", facecolor="white", edgecolor="none", alpha=0.9))
+    def draw_process(cx, cy, w, h, text, fontsize=9.6):
+        ax.add_patch(Rectangle(
+            (cx - w / 2, cy - h / 2), w, h,
+            facecolor=FILL, edgecolor=EDGE, linewidth=1.5,
+        ))
+        ax.text(cx, cy, text, ha="center", va="center", fontsize=fontsize,
+                color="white", family=FONT, linespacing=1.28)
 
-    # Offline blocks
-    draw_block(0.35, 3.85, 1.95, 1.75, "Kho dữ liệu gốc",
-               "1.200 ảnh (8 loài)\nMetadata 15 trường\n(dataset/processed)",
-               bg="#EFF6FF", edge="#2563EB", title_color="#1D4ED8")
-    draw_block(2.65, 3.85, 2.00, 1.75, "Khối 1: Tiền xử lý",
-               "Chuẩn hóa 256×256\nĐệm nền trung vị\nBiRefNet_lite / Otsu",
-               bg="#FFFFFF", edge="#1E3A5F")
-    draw_block(5.00, 3.85, 2.05, 1.75, "Khối 2: Trích 7 Đặc trưng",
-               "Color: HSV 6D, Hue, RGB\nShape: 4D, HOG 1764D\nTexture: GLCM 6D, LBP",
-               bg="#FFFFFF", edge="#1E3A5F")
-    draw_block(7.40, 3.85, 1.95, 1.75, "Khối 3: CSDL SQLite",
-               "db/leaf_database.db\n3 bảng 3NF (BLOB/JSON)\n17 cột REAL + 3 Index",
-               bg="#FFFBEB", edge="#D97706", title_color="#B45309")
-    draw_block(9.70, 3.85, 1.95, 1.75, "Khối 4: Lập chỉ mục",
-               "Z-Score (μ, σ) · Block L2\nPCA 95% (225D) & 3D\nNgưỡng P95 OOD (.npz)",
-               bg="#F5F3FF", edge="#7C3AED", title_color="#6D28D9")
+    def draw_decision(cx, cy, w, h, text):
+        pts = [(cx, cy + h / 2), (cx + w / 2, cy), (cx, cy - h / 2), (cx - w / 2, cy)]
+        ax.add_patch(Polygon(pts, closed=True, facecolor=FILL, edgecolor=EDGE, linewidth=1.5))
+        ax.text(cx, cy, text, ha="center", va="center", fontsize=9.6,
+                color="white", family=FONT, linespacing=1.25)
 
-    arrow(2.34, 4.72, 2.61, 4.72)
-    arrow(4.69, 4.72, 4.96, 4.72)
-    arrow(7.09, 4.72, 7.36, 4.72)
-    arrow(9.39, 4.72, 9.66, 4.72)
+    def draw_arrow(pts):
+        """Vẽ đường gấp khúc vuông góc theo danh sách điểm [(x,y), ...] có mũi tên ở đoạn cuối."""
+        if len(pts) > 2:
+            xs = [p[0] for p in pts[:-1]]
+            ys = [p[1] for p in pts[:-1]]
+            ax.plot(xs, ys, color=ARROW_C, linewidth=1.5, solid_capstyle="butt")
+        p1, p2 = pts[-2], pts[-1]
+        ax.add_patch(FancyArrowPatch(
+            p1, p2, arrowstyle="-|>", mutation_scale=13,
+            linewidth=1.5, color=ARROW_C, shrinkA=0, shrinkB=0,
+        ))
 
-    # Online blocks
-    draw_block(0.35, 0.55, 1.95, 1.95, "Ảnh Query mới",
-               "Upload / 40 mẫu test\n(Thuộc 8 loài HOẶC\nloài ngoài CSDL)",
-               bg="#ECFDF5", edge="#16A34A", title_color="#15803D")
-    draw_block(2.65, 0.55, 2.15, 1.95, "Khối 1 & 2 (Tái sử dụng)",
-               "Normalize 256×256\nTách nền Mask & Contour\nTrích đủ 7 đặc trưng",
-               bg="#FFFFFF", edge="#15803D")
-    draw_block(5.15, 0.55, 2.20, 1.95, "Khối 5: So khớp & Xếp hạng",
-               "Áp Z-Score, Block L2, PCA\nQuét 1.200 ảnh (6 độ đo)\nXếp hạng Top-5 giảm dần",
-               bg="#FFFFFF", edge="#15803D")
-    draw_block(7.70, 0.55, 1.95, 1.95, "Khối 6: Kiểm định OOD",
-               "So d_min & Core 16D\nvới ngưỡng P95 thực nghiệm\n+ Đồng thuận Top-5",
-               bg="#FEF2F2", edge="#DC2626", title_color="#B91C1C")
-    draw_block(9.95, 0.55, 1.75, 1.95, "Khối 7: Web Demo",
-               "Top-5 + Cảnh báo OOD\n6 Tab trung gian\nĐối chiếu 4 Tab · Debugger",
-               bg="#EFF6FF", edge="#2563EB", title_color="#1D4ED8")
+    def branch_label(x, y, text):
+        ax.text(x, y, text, ha="center", va="center", fontsize=9.8,
+                fontweight="bold", color="#0F172A", family=FONT)
 
-    arrow(2.34, 1.52, 2.61, 1.52, color="#166534")
-    arrow(4.84, 1.52, 5.11, 1.52, color="#166534")
-    arrow(7.39, 1.52, 7.66, 1.52, color="#166534")
-    arrow(9.69, 1.52, 9.91, 1.52, color="#166534")
+    cx = 5.8
 
-    # Cross-lane Cache feed: Khối 4 -> Khối 5 & Khối 6
-    arrow(10.67, 3.81, 6.25, 2.54, color="#6D28D9", ls="--",
-          label="feature_cache.npz (μ, σ, PCA, DB Matrix, P95)", lx=8.10, ly=3.26)
-    arrow(10.67, 3.81, 8.67, 2.54, color="#6D28D9", ls="--")
+    # 1. Bắt đầu
+    draw_terminal(cx, 15.95, 3.0, 0.72, "Bắt đầu")
 
-    plt.tight_layout(pad=0.2)
+    # 2. Nhập ảnh & tham số
+    draw_io(cx, 14.62, 5.4, 0.96, "Nhập ảnh lá truy vấn & tham số\n(Bộ đặc trưng, Độ đo khoảng cách, Top-K)")
+    draw_arrow([(cx, 15.59), (cx, 15.10)])
+
+    # 3. Chuẩn hóa 256x256 & Tách nền
+    draw_process(cx, 13.12, 6.2, 0.96, "Chuẩn hóa ảnh 256×256 (bảo toàn tỷ lệ, đệm nền trung vị)\n& Tách nền tạo mặt nạ nhị phân (BiRefNet_lite / Otsu)")
+    draw_arrow([(cx, 14.14), (cx, 13.60)])
+
+    # 4. Trích rút 7 đặc trưng
+    draw_process(cx, 11.62, 6.4, 0.96, "Trích rút 7 đặc trưng thị giác (HSV 6D, Hue 180D, RGB 96D,\nShape 4D, HOG 1764D, GLCM 6D, Uniform LBP 59D)")
+    draw_arrow([(cx, 12.64), (cx, 12.10)])
+
+    # 5. Decision 1: Bộ Vector hay Histogram?
+    draw_decision(cx, 9.95, 4.3, 1.32, "Chọn bộ Vector\n(không phải Histogram)?")
+    draw_arrow([(cx, 11.14), (cx, 10.61)])
+
+    # Nhánh Đúng (xuống): Z-Score + Block L2 (+ PCA)
+    draw_process(cx, 8.22, 6.2, 0.96, "Chuẩn hóa Z-Score (μ, σ) & Cân bằng khối Block L2-Norm\n(Chiếu giảm chiều PCA 225D nếu chọn Bộ 2C)")
+    draw_arrow([(cx, 9.29), (cx, 8.70)])
+    branch_label(cx - 0.55, 8.98, "Đúng")
+
+    # Nhánh Sai (phải): Giữ phân bố Histogram
+    draw_process(10.25, 9.95, 2.7, 0.92, "Dùng phân bố chuẩn hóa\nHue 180D / RGB 96D", fontsize=9.1)
+    draw_arrow([(cx + 2.15, 9.95), (8.90, 9.95)])
+    branch_label(8.42, 10.22, "Sai")
+
+    # 6. Nạp CSDL & Tính khoảng cách Top-K
+    draw_process(cx, 6.72, 6.2, 0.96, "Nạp chỉ mục 1.200 ảnh (SQLite + feature_cache.npz),\ntính khoảng cách & xếp hạng Top-K giảm dần")
+    draw_arrow([(cx, 7.74), (cx, 7.20)])
+    # Hợp nhánh Histogram vào Khối 6
+    draw_arrow([(10.25, 9.49), (10.25, 6.72), (cx + 3.10, 6.72)])
+
+    # 7. Decision 2: Kiểm định OOD (khớp chính xác _assess_ood trong src/search_engine.py)
+    draw_decision(cx, 5.05, 4.5, 1.32, "r > 1.25 hoặc\n(r > 1.0 & đồng thuận ≤ 40%)?")
+    draw_arrow([(cx, 6.24), (cx, 5.71)])
+
+    # Nhánh Đúng (phải): Gắn nhãn OOD
+    draw_process(10.35, 5.05, 2.6, 0.90, "Gắn nhãn OOD\n(Loài ngoài CSDL)", fontsize=9.2)
+    draw_arrow([(cx + 2.25, 5.05), (9.05, 5.05)])
+    branch_label(8.52, 5.32, "Đúng")
+
+    # 8. Decision 3: Kiểm định độ tin cậy (r <= 0.90 & đồng thuận > 40%?)
+    draw_decision(cx, 3.30, 4.2, 1.26, "r ≤ 0.90 và\nđồng thuận > 40%?")
+    draw_arrow([(cx, 4.39), (cx, 3.93)])
+    branch_label(cx - 0.45, 4.18, "Sai")
+
+    # Nhánh Đúng (trái): Khớp tin cậy
+    draw_process(1.55, 3.30, 2.7, 0.90, "Gắn nhãn Khớp tin cậy\n(known)", fontsize=9.3)
+    draw_arrow([(cx - 2.10, 3.30), (2.90, 3.30)])
+    branch_label(3.32, 3.57, "Đúng")
+
+    # 9. Hiển thị kết quả (Output)
+    draw_io(cx, 1.70, 5.4, 0.94, "Hiển thị Top-K ảnh tương đồng,\nkết quả trung gian & trạng thái OOD")
+    # Nhánh Sai từ Decision 3 (xuống thẳng Output với nhãn Cần kiểm chứng)
+    draw_arrow([(cx, 2.67), (cx, 2.17)])
+    branch_label(cx + 1.38, 2.43, "Sai (Cần kiểm chứng)")
+
+    # Hợp nhánh OOD (phải) và Khớp tin cậy (trái) vào Output
+    draw_arrow([(10.35, 4.60), (10.35, 1.70), (cx + 2.70, 1.70)])
+    draw_arrow([(1.55, 2.85), (1.55, 1.70), (cx - 2.70, 1.70)])
+
+    # 10. Kết thúc
+    draw_terminal(cx, 0.55, 3.0, 0.72, "Kết thúc")
+    draw_arrow([(cx, 1.23), (cx, 0.91)])
+
+    plt.tight_layout(pad=0.15)
     plt.savefig(out_path, dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
@@ -726,13 +770,14 @@ def build_docx():
                 cap_txt = (
                     "Hình 2. Sơ đồ quan hệ thực thể (ERD) của hệ CSDL SQLite 3NF (species, leaves, leaf_features)"
                     if is_erd
-                    else "Hình 3. Sơ đồ khối kiến trúc tổng thể hệ thống CBLIR (Luồng Offline & Luồng Online)"
+                    else "Hình 3. Sơ đồ khối (Flowchart) quy trình truy vấn ảnh lá tương đồng Top-K & kiểm định OOD"
                 )
                 p_img = doc.add_paragraph()
                 p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 p_img.paragraph_format.space_before = Pt(6)
                 p_img.paragraph_format.space_after = Pt(2)
-                p_img.add_run().add_picture(img_file, width=Cm(15.8))
+                p_img.paragraph_format.keep_with_next = True
+                p_img.add_run().add_picture(img_file, width=Cm(15.8 if is_erd else 14.5))
                 p_cap = doc.add_paragraph(cap_txt, style="Caption")
                 p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
             else:

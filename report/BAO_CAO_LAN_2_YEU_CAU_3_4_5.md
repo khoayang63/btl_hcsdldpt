@@ -567,11 +567,11 @@ Với vector đặc trưng $u, v \in \mathbb{R}^D$ (cho Bộ 1, 2A, 2B, 2C) và 
 
 Một điểm quan trọng của Yêu cầu 4 là hệ thống phải xử lý tốt **cả lá thuộc 8 loài đã có lẫn lá thuộc loài chưa từng có trong CSDL**:
 1. **Hiệu chuẩn ngưỡng thực nghiệm không hardcode (`_compute_nn_p95_thresholds`):** Ở pha Offline, với mỗi ảnh $i$ trong 1.200 ảnh DB, hệ thống tìm khoảng cách đến láng giềng gần nhất $d_{\text{NN}}(i) = \min_{j \ne i} d(i, j)$ (Leave-One-Out) rồi lấy **phân vị thứ 95 (`P95`)** làm bán kính biên của dữ liệu hợp lệ.
-2. **Kiểm tra kép tại pha Online (`_assess_ood`):** Tính tỷ số vượt ngưỡng $r = \max\!\left(\frac{d_{\min}}{\text{P95}_{\text{active}}},\; \frac{d_{\text{core\_raw}}}{\text{P95}_{\text{core\_raw}}}\right)$ kết hợp tỷ lệ đồng thuận loài `consensus` trong Top-5:
-   - **`out_of_distribution` (Cảnh báo loài ngoài CSDL):** Khi $r > 1.25$ hoặc ($r > 1.0$ và `consensus` $\le 40\%$). Hệ thống hiển thị banner cảnh báo đỏ kèm tỷ lệ vượt ngưỡng $r$, **đồng thời vẫn xuất đủ 5 ảnh có hình thái gần nhất** xếp giảm dần theo độ tương đồng đúng yêu cầu đề bài.
-   - **`uncertain` (Cần kiểm tra):** Khi $0.90 < r \le 1.25$ hoặc `consensus` $\le 40\%$.
-   - **`known` (Khớp tin cậy):** Khi $r \le 0.90$ và `consensus` $> 40\%$.
-   - *(Lưu ý kỹ thuật: Kiểm tra kép thêm độ lệch `Core 16D` thô tránh hiện tượng chuẩn hóa L2 kéo một ảnh ngoại lai màu/hình thái cực dị về trên mặt cầu đơn vị).*
+2. **Kiểm tra kép tại pha Online (`_assess_ood`):** Tính tỷ số khoảng cách so với ngưỡng biên $r = \max\!\left(\frac{d_{\min}}{\text{P95}_{\text{active}}},\; \frac{d_{\text{core\_raw}}}{\text{P95}_{\text{core\_raw}}}\right)$ kết hợp tỷ lệ **đồng thuận loài (`consensus`)** — là tỷ lệ ảnh cùng thuộc loài xuất hiện nhiều nhất trong Top-$K$ (ví dụ với `Top-5`, `consensus > 40%` tương đương tối thiểu `3/5` ảnh, tức `60%`, cùng chỉ về một loài):
+   - **`out_of_distribution` (Cảnh báo loài ngoài CSDL):** Khi $r > 1.25$ hoặc ($r > 1.0$ và `consensus` $\le 40\%$). Hệ thống hiển thị banner cảnh báo kèm tỷ lệ vượt ngưỡng $r$, **đồng thời vẫn xuất đủ 5 ảnh có hình thái gần nhất** xếp giảm dần theo độ tương đồng.
+   - **`known` (Khớp tin cậy):** Khi **$r \le 0.90$** (khoảng cách nằm sâu trong `90%` vùng biên `P95` của 8 loài đã biết) **và `consensus` $> 40\%$** (có đa số ảnh Top-$K$ đồng thuận về cùng một loài).
+   - **`uncertain` (Cần kiểm tra):** Các trường hợp trung gian còn lại ($0.90 < r \le 1.25$ hoặc kết quả Top-$K$ phân tán với `consensus` $\le 40\%$).
+   - *(Lưu ý kỹ thuật: Kiểm tra kép thêm độ lệch `Core 16D` thô tránh hiện tượng chuẩn hóa L2 kéo một ảnh ngoại lai màu/hình thái khác biệt về trên mặt cầu đơn vị).*
 
 ---
 
