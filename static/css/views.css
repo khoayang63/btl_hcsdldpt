@@ -858,6 +858,11 @@
 
 /* Responsive & Mobile Touch Rules (DESIGN.md §4) */
 @media (max-width: 1080px) {
+  html,
+  body {
+    height: auto;
+    overflow-y: auto;
+  }
   .app-shell {
     grid-template-columns: 1fr;
     height: auto;
@@ -870,6 +875,9 @@
   .workspace {
     height: auto;
     overflow: visible;
+  }
+  .workspace-body {
+    overflow-y: visible;
   }
   .search-setup-grid,
   .pipe-setup-grid,

@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/views.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/wiki-guide.css') }}">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
@@ -650,7 +651,7 @@
         <section class="view-panel" id="view-wiki" aria-label="Wiki thực vật và đặc trưng">
           <div class="tabs" id="wikiTabs" role="tablist">
             <button type="button" class="tab-btn active" data-wiki-tab="species">1. 8 Loài lá cây</button>
-            <button type="button" class="tab-btn" data-wiki-tab="features">2. Đặc trưng &amp; Độ đo</button>
+            <button type="button" class="tab-btn" data-wiki-tab="features">2. Giải thích Công thức &amp; Ví dụ</button>
             <button type="button" class="tab-btn" data-wiki-tab="references">3. Tài liệu &amp; Nguồn tham khảo</button>
           </div>
 
@@ -674,142 +675,8 @@
             <div class="wiki-species-grid" id="wikiSpeciesGrid"></div>
           </div>
 
-          <!-- Wiki Tab 2: Features & Metrics -->
-          <div class="tab-pane" id="wiki-pane-features">
-            <div class="wiki-feature-grid">
-              <div class="card">
-                <div class="card-header">
-                  <div class="card-title">1. Nhóm Màu sắc (Color — Mục 3.1)</div>
-                  <span class="badge mono">6D · 180D · 96D</span>
-                </div>
-                <div class="wiki-formula-block">
-                  <div class="wiki-formula-head">
-                    <span class="eyebrow">HSV Color Moments (6D)</span>
-                    <button type="button" class="btn btn-sm btn-ghost" data-wiki-formula="hsv_moments">Xem chi tiết</button>
-                  </div>
-                  <div class="wiki-formula">\(\mu_c = \frac{1}{N}\sum_{i=1}^{N} x_{c,i}, \quad \sigma_c = \sqrt{\frac{1}{N}\sum_{i=1}^{N}(x_{c,i}-\mu_c)^2}\)</div>
-                  <div class="vis-caption">Tách sắc độ (Hue) khỏi độ sáng (Value), kháng biến thiên bóng đổ vượt trội so với RGB Histogram.</div>
-                </div>
-                <div class="wiki-formula-block">
-                  <div class="wiki-formula-head">
-                    <span class="eyebrow">Hue (180D) &amp; RGB (96D)</span>
-                    <button type="button" class="btn btn-sm btn-ghost" data-wiki-formula="hue_rgb_hist">Xem chi tiết</button>
-                  </div>
-                  <div class="wiki-formula">\(h(k) = \frac{1}{N}\sum_{i=1}^{N}\mathbf{1}[H_i = k], \quad \sum_{k=0}^{179} h(k) = 1\)</div>
-                  <div class="vis-caption">Nắm bắt phân bố sắc tố diệp lục và đốm màu đặc trưng của từng loài.</div>
-                </div>
-              </div>
-
-              <div class="card">
-                <div class="card-header">
-                  <div class="card-title">2. Nhóm Hình dạng (Shape — Mục 3.3)</div>
-                  <span class="badge mono">4D · 1764D</span>
-                </div>
-                <div class="wiki-formula-block">
-                  <div class="wiki-formula-head">
-                    <span class="eyebrow">Hình thái học (4D)</span>
-                    <button type="button" class="btn btn-sm btn-ghost" data-wiki-formula="morphology_4d">Xem chi tiết</button>
-                  </div>
-                  <div class="wiki-formula">\(\text{Circ} = \frac{4\pi A}{P^2}, \quad \text{Sol} = \frac{A}{A_{\text{hull}}}, \quad \text{AR} = \frac{W}{H}, \quad \text{Ext} = \frac{A}{W \cdot H}\)</div>
-                  <div class="vis-caption">Phân tách dáng bầu dục, mũi mác thon dài (Peach) và lá xẻ thùy sâu (Tomato, Grape).</div>
-                </div>
-                <div class="wiki-formula-block">
-                  <div class="wiki-formula-head">
-                    <span class="eyebrow">HOG Descriptor (1764D)</span>
-                    <button type="button" class="btn btn-sm btn-ghost" data-wiki-formula="hog_1764d">Xem chi tiết</button>
-                  </div>
-                  <div class="wiki-formula">\(\mathbf{v}_{\text{HOG}} \in \mathbb{R}^{1764} \quad (64{\times}64,\; 8{\times}8\text{ cell},\; 2{\times}2\text{ block},\; 9\text{ bins})\)</div>
-                  <div class="vis-caption">Đặc tả sắc nét mép lá trơn (Pepper) với mép răng cưa thô/mịn (Strawberry, Apple).</div>
-                </div>
-              </div>
-
-              <div class="card">
-                <div class="card-header">
-                  <div class="card-title">3. Nhóm Kết cấu (Texture — Mục 3.2)</div>
-                  <span class="badge mono">6D · 59D</span>
-                </div>
-                <div class="wiki-formula-block">
-                  <div class="wiki-formula-head">
-                    <span class="eyebrow">GLCM Haralick (6D)</span>
-                    <button type="button" class="btn btn-sm btn-ghost" data-wiki-formula="glcm_6d">Xem chi tiết</button>
-                  </div>
-                  <div class="wiki-formula">\(\text{Contrast} = \sum_{i,j}(i-j)^2 P(i,j), \quad \text{Hom} = \sum_{i,j}\frac{P(i,j)}{1+|i-j|}\)</div>
-                  <div class="vis-caption">Ma trận đồng xuất hiện 32 mức xám theo 4 hướng định lượng độ nổi gân lá.</div>
-                </div>
-                <div class="wiki-formula-block">
-                  <div class="wiki-formula-head">
-                    <span class="eyebrow">Uniform LBP (59D)</span>
-                    <button type="button" class="btn btn-sm btn-ghost" data-wiki-formula="lbp_59d">Xem chi tiết</button>
-                  </div>
-                  <div class="wiki-formula">\(\text{LBP}_{8,1}(x_c, y_c) = \sum_{p=0}^{7} s(g_p - g_c)\,2^p \;\longrightarrow\; \mathbf{h}_{\text{LBP}} \in \mathbb{R}^{59}\)</div>
-                  <div class="vis-caption">Bắt vi kết cấu biểu bì kháng sáng, phân tách lá nhẵn sáp (Cherry) với lá nhám lông (Potato).</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="card">
-              <div class="card-header">
-                <div class="card-title">Hướng dẫn chọn Độ đo khoảng cách / tương đồng</div>
-              </div>
-              <div class="table-scroll">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>Độ đo</th>
-                      <th>Công thức chuẩn</th>
-                      <th>Phù hợp nhất với</th>
-                      <th>Ý nghĩa trực giác</th>
-                      <th class="num">Chi tiết</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td class="cell-primary">Cosine Similarity</td>
-                      <td>\(\cos(\mathbf{u}, \mathbf{v}) = \dfrac{\mathbf{u} \cdot \mathbf{v}}{\|\mathbf{u}\|_2\,\|\mathbf{v}\|_2}\)</td>
-                      <td><span class="badge mono">Bộ 1 · Bộ 2A · 2B · 2C</span></td>
-                      <td>Đo góc giữa hai vector chuẩn hóa Z-Score; cho mAP@5 cao nhất (81.4% trên Bộ 2A).</td>
-                      <td class="num"><button type="button" class="btn btn-sm" data-wiki-formula="cosine">Chi tiết</button></td>
-                    </tr>
-                    <tr>
-                      <td class="cell-primary">Euclidean (L2)</td>
-                      <td>\(d_{L2}(\mathbf{u}, \mathbf{v}) = \sqrt{\dfrac{1}{D}\sum_{i=1}^{D}(u_i - v_i)^2}\)</td>
-                      <td><span class="badge mono">Bộ 1 (có trọng số) · 2A</span></td>
-                      <td>Khoảng cách hình học trực tiếp; dễ gắn trọng số theo 3 nhóm Shape/Texture/Color.</td>
-                      <td class="num"><button type="button" class="btn btn-sm" data-wiki-formula="euclidean">Chi tiết</button></td>
-                    </tr>
-                    <tr>
-                      <td class="cell-primary">Manhattan (L1)</td>
-                      <td>\(d_{L1}(\mathbf{u}, \mathbf{v}) = \dfrac{1}{D}\sum_{i=1}^{D}|u_i - v_i|\)</td>
-                      <td><span class="badge mono">Bộ 1 · Không gian nhiều nhiễu</span></td>
-                      <td>Ít nhạy với một vài chiều ngoại lai (outlier) hơn bình phương L2.</td>
-                      <td class="num"><button type="button" class="btn btn-sm" data-wiki-formula="manhattan">Chi tiết</button></td>
-                    </tr>
-                    <tr>
-                      <td class="cell-primary">Chi-Square (\(\chi^2\))</td>
-                      <td>\(d_{\chi^2}(\mathbf{p}, \mathbf{q}) = \dfrac{1}{2}\sum_{i}\dfrac{(p_i - q_i)^2}{p_i + q_i}\)</td>
-                      <td><span class="badge mono">Hue 180D · RGB 96D</span></td>
-                      <td>Chuẩn vàng so sánh phân bố xác suất histogram, cân bằng bin có mật độ nhỏ.</td>
-                      <td class="num"><button type="button" class="btn btn-sm" data-wiki-formula="chi_square">Chi tiết</button></td>
-                    </tr>
-                    <tr>
-                      <td class="cell-primary">Histogram Intersection</td>
-                      <td>\(S_{\cap}(\mathbf{p}, \mathbf{q}) = \sum_{i}\min(p_i, q_i)\)</td>
-                      <td><span class="badge mono">Hue 180D · RGB 96D</span></td>
-                      <td>Đo phần diện tích giao nhau trực tiếp giữa hai biểu đồ màu đã chuẩn hóa L1.</td>
-                      <td class="num"><button type="button" class="btn btn-sm" data-wiki-formula="intersection">Chi tiết</button></td>
-                    </tr>
-                    <tr>
-                      <td class="cell-primary">Bhattacharyya</td>
-                      <td>\(d_{B}(\mathbf{p}, \mathbf{q}) = \sqrt{1 - \sum_{i}\sqrt{p_i\,q_i}}\)</td>
-                      <td><span class="badge mono">Hue 180D · RGB 96D</span></td>
-                      <td>Đo mức chồng lấn phân bố xác suất dựa trên hệ số Bhattacharyya.</td>
-                      <td class="num"><button type="button" class="btn btn-sm" data-wiki-formula="bhattacharyya">Chi tiết</button></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
+          <!-- Wiki Tab 2: Live Interactive Formula Guide (14 formulas with real leaf examples) -->
+          {% include 'partials/wiki_formula_guide.html' %}
 
           <!-- Wiki Tab 3: References & Sources -->
           <div class="tab-pane" id="wiki-pane-references">
@@ -867,7 +734,7 @@
                     <tr>
                       <td class="cell-primary">Reduction</td>
                       <td>Principal Component Analysis (PCA)</td>
-                      <td>Giảm chiều trực quan 2D/3D và nén Bộ 2C (1839D → 394D giữ ≥95% phương sai).</td>
+                      <td>Giảm chiều trực quan 2D/3D và nén Bộ 2C (1839D → 225D giữ ≥95% phương sai trên ma trận cân bằng khối).</td>
                       <td class="mono">scikit-learn PCA</td>
                     </tr>
                     <tr>
@@ -994,6 +861,8 @@
   <script src="{{ url_for('static', filename='js/database-view.js') }}" defer></script>
   <script src="{{ url_for('static', filename='js/evaluation-view.js') }}" defer></script>
   <script src="{{ url_for('static', filename='js/wiki-content.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/wiki-image-inspector.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/wiki-formula-guide.js') }}" defer></script>
   <script src="{{ url_for('static', filename='js/wiki-view.js') }}" defer></script>
   <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
 </body></html>

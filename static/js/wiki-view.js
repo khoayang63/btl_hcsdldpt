@@ -235,8 +235,15 @@
           const pane = document.getElementById(`wiki-pane-${btn.dataset.wikiTab}`);
           if (pane) pane.classList.add("active");
           renderWikiMath();
+          if (btn.dataset.wikiTab === "features" && ns.wikiFormulaGuide) {
+            ns.wikiFormulaGuide.ensureLoaded();
+          }
         });
       });
+
+      if (ns.wikiFormulaGuide) {
+        ns.wikiFormulaGuide.init();
+      }
 
       document.querySelectorAll("[data-wiki-formula]").forEach((btn) => {
         btn.addEventListener("click", () => openFormulaDetail(btn.dataset.wikiFormula));

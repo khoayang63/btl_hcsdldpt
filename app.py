@@ -28,6 +28,7 @@ from src.search_engine import (
     build_leaf_visuals,
 )
 from src.pipeline_debugger import PipelineSessionManager
+from src.wiki_formula_demo import build_formula_walkthrough, inspect_formula_point
 from extract_features import rebuild_cache_from_db, DB_PATH, CACHE_PATH, EVAL_JSON_PATH
 
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -477,6 +478,37 @@ def api_wiki():
         "total_species": stats["total_species"],
         "species": enriched,
     })
+
+
+@app.route("/api/wiki/formula-demo", methods=["GET"])
+def api_wiki_formula_demo():
+    """Trả về ví dụ sống (ảnh + phép thế số từng bước từ ảnh lá thật) cho 14 công thức trong Wiki."""
+    leaf_a = request.args.get("leaf_a") or None
+    leaf_b = request.args.get("leaf_b") or None
+    try:
+        payload = build_formula_walkthrough(engine, DATASET_DIR, leaf_a_id=leaf_a, leaf_b_id=leaf_b)
+        return jsonify(payload)
+    except Exception as exc:
+        return jsonify({"error": f"Không thể tạo ví dụ công thức: {exc}"}), 500
+
+
+@app.route("/api/wiki/inspect-point", methods=["GET"])
+def api_wiki_inspect_point():
+    """Tính nhanh LBP (3×3), GLCM (5×5) hoặc HOG (64×64) ngay tại pixel (x, y) người dùng click."""
+    leaf_id = request.args.get("leaf_id", "").strip()
+    mode = request.args.get("mode", "").strip().lower()
+    try:
+        x = int(round(float(request.args.get("x", 0))))
+        y = int(round(float(request.args.get("y", 0))))
+    except (ValueError, TypeError):
+        return jsonify({"error": "Tọa độ x, y không hợp lệ."}), 400
+    try:
+        data = inspect_formula_point(engine, DATASET_DIR, leaf_id, mode, x, y)
+        return jsonify(data)
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+    except Exception as exc:
+        return jsonify({"error": f"Không thể tính tại điểm ({x}, {y}): {exc}"}), 500
 
 
 @app.route("/api/evaluation", methods=["GET"])

@@ -208,7 +208,39 @@ def run_all_tests():
         f"-> Top1={d_s6['results'][0]['leaf_id']} ({d_s6['total_pipeline_ms']}ms)"
     )
 
-    print("\nALL 8 VERIFICATION SUITES PASSED!")
+    # 9. Wiki Interactive Formula Guide API (live real-leaf walkthroughs for all 14 formulas)
+    r_wf = client.get("/api/wiki/formula-demo")
+    assert r_wf.status_code == 200, f"Wiki formula demo failed: {r_wf.data}"
+    wf = r_wf.get_json()
+    assert len(wf["catalog"]) == 16
+    assert wf["preprocess_otsu"]["t_star"] > 0 and len(wf["preprocess_otsu"]["hist_64"]) == 64
+    assert wf["shape"]["area"] > 0 and wf["hog"]["dims"] == 1764
+    assert len(wf["glcm"]["patch5_q"]) == 5 and len(wf["lbp"]["patch3"]) == 3
+    assert abs(wf["lbp"]["sum_active_10"] - 1.0) < 1e-3 and wf["lbp"]["sum_rest_49"] == 0.0
+    assert abs(sum(b["contrib_sq"] for b in wf["normalization"]["block_rows"]) - 1.0) < 1e-2
+    assert wf["normalization"]["pca"]["output_dims"] == 225
+    for m_key in ("cosine", "euclidean", "manhattan", "chi_square", "intersection", "bhattacharyya"):
+        assert 0.0 <= wf["metrics_ab"][m_key]["sim_pct"] <= 100.0
+    # Verify custom same-species pair selection
+    sp_a = wf["leaf_a"]["species_code"]
+    same_b = next(x["leaf_id"] for x in wf["catalog"] if x["species_code"] == sp_a and x["leaf_id"] != wf["leaf_a"]["leaf_id"])
+    r_wf_same = client.get(f"/api/wiki/formula-demo?leaf_a={wf['leaf_a']['leaf_id']}&leaf_b={same_b}")
+    assert r_wf_same.status_code == 200 and r_wf_same.get_json()["metrics_ab"]["same_species"] is True
+    # Verify click-to-compute pixel inspector API (lbp, glcm, hog + invalid mode guard)
+    lid_a = wf["leaf_a"]["leaf_id"]
+    r_ip_lbp = client.get(f"/api/wiki/inspect-point?leaf_id={lid_a}&mode=lbp&x=120&y=140")
+    assert r_ip_lbp.status_code == 200 and len(r_ip_lbp.get_json()["bits"]) == 8
+    r_ip_glcm = client.get(f"/api/wiki/inspect-point?leaf_id={lid_a}&mode=glcm&x=130&y=130")
+    assert r_ip_glcm.status_code == 200 and len(r_ip_glcm.get_json()["patch5_q"]) == 5
+    r_ip_hog = client.get(f"/api/wiki/inspect-point?leaf_id={lid_a}&mode=hog&x=30&y=32")
+    assert r_ip_hog.status_code == 200 and 0 <= r_ip_hog.get_json()["bin_idx"] <= 8
+    assert client.get(f"/api/wiki/inspect-point?leaf_id={lid_a}&mode=bad&x=10&y=10").status_code == 400
+    print(
+        f"[PASS] 9. Wiki Formula Guide + Pixel Inspector API: 14 formulas + 3 modes verified "
+        f"({lid_a} vs {wf['leaf_b']['leaf_id']} Cosine={wf['metrics_ab']['cosine']['sim_pct']}%)"
+    )
+
+    print("\nALL 9 VERIFICATION SUITES PASSED!")
 
 
 if __name__ == "__main__":

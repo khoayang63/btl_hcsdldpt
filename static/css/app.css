@@ -11,6 +11,7 @@
 html,
 body {
   height: 100%;
+  overflow: hidden;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
@@ -64,7 +65,7 @@ body {
 .app-shell {
   display: grid;
   grid-template-columns: var(--shell-sidebar-width) minmax(0, 1fr);
-  height: 100vh;
+  height: 100%;
   overflow: hidden;
   background: var(--background);
 }
@@ -238,7 +239,7 @@ body {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  height: 100vh;
+  height: 100%;
   overflow: hidden;
   background: var(--background);
 }
@@ -365,6 +366,7 @@ body {
 }
 
 .workspace-body {
+  position: relative;
   flex: 1;
   overflow-y: auto;
   padding: var(--space-6);

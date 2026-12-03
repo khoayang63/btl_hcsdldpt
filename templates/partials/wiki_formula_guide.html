@@ -1,0 +1,123 @@
+<!-- templates/partials/wiki_formula_guide.html — Live interactive formula guide with TOC -->
+<div class="tab-pane" id="wiki-pane-features">
+  <!-- Live Leaf A / Leaf B Selector Bar -->
+  <div class="card wfg-toolbar">
+    <div class="wfg-toolbar-head">
+      <div>
+        <div class="card-title">Sổ tay Công thức Toán học CBLIR — Minh họa sống từ ảnh lá thật</div>
+        <div class="card-subtitle">
+          Chọn bất kỳ cặp ảnh lá nào trong CSDL SQLite — mọi ảnh trực quan, ma trận pixel, biểu đồ và phép thế số bên dưới đều được tính trực tiếp từ ảnh thật.
+        </div>
+      </div>
+      <div class="wfg-quick-actions">
+        <button type="button" class="btn btn-sm" id="wfgSameSpeciesBtn">So sánh cùng loài</button>
+        <button type="button" class="btn btn-sm" id="wfgDiffSpeciesBtn">So sánh khác loài</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="wfgCollapseAllBtn">Thu gọn tất cả</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="wfgExpandAllBtn">Mở rộng tất cả</button>
+      </div>
+    </div>
+
+    <div class="wfg-picker-grid">
+      <div class="wfg-picker-card">
+        <img id="wfgThumbA" class="wfg-thumb" src="" alt="Lá mẫu A">
+        <div class="wfg-picker-body">
+          <label class="eyebrow" for="wfgLeafASelect">Lá mẫu A — Phân tích Tiền xử lý &amp; 7 Đặc trưng</label>
+          <select class="select" id="wfgLeafASelect"></select>
+        </div>
+      </div>
+      <div class="wfg-picker-card">
+        <img id="wfgThumbB" class="wfg-thumb" src="" alt="Lá mẫu B">
+        <div class="wfg-picker-body">
+          <label class="eyebrow" for="wfgLeafBSelect">Lá mẫu B — Đối chiếu 6 Độ đo Khoảng cách với Lá A</label>
+          <select class="select" id="wfgLeafBSelect"></select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2-Column Documentation Shell: Sticky TOC + Scrollable Walkthrough -->
+  <div class="wfg-shell">
+    <aside class="wfg-toc card" aria-label="Mục lục công thức">
+      <div class="wfg-toc-group">
+        <div class="eyebrow">Phần 1 · Tiền xử lý</div>
+        <a href="#wfg-sec-norm" class="wfg-toc-link active" data-wfg-target="wfg-sec-norm">1.1 Chuẩn hóa 256×256</a>
+        <a href="#wfg-sec-otsu" class="wfg-toc-link" data-wfg-target="wfg-sec-otsu">1.2 Phân ngưỡng Otsu</a>
+      </div>
+
+      <div class="wfg-toc-group">
+        <div class="eyebrow">Phần 2 · 7 Đặc trưng</div>
+        <a href="#wfg-sec-hsv" class="wfg-toc-link" data-wfg-target="wfg-sec-hsv">2.1 HSV Moments (6D)</a>
+        <a href="#wfg-sec-hist" class="wfg-toc-link" data-wfg-target="wfg-sec-hist">2.2 Hue 180D &amp; RGB 96D</a>
+        <a href="#wfg-sec-shape" class="wfg-toc-link" data-wfg-target="wfg-sec-shape">2.3 Hình thái học (4D)</a>
+        <a href="#wfg-sec-hog" class="wfg-toc-link" data-wfg-target="wfg-sec-hog">2.4 HOG (1764D)</a>
+        <a href="#wfg-sec-glcm" class="wfg-toc-link" data-wfg-target="wfg-sec-glcm">2.5 GLCM (6D)</a>
+        <a href="#wfg-sec-lbp" class="wfg-toc-link" data-wfg-target="wfg-sec-lbp">2.6 Uniform LBP (59D)</a>
+      </div>
+
+      <div class="wfg-toc-group">
+        <div class="eyebrow">Phần 3 · Chuẩn hóa &amp; PCA</div>
+        <a href="#wfg-sec-zscore" class="wfg-toc-link" data-wfg-target="wfg-sec-zscore">3.1 Chuẩn hóa Z-Score</a>
+        <a href="#wfg-sec-blockl2" class="wfg-toc-link" data-wfg-target="wfg-sec-blockl2">3.2 Block L2-Norm</a>
+        <a href="#wfg-sec-pca" class="wfg-toc-link" data-wfg-target="wfg-sec-pca">3.3 Giảm chiều PCA 225D</a>
+      </div>
+
+      <div class="wfg-toc-group">
+        <div class="eyebrow">Phần 4 · 6 Độ đo (A vs B)</div>
+        <a href="#wfg-sec-m-cosine" class="wfg-toc-link" data-wfg-target="wfg-sec-m-cosine">4.1 Cosine Similarity</a>
+        <a href="#wfg-sec-m-l2" class="wfg-toc-link" data-wfg-target="wfg-sec-m-l2">4.2 Euclidean (L2)</a>
+        <a href="#wfg-sec-m-l1" class="wfg-toc-link" data-wfg-target="wfg-sec-m-l1">4.3 Manhattan (L1)</a>
+        <a href="#wfg-sec-m-chi2" class="wfg-toc-link" data-wfg-target="wfg-sec-m-chi2">4.4 Chi-Square (χ²)</a>
+        <a href="#wfg-sec-m-inter" class="wfg-toc-link" data-wfg-target="wfg-sec-m-inter">4.5 Hist. Intersection</a>
+        <a href="#wfg-sec-m-bha" class="wfg-toc-link" data-wfg-target="wfg-sec-m-bha">4.6 Bhattacharyya</a>
+      </div>
+    </aside>
+
+    <div class="wfg-content" id="wfgContent">
+      <div class="empty-state">Đang tải dữ liệu ví dụ công thức từ SQLite...</div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: IMAGE ZOOM & INTERACTIVE PIXEL INSPECTOR (HOG / GLCM / LBP) -->
+<div class="modal-backdrop" id="wikiImageInspectorModal" role="dialog" aria-modal="true" aria-labelledby="wiiModalTitle">
+  <div class="modal-box wii-modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="card-title" id="wiiModalTitle">Soi ảnh &amp; Chọn điểm tính toán</div>
+        <div class="card-subtitle" id="wiiModalSubtitle">—</div>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-modal="wikiImageInspectorModal">Đóng</button>
+    </div>
+    <div class="modal-body wii-modal-body" id="wiiModalBody">
+      <div class="wii-toolbar">
+        <div class="wii-tool-group" id="wiiZoomGroup" role="group" aria-label="Mức phóng to">
+          <span class="eyebrow">Phóng to</span>
+          <button type="button" class="btn btn-sm" data-wii-zoom="1">1×</button>
+          <button type="button" class="btn btn-sm" data-wii-zoom="2">2×</button>
+          <button type="button" class="btn btn-sm" data-wii-zoom="4">4×</button>
+          <button type="button" class="btn btn-sm" data-wii-zoom="8">8×</button>
+        </div>
+        <div class="wii-tool-group" id="wiiLayerGroup"></div>
+        <span class="badge mono" id="wiiCoordBadge">—</span>
+      </div>
+
+      <div class="wii-layout" id="wiiLayout">
+        <div class="wii-stage-col">
+          <div class="wii-stage" id="wiiStage">
+            <div class="wii-canvas-wrap" id="wiiCanvasWrap">
+              <img id="wiiImg" src="" alt="Ảnh phóng to" draggable="false">
+              <div class="wii-region-box hidden" id="wiiRegionBox"></div>
+              <div class="wii-crosshair-dot hidden" id="wiiCrosshairDot"></div>
+            </div>
+          </div>
+          <div class="vis-caption" id="wiiStageHint">Cuộn chuột để phóng to/thu nhỏ · Kéo ảnh khi đang phóng to.</div>
+        </div>
+        <div class="wii-result-col hidden" id="wiiResultCol"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn" data-close-modal="wikiImageInspectorModal">Đóng</button>
+      <span class="card-subtitle" id="wiiFooterNote">Kết quả khi chọn điểm sẽ tự đồng bộ ra thẻ công thức bên ngoài.</span>
+    </div>
+  </div>
+</div>
