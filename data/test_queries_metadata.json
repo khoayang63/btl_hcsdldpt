@@ -198,5 +198,1005 @@
     "filename": "query_potato_586_JPG.rf.0b055ee0a371b81b42135abcab23d047.jpg",
     "category": "Potato",
     "filepath": "data\\test_queries\\query_potato_586_JPG.rf.0b055ee0a371b81b42135abcab23d047.jpg"
+  },
+  {
+    "filename": "query_apple_78_JPG.rf.a57aa364d0c6b3036bd9cc9047649a86.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_78_JPG.rf.a57aa364d0c6b3036bd9cc9047649a86.jpg"
+  },
+  {
+    "filename": "query_apple_763_JPG.rf.385d59fe5bb6e3b49c3db2af260b2bb0.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_763_JPG.rf.385d59fe5bb6e3b49c3db2af260b2bb0.jpg"
+  },
+  {
+    "filename": "query_apple_562_JPG.rf.27b4e6dd83fa2a06db856d2c730d8c34.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_562_JPG.rf.27b4e6dd83fa2a06db856d2c730d8c34.jpg"
+  },
+  {
+    "filename": "query_apple_485_JPG.rf.44f58fe70b7a42c5cc822d61030d09c1.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_485_JPG.rf.44f58fe70b7a42c5cc822d61030d09c1.jpg"
+  },
+  {
+    "filename": "query_apple_676_JPG.rf.9cb1fcd30df9694dc22073e461960a6f.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_676_JPG.rf.9cb1fcd30df9694dc22073e461960a6f.jpg"
+  },
+  {
+    "filename": "query_apple_834_JPG.rf.358386111cc682c20f41bb61b7446913.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_834_JPG.rf.358386111cc682c20f41bb61b7446913.jpg"
+  },
+  {
+    "filename": "query_apple_960_JPG.rf.26ed1e7527f1ab923d6ae2c5c313a220.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_960_JPG.rf.26ed1e7527f1ab923d6ae2c5c313a220.jpg"
+  },
+  {
+    "filename": "query_apple_327_JPG.rf.70eb0956653aca1bc6a24760d7d6a761.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_327_JPG.rf.70eb0956653aca1bc6a24760d7d6a761.jpg"
+  },
+  {
+    "filename": "query_apple_853_JPG.rf.73e83a73000c514cd5ac3477f184c4a3.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_853_JPG.rf.73e83a73000c514cd5ac3477f184c4a3.jpg"
+  },
+  {
+    "filename": "query_apple_457_JPG.rf.d9643d0fb5e50c5bf7ccea88f1c793fd.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_457_JPG.rf.d9643d0fb5e50c5bf7ccea88f1c793fd.jpg"
+  },
+  {
+    "filename": "query_apple_883_JPG.rf.6e017f90c7652020632559b31381c4c5.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_883_JPG.rf.6e017f90c7652020632559b31381c4c5.jpg"
+  },
+  {
+    "filename": "query_apple_764_JPG.rf.94743549e49c6225f156481eeb90ec37.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_764_JPG.rf.94743549e49c6225f156481eeb90ec37.jpg"
+  },
+  {
+    "filename": "query_apple_337_JPG.rf.2bce643e62bc7b98c4ca34d106aa090d.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_337_JPG.rf.2bce643e62bc7b98c4ca34d106aa090d.jpg"
+  },
+  {
+    "filename": "query_apple_754_JPG.rf.da5d12a34530d835549603a179b088b1.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_754_JPG.rf.da5d12a34530d835549603a179b088b1.jpg"
+  },
+  {
+    "filename": "query_apple_297_JPG.rf.7edcf5961bfd26a40843b5f9ff1165ea.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_297_JPG.rf.7edcf5961bfd26a40843b5f9ff1165ea.jpg"
+  },
+  {
+    "filename": "query_apple_513_JPG.rf.fc68087af9c7cf1f04ae732fe64e785f.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_513_JPG.rf.fc68087af9c7cf1f04ae732fe64e785f.jpg"
+  },
+  {
+    "filename": "query_apple_874_JPG.rf.83ed871bd9297eca4bea50c1677a7cbe.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_874_JPG.rf.83ed871bd9297eca4bea50c1677a7cbe.jpg"
+  },
+  {
+    "filename": "query_apple_990_JPG.rf.c558b9d73d49ee6df6991fa0122929e7.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_990_JPG.rf.c558b9d73d49ee6df6991fa0122929e7.jpg"
+  },
+  {
+    "filename": "query_apple_262_JPG.rf.183939194701289dc5cf38b84fe06a8a.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_262_JPG.rf.183939194701289dc5cf38b84fe06a8a.jpg"
+  },
+  {
+    "filename": "query_apple_291_JPG.rf.f2bea68897a07d07beabf664b843c0de.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_291_JPG.rf.f2bea68897a07d07beabf664b843c0de.jpg"
+  },
+  {
+    "filename": "query_apple_838_JPG.rf.91aa029d11ae995eab8e4fda26987917.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_838_JPG.rf.91aa029d11ae995eab8e4fda26987917.jpg"
+  },
+  {
+    "filename": "query_apple_549_JPG.rf.896c2c2549f9940506dd34fd147e2432.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_549_JPG.rf.896c2c2549f9940506dd34fd147e2432.jpg"
+  },
+  {
+    "filename": "query_apple_820_JPG.rf.727e1a3e6d7ad13a26ab2782457506f1.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_820_JPG.rf.727e1a3e6d7ad13a26ab2782457506f1.jpg"
+  },
+  {
+    "filename": "query_apple_686_JPG.rf.e4f0624ae1fa43536ca72c6694aec5c1.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_686_JPG.rf.e4f0624ae1fa43536ca72c6694aec5c1.jpg"
+  },
+  {
+    "filename": "query_apple_991_JPG.rf.43421776b3a99442e45a27482b050cc8.jpg",
+    "category": "Apple",
+    "filepath": "data\\test_queries\\query_apple_991_JPG.rf.43421776b3a99442e45a27482b050cc8.jpg"
+  },
+  {
+    "filename": "query_cherry_146_JPG.rf.0f5c9cf3751651fb765ec24163b17982.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_146_JPG.rf.0f5c9cf3751651fb765ec24163b17982.jpg"
+  },
+  {
+    "filename": "query_cherry_468_JPG.rf.9578741626b3acefa037d1cf85288d5c.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_468_JPG.rf.9578741626b3acefa037d1cf85288d5c.jpg"
+  },
+  {
+    "filename": "query_cherry_273_JPG.rf.4e73bff1fd68d3b201bbcb0b53389169.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_273_JPG.rf.4e73bff1fd68d3b201bbcb0b53389169.jpg"
+  },
+  {
+    "filename": "query_cherry_503_JPG.rf.8eae2c98721ace99ff15687eca58e06f.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_503_JPG.rf.8eae2c98721ace99ff15687eca58e06f.jpg"
+  },
+  {
+    "filename": "query_cherry_245_JPG.rf.e48b8dc633ae287c36f168e48e3bddd1.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_245_JPG.rf.e48b8dc633ae287c36f168e48e3bddd1.jpg"
+  },
+  {
+    "filename": "query_cherry_470_JPG.rf.7d96528f78329445bcdb194cc736f0e9.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_470_JPG.rf.7d96528f78329445bcdb194cc736f0e9.jpg"
+  },
+  {
+    "filename": "query_cherry_70_JPG.rf.9c36873334d912ff8b4d2b42c98a391d.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_70_JPG.rf.9c36873334d912ff8b4d2b42c98a391d.jpg"
+  },
+  {
+    "filename": "query_cherry_976_JPG.rf.e8116dc7fbf37833741badace78dbb16.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_976_JPG.rf.e8116dc7fbf37833741badace78dbb16.jpg"
+  },
+  {
+    "filename": "query_cherry_73_JPG.rf.61af9c86706889d4f884325dabf1018b.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_73_JPG.rf.61af9c86706889d4f884325dabf1018b.jpg"
+  },
+  {
+    "filename": "query_cherry_30_JPG.rf.6b6d5e86632cb7e35537cd3abf135a98.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_30_JPG.rf.6b6d5e86632cb7e35537cd3abf135a98.jpg"
+  },
+  {
+    "filename": "query_cherry_425_JPG.rf.96cdb70a85b45105a093143ed2eda6dd.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_425_JPG.rf.96cdb70a85b45105a093143ed2eda6dd.jpg"
+  },
+  {
+    "filename": "query_cherry_249_JPG.rf.690b2652beb387ce97c886359bf504cb.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_249_JPG.rf.690b2652beb387ce97c886359bf504cb.jpg"
+  },
+  {
+    "filename": "query_cherry_382_JPG.rf.8c4dd43718f5ca2690c2274eda9cfdc0.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_382_JPG.rf.8c4dd43718f5ca2690c2274eda9cfdc0.jpg"
+  },
+  {
+    "filename": "query_cherry_150_JPG.rf.415aa11df04e8777ae40a5e52a07397d.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_150_JPG.rf.415aa11df04e8777ae40a5e52a07397d.jpg"
+  },
+  {
+    "filename": "query_cherry_234_JPG.rf.3132747fc2ff7ab9ba6bfc753fc7b928.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_234_JPG.rf.3132747fc2ff7ab9ba6bfc753fc7b928.jpg"
+  },
+  {
+    "filename": "query_cherry_224_JPG.rf.457dc68c39959d3602092536b89c93c1.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_224_JPG.rf.457dc68c39959d3602092536b89c93c1.jpg"
+  },
+  {
+    "filename": "query_cherry_664_JPG.rf.a8b6e3ee56a3a6dc0eca3eec5b59d3cc.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_664_JPG.rf.a8b6e3ee56a3a6dc0eca3eec5b59d3cc.jpg"
+  },
+  {
+    "filename": "query_cherry_180_JPG.rf.eb1cc7da35376632cd691ddf72b1cf27.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_180_JPG.rf.eb1cc7da35376632cd691ddf72b1cf27.jpg"
+  },
+  {
+    "filename": "query_cherry_354_JPG.rf.a7cc3f269a8c2dadfcfe0ce9c246d986.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_354_JPG.rf.a7cc3f269a8c2dadfcfe0ce9c246d986.jpg"
+  },
+  {
+    "filename": "query_cherry_635_JPG.rf.245c5518b0d0c13c0500efdc1f735a43.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_635_JPG.rf.245c5518b0d0c13c0500efdc1f735a43.jpg"
+  },
+  {
+    "filename": "query_cherry_347_JPG.rf.fe01c02eff3c84be7285b8bdc91bdfd0.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_347_JPG.rf.fe01c02eff3c84be7285b8bdc91bdfd0.jpg"
+  },
+  {
+    "filename": "query_cherry_839_JPG.rf.2acc4902d5e392b9a1ca0fb1efd86a61.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_839_JPG.rf.2acc4902d5e392b9a1ca0fb1efd86a61.jpg"
+  },
+  {
+    "filename": "query_cherry_370_JPG.rf.2ebb7356475e129694ae255cea53c98e.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_370_JPG.rf.2ebb7356475e129694ae255cea53c98e.jpg"
+  },
+  {
+    "filename": "query_cherry_673_JPG.rf.9061b25f66e7e978f294f6d5c06d804a.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_673_JPG.rf.9061b25f66e7e978f294f6d5c06d804a.jpg"
+  },
+  {
+    "filename": "query_cherry_727_JPG.rf.b08ae941e7f56cba6e17b53d58d003f8.jpg",
+    "category": "Cherry",
+    "filepath": "data\\test_queries\\query_cherry_727_JPG.rf.b08ae941e7f56cba6e17b53d58d003f8.jpg"
+  },
+  {
+    "filename": "query_grape_713_JPG.rf.2d2e6fd14e92a7138d8defe2602604f7.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_713_JPG.rf.2d2e6fd14e92a7138d8defe2602604f7.jpg"
+  },
+  {
+    "filename": "query_grape_250_JPG.rf.26420975a5d56aabcbc79b022d7a9b48.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_250_JPG.rf.26420975a5d56aabcbc79b022d7a9b48.jpg"
+  },
+  {
+    "filename": "query_grape_714_JPG.rf.2c599051d15e51f2a5d56f8fe414ad71.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_714_JPG.rf.2c599051d15e51f2a5d56f8fe414ad71.jpg"
+  },
+  {
+    "filename": "query_grape_775_JPG.rf.aba3df239833e46d848dd194a77eeb50.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_775_JPG.rf.aba3df239833e46d848dd194a77eeb50.jpg"
+  },
+  {
+    "filename": "query_grape_421_JPG.rf.25cf1d06674162f228daedc1993967a8.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_421_JPG.rf.25cf1d06674162f228daedc1993967a8.jpg"
+  },
+  {
+    "filename": "query_grape_682_JPG.rf.d19732890cb91ae0f5134cb237924976.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_682_JPG.rf.d19732890cb91ae0f5134cb237924976.jpg"
+  },
+  {
+    "filename": "query_grape_937_JPG.rf.676b44f7c243fbe6d4824a65e1a822f0.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_937_JPG.rf.676b44f7c243fbe6d4824a65e1a822f0.jpg"
+  },
+  {
+    "filename": "query_grape_305_JPG.rf.4ecd65683f1be857ac10ed66b59fbca8.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_305_JPG.rf.4ecd65683f1be857ac10ed66b59fbca8.jpg"
+  },
+  {
+    "filename": "query_grape_25_JPG.rf.2a27204f6e0067fde9ce98246668d7ab.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_25_JPG.rf.2a27204f6e0067fde9ce98246668d7ab.jpg"
+  },
+  {
+    "filename": "query_grape_737_JPG.rf.a0a351867c0d15cee52b13c2b7db8557.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_737_JPG.rf.a0a351867c0d15cee52b13c2b7db8557.jpg"
+  },
+  {
+    "filename": "query_grape_280_JPG.rf.d97a8eac28cff5262f23a6aedadcdd45.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_280_JPG.rf.d97a8eac28cff5262f23a6aedadcdd45.jpg"
+  },
+  {
+    "filename": "query_grape_785_JPG.rf.ad8481c5caf5694aa0fa8db4840962a0.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_785_JPG.rf.ad8481c5caf5694aa0fa8db4840962a0.jpg"
+  },
+  {
+    "filename": "query_grape_471_JPG.rf.e377c70325a26a569fba7922acd297b8.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_471_JPG.rf.e377c70325a26a569fba7922acd297b8.jpg"
+  },
+  {
+    "filename": "query_grape_466_JPG.rf.b2358e8f1b30793ac8a8b436971f3d98.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_466_JPG.rf.b2358e8f1b30793ac8a8b436971f3d98.jpg"
+  },
+  {
+    "filename": "query_grape_637_JPG.rf.71f8a1520ccfbea13c17a78ec4895866.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_637_JPG.rf.71f8a1520ccfbea13c17a78ec4895866.jpg"
+  },
+  {
+    "filename": "query_grape_422_JPG.rf.7fc2af8f4460a5d42524588e7c5a978f.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_422_JPG.rf.7fc2af8f4460a5d42524588e7c5a978f.jpg"
+  },
+  {
+    "filename": "query_grape_962_JPG.rf.aeeec3c79662fa080ec7e4100ed2cd80.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_962_JPG.rf.aeeec3c79662fa080ec7e4100ed2cd80.jpg"
+  },
+  {
+    "filename": "query_grape_74_JPG.rf.54fd983bc63539851685c2765522ebe7.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_74_JPG.rf.54fd983bc63539851685c2765522ebe7.jpg"
+  },
+  {
+    "filename": "query_grape_452_JPG.rf.9c547ea8a21108d9ac4f06117ee94b9c.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_452_JPG.rf.9c547ea8a21108d9ac4f06117ee94b9c.jpg"
+  },
+  {
+    "filename": "query_grape_527_JPG.rf.537b3210b883a60039d8dca45b1d01fb.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_527_JPG.rf.537b3210b883a60039d8dca45b1d01fb.jpg"
+  },
+  {
+    "filename": "query_grape_425_JPG.rf.f2163c394fad956e01233b2b5605b767.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_425_JPG.rf.f2163c394fad956e01233b2b5605b767.jpg"
+  },
+  {
+    "filename": "query_grape_50_JPG.rf.74e845b8b64631086e4cadeb2b911436.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_50_JPG.rf.74e845b8b64631086e4cadeb2b911436.jpg"
+  },
+  {
+    "filename": "query_grape_800_JPG.rf.f5d58a20189484c05c58ad7a291ab044.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_800_JPG.rf.f5d58a20189484c05c58ad7a291ab044.jpg"
+  },
+  {
+    "filename": "query_grape_744_JPG.rf.d1f64cd256b953f2f5e20c73c183ddf9.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_744_JPG.rf.d1f64cd256b953f2f5e20c73c183ddf9.jpg"
+  },
+  {
+    "filename": "query_grape_927_JPG.rf.b0d91e2c0ba44ceade8cb8a39214f399.jpg",
+    "category": "Grape",
+    "filepath": "data\\test_queries\\query_grape_927_JPG.rf.b0d91e2c0ba44ceade8cb8a39214f399.jpg"
+  },
+  {
+    "filename": "query_peach_635_JPG.rf.77652f61be8c30d05c1c14b71e34376b.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_635_JPG.rf.77652f61be8c30d05c1c14b71e34376b.jpg"
+  },
+  {
+    "filename": "query_peach_475_JPG.rf.31220f4e79cda0883b9d06080ec607ff.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_475_JPG.rf.31220f4e79cda0883b9d06080ec607ff.jpg"
+  },
+  {
+    "filename": "query_peach_286_JPG.rf.6f9ddaae8dd8d3e042328933d780f7e5.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_286_JPG.rf.6f9ddaae8dd8d3e042328933d780f7e5.jpg"
+  },
+  {
+    "filename": "query_peach_587_JPG.rf.437d9c5caeed130072090cc0b885d0f3.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_587_JPG.rf.437d9c5caeed130072090cc0b885d0f3.jpg"
+  },
+  {
+    "filename": "query_peach_456_JPG.rf.3f6b79f4737f881a049aa2229e0df061.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_456_JPG.rf.3f6b79f4737f881a049aa2229e0df061.jpg"
+  },
+  {
+    "filename": "query_peach_30_JPG.rf.4bd36445477c41695a9dda7b9e3c3de6.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_30_JPG.rf.4bd36445477c41695a9dda7b9e3c3de6.jpg"
+  },
+  {
+    "filename": "query_peach_548_JPG.rf.66a975e6643c18a0650f7cb2fa5c8e7b.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_548_JPG.rf.66a975e6643c18a0650f7cb2fa5c8e7b.jpg"
+  },
+  {
+    "filename": "query_peach_385_JPG.rf.d3954db1e255ade332521ee2c89d6572.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_385_JPG.rf.d3954db1e255ade332521ee2c89d6572.jpg"
+  },
+  {
+    "filename": "query_peach_325_JPG.rf.2596c71025934b56b6a025993b4466b5.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_325_JPG.rf.2596c71025934b56b6a025993b4466b5.jpg"
+  },
+  {
+    "filename": "query_peach_815_JPG.rf.9256ca53f9e4847190f4e982c433338e.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_815_JPG.rf.9256ca53f9e4847190f4e982c433338e.jpg"
+  },
+  {
+    "filename": "query_peach_510_JPG.rf.0c21c0cd1913c90597ea85e6caa818ce.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_510_JPG.rf.0c21c0cd1913c90597ea85e6caa818ce.jpg"
+  },
+  {
+    "filename": "query_peach_694_JPG.rf.6f6e44d86c254e22e3f5cc4a9e36de9f.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_694_JPG.rf.6f6e44d86c254e22e3f5cc4a9e36de9f.jpg"
+  },
+  {
+    "filename": "query_peach_952_JPG.rf.0a7b3c5a22c0c0b4b2100d4ec7642553.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_952_JPG.rf.0a7b3c5a22c0c0b4b2100d4ec7642553.jpg"
+  },
+  {
+    "filename": "query_peach_526_JPG.rf.5da1159eea804d6e56a35be4565031e6.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_526_JPG.rf.5da1159eea804d6e56a35be4565031e6.jpg"
+  },
+  {
+    "filename": "query_peach_444_JPG.rf.e0dc53be5f6cc178f94c2878e748a366.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_444_JPG.rf.e0dc53be5f6cc178f94c2878e748a366.jpg"
+  },
+  {
+    "filename": "query_peach_738_JPG.rf.94f96159adc9808c56fee706860d81d4.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_738_JPG.rf.94f96159adc9808c56fee706860d81d4.jpg"
+  },
+  {
+    "filename": "query_peach_835_JPG.rf.776cd06339b2efe3d5551b90d6279cfa.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_835_JPG.rf.776cd06339b2efe3d5551b90d6279cfa.jpg"
+  },
+  {
+    "filename": "query_peach_496_JPG.rf.a162ef974b75a64cb5122a9152682ede.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_496_JPG.rf.a162ef974b75a64cb5122a9152682ede.jpg"
+  },
+  {
+    "filename": "query_peach_65_JPG.rf.c2b5b1ef757847d369bf297650b8ca20.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_65_JPG.rf.c2b5b1ef757847d369bf297650b8ca20.jpg"
+  },
+  {
+    "filename": "query_peach_299_JPG.rf.e47003b72cee9b2033244af8192dae15.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_299_JPG.rf.e47003b72cee9b2033244af8192dae15.jpg"
+  },
+  {
+    "filename": "query_peach_23_JPG.rf.af285b36bff4865f98c29c4fde8b9ddd.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_23_JPG.rf.af285b36bff4865f98c29c4fde8b9ddd.jpg"
+  },
+  {
+    "filename": "query_peach_836_JPG.rf.8ea1fa8afe30317c1e60d11c76a22912.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_836_JPG.rf.8ea1fa8afe30317c1e60d11c76a22912.jpg"
+  },
+  {
+    "filename": "query_peach_445_JPG.rf.134b0430067b2dd5a5da8375b56b5503.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_445_JPG.rf.134b0430067b2dd5a5da8375b56b5503.jpg"
+  },
+  {
+    "filename": "query_peach_521_JPG.rf.617d55b1ee04ac0f2a6885c9144b134a.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_521_JPG.rf.617d55b1ee04ac0f2a6885c9144b134a.jpg"
+  },
+  {
+    "filename": "query_peach_277_JPG.rf.7084a10a46ef5712e2459cb28ba8dcd0.jpg",
+    "category": "Peach",
+    "filepath": "data\\test_queries\\query_peach_277_JPG.rf.7084a10a46ef5712e2459cb28ba8dcd0.jpg"
+  },
+  {
+    "filename": "query_pepper_640_JPG.rf.edf3ec11ade42b6026c37d5bcaf0eb68.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_640_JPG.rf.edf3ec11ade42b6026c37d5bcaf0eb68.jpg"
+  },
+  {
+    "filename": "query_pepper_305_JPG.rf.4c870f4639bb849542e05468dd1a736b.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_305_JPG.rf.4c870f4639bb849542e05468dd1a736b.jpg"
+  },
+  {
+    "filename": "query_pepper_467_JPG.rf.6eac968d57f22960ae570ea35aa8a493.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_467_JPG.rf.6eac968d57f22960ae570ea35aa8a493.jpg"
+  },
+  {
+    "filename": "query_pepper_797_JPG.rf.945c9ddb5de7b35a6fec48599782f54f.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_797_JPG.rf.945c9ddb5de7b35a6fec48599782f54f.jpg"
+  },
+  {
+    "filename": "query_pepper_934_JPG.rf.84d89c5ef1a0650cf705dddf78163c72.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_934_JPG.rf.84d89c5ef1a0650cf705dddf78163c72.jpg"
+  },
+  {
+    "filename": "query_pepper_983_JPG.rf.de447b9df326374aa1a40ed037de5482.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_983_JPG.rf.de447b9df326374aa1a40ed037de5482.jpg"
+  },
+  {
+    "filename": "query_pepper_639_JPG.rf.176ae095118fa77387658ec65599ac48.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_639_JPG.rf.176ae095118fa77387658ec65599ac48.jpg"
+  },
+  {
+    "filename": "query_pepper_773_JPG.rf.7d91af1b2cf73e9d3dbc1febf5871006.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_773_JPG.rf.7d91af1b2cf73e9d3dbc1febf5871006.jpg"
+  },
+  {
+    "filename": "query_pepper_863_JPG.rf.cad2016b91074753234af6edac8a09b4.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_863_JPG.rf.cad2016b91074753234af6edac8a09b4.jpg"
+  },
+  {
+    "filename": "query_pepper_607_JPG.rf.202c3806263fc308e7ab98f8e1ea0106.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_607_JPG.rf.202c3806263fc308e7ab98f8e1ea0106.jpg"
+  },
+  {
+    "filename": "query_pepper_375_JPG.rf.11d74bf8c0b89ee03074684fb80369e4.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_375_JPG.rf.11d74bf8c0b89ee03074684fb80369e4.jpg"
+  },
+  {
+    "filename": "query_pepper_881_JPG.rf.ff67e825dcfcce6916811b56bcf96862.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_881_JPG.rf.ff67e825dcfcce6916811b56bcf96862.jpg"
+  },
+  {
+    "filename": "query_pepper_270_JPG.rf.16bb846ce0393fb1c30fbcf470673206.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_270_JPG.rf.16bb846ce0393fb1c30fbcf470673206.jpg"
+  },
+  {
+    "filename": "query_pepper_476_JPG.rf.9e8147142a210eb28b32e7ec2b73c00a.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_476_JPG.rf.9e8147142a210eb28b32e7ec2b73c00a.jpg"
+  },
+  {
+    "filename": "query_pepper_349_JPG.rf.68997f650a44aef1ed0e36d9f7bafad7.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_349_JPG.rf.68997f650a44aef1ed0e36d9f7bafad7.jpg"
+  },
+  {
+    "filename": "query_pepper_370_JPG.rf.31cc41e5302e4e8e7bd655bf73395f1f.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_370_JPG.rf.31cc41e5302e4e8e7bd655bf73395f1f.jpg"
+  },
+  {
+    "filename": "query_pepper_567_JPG.rf.5329177cf581aa5fb5ba4693fe619332.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_567_JPG.rf.5329177cf581aa5fb5ba4693fe619332.jpg"
+  },
+  {
+    "filename": "query_pepper_878_JPG.rf.f34d1a7bf14241fb4067ca05e3080934.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_878_JPG.rf.f34d1a7bf14241fb4067ca05e3080934.jpg"
+  },
+  {
+    "filename": "query_pepper_772_JPG.rf.885479b9e72d7f25924c6673930d581f.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_772_JPG.rf.885479b9e72d7f25924c6673930d581f.jpg"
+  },
+  {
+    "filename": "query_pepper_825_JPG.rf.be31c66eab5b5bf73bd7ed12e81fc112.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_825_JPG.rf.be31c66eab5b5bf73bd7ed12e81fc112.jpg"
+  },
+  {
+    "filename": "query_pepper_769_JPG.rf.4ae667b54a4d07f692557f2ebe95d33a.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_769_JPG.rf.4ae667b54a4d07f692557f2ebe95d33a.jpg"
+  },
+  {
+    "filename": "query_pepper_61_JPG.rf.e0c9982f05c82f738fc4f7c8432c530b.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_61_JPG.rf.e0c9982f05c82f738fc4f7c8432c530b.jpg"
+  },
+  {
+    "filename": "query_pepper_642_JPG.rf.7bd9a1059a1b2e8da3c8d61a5ecb5a0b.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_642_JPG.rf.7bd9a1059a1b2e8da3c8d61a5ecb5a0b.jpg"
+  },
+  {
+    "filename": "query_pepper_661_JPG.rf.b60521c5717ae06871243806876d91ed.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_661_JPG.rf.b60521c5717ae06871243806876d91ed.jpg"
+  },
+  {
+    "filename": "query_pepper_193_JPG.rf.28290d293b5f613a0c085ab832689ce4.jpg",
+    "category": "Pepper",
+    "filepath": "data\\test_queries\\query_pepper_193_JPG.rf.28290d293b5f613a0c085ab832689ce4.jpg"
+  },
+  {
+    "filename": "query_potato_419_JPG.rf.b942659233776e9ba4fe8d0d3999f562.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_419_JPG.rf.b942659233776e9ba4fe8d0d3999f562.jpg"
+  },
+  {
+    "filename": "query_potato_277_JPG.rf.3a66fad99f3a32c560cc5cf9961da319.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_277_JPG.rf.3a66fad99f3a32c560cc5cf9961da319.jpg"
+  },
+  {
+    "filename": "query_potato_703_JPG.rf.bf39696857073c0f97f0feaca0b0e955.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_703_JPG.rf.bf39696857073c0f97f0feaca0b0e955.jpg"
+  },
+  {
+    "filename": "query_potato_888_JPG.rf.41f0bc9bf64f67da3f47a8de40642845.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_888_JPG.rf.41f0bc9bf64f67da3f47a8de40642845.jpg"
+  },
+  {
+    "filename": "query_potato_159_JPG.rf.feb93f13df0d944d1f0aa95318c7b4e8.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_159_JPG.rf.feb93f13df0d944d1f0aa95318c7b4e8.jpg"
+  },
+  {
+    "filename": "query_potato_249_JPG.rf.6c0d1a64b33b8aa6706b9b710e4d3fd8.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_249_JPG.rf.6c0d1a64b33b8aa6706b9b710e4d3fd8.jpg"
+  },
+  {
+    "filename": "query_potato_611_JPG.rf.d3b37aaaddb5e12e902310c6fd3c135d.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_611_JPG.rf.d3b37aaaddb5e12e902310c6fd3c135d.jpg"
+  },
+  {
+    "filename": "query_potato_558_JPG.rf.4d145b7c3dbafb7f113ac9c2f2ec9462.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_558_JPG.rf.4d145b7c3dbafb7f113ac9c2f2ec9462.jpg"
+  },
+  {
+    "filename": "query_potato_438_JPG.rf.3759a745cd2b4ea763d1676b3d4d62e8.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_438_JPG.rf.3759a745cd2b4ea763d1676b3d4d62e8.jpg"
+  },
+  {
+    "filename": "query_potato_932_JPG.rf.e4102ade61c945a7bf49b37e39e73e37.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_932_JPG.rf.e4102ade61c945a7bf49b37e39e73e37.jpg"
+  },
+  {
+    "filename": "query_potato_700_JPG.rf.e3f8ab97a2350d837c493a45edf25816.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_700_JPG.rf.e3f8ab97a2350d837c493a45edf25816.jpg"
+  },
+  {
+    "filename": "query_potato_393_JPG.rf.4f2c9126ddce4d632dd07ec0bd03fbc9.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_393_JPG.rf.4f2c9126ddce4d632dd07ec0bd03fbc9.jpg"
+  },
+  {
+    "filename": "query_potato_811_JPG.rf.40de9a70d79eede0eb8bee13cb7578cf.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_811_JPG.rf.40de9a70d79eede0eb8bee13cb7578cf.jpg"
+  },
+  {
+    "filename": "query_potato_803_JPG.rf.fe26b29454e581babe66ba90f40e37e7.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_803_JPG.rf.fe26b29454e581babe66ba90f40e37e7.jpg"
+  },
+  {
+    "filename": "query_potato_963_JPG.rf.0ed7807aad823f38e1e3cb4f22269125.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_963_JPG.rf.0ed7807aad823f38e1e3cb4f22269125.jpg"
+  },
+  {
+    "filename": "query_potato_589_JPG.rf.13c4ba7bd6ff040d7c43e91743ad8c0d.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_589_JPG.rf.13c4ba7bd6ff040d7c43e91743ad8c0d.jpg"
+  },
+  {
+    "filename": "query_potato_867_JPG.rf.2924793e184a73712b9902d505206410.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_867_JPG.rf.2924793e184a73712b9902d505206410.jpg"
+  },
+  {
+    "filename": "query_potato_976_JPG.rf.85cb39252e51d4999ef86d2e06a4c66a.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_976_JPG.rf.85cb39252e51d4999ef86d2e06a4c66a.jpg"
+  },
+  {
+    "filename": "query_potato_316_JPG.rf.4798737ff120081c45afdc9094e5ef9e.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_316_JPG.rf.4798737ff120081c45afdc9094e5ef9e.jpg"
+  },
+  {
+    "filename": "query_potato_191_JPG.rf.49009e1302fa79dfb8053c76c2596f49.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_191_JPG.rf.49009e1302fa79dfb8053c76c2596f49.jpg"
+  },
+  {
+    "filename": "query_potato_676_JPG.rf.2bda7c3858f28f321f5526f0031d491d.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_676_JPG.rf.2bda7c3858f28f321f5526f0031d491d.jpg"
+  },
+  {
+    "filename": "query_potato_935_JPG.rf.2127780b8af20c2c952567f4d893f78c.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_935_JPG.rf.2127780b8af20c2c952567f4d893f78c.jpg"
+  },
+  {
+    "filename": "query_potato_753_JPG.rf.d1ca2db5e93e8fc42bc255d6b5b36560.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_753_JPG.rf.d1ca2db5e93e8fc42bc255d6b5b36560.jpg"
+  },
+  {
+    "filename": "query_potato_50_JPG.rf.2d9381e31216e6612ad30a630875a556.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_50_JPG.rf.2d9381e31216e6612ad30a630875a556.jpg"
+  },
+  {
+    "filename": "query_potato_30_JPG.rf.7ea241aeab5100cc2f76e5dcf6dbc3e7.jpg",
+    "category": "Potato",
+    "filepath": "data\\test_queries\\query_potato_30_JPG.rf.7ea241aeab5100cc2f76e5dcf6dbc3e7.jpg"
+  },
+  {
+    "filename": "query_strawberry_627_JPG.rf.f2bed362eab4fb555dbd515d7564f68c.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_627_JPG.rf.f2bed362eab4fb555dbd515d7564f68c.jpg"
+  },
+  {
+    "filename": "query_strawberry_664_JPG.rf.60b9ecfe224f6738f549ab7b5c2ff417.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_664_JPG.rf.60b9ecfe224f6738f549ab7b5c2ff417.jpg"
+  },
+  {
+    "filename": "query_strawberry_711_JPG.rf.94a2e599115475f1906d6c790da3875b.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_711_JPG.rf.94a2e599115475f1906d6c790da3875b.jpg"
+  },
+  {
+    "filename": "query_strawberry_878_JPG.rf.f4f49a0d684078ad337df1ca0d397057.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_878_JPG.rf.f4f49a0d684078ad337df1ca0d397057.jpg"
+  },
+  {
+    "filename": "query_strawberry_49_JPG.rf.5e39f44ef9ebf4226b12b9c183a30a46.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_49_JPG.rf.5e39f44ef9ebf4226b12b9c183a30a46.jpg"
+  },
+  {
+    "filename": "query_strawberry_225_JPG.rf.3dad90688664f1626ed842875ee35526.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_225_JPG.rf.3dad90688664f1626ed842875ee35526.jpg"
+  },
+  {
+    "filename": "query_strawberry_365_JPG.rf.fd218a3653b02fb136bfde643792e0e9.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_365_JPG.rf.fd218a3653b02fb136bfde643792e0e9.jpg"
+  },
+  {
+    "filename": "query_strawberry_595_JPG.rf.7a0578ad22ee1afdb61c5ec252328e9b.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_595_JPG.rf.7a0578ad22ee1afdb61c5ec252328e9b.jpg"
+  },
+  {
+    "filename": "query_strawberry_367_JPG.rf.1cc53eb30f0a3b9a70211f53bf97a410.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_367_JPG.rf.1cc53eb30f0a3b9a70211f53bf97a410.jpg"
+  },
+  {
+    "filename": "query_strawberry_280_JPG.rf.50200218f28a7a0073074e6b35eb4231.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_280_JPG.rf.50200218f28a7a0073074e6b35eb4231.jpg"
+  },
+  {
+    "filename": "query_strawberry_152_JPG.rf.597d3de8933a4bf465f318742a75e9e0.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_152_JPG.rf.597d3de8933a4bf465f318742a75e9e0.jpg"
+  },
+  {
+    "filename": "query_strawberry_306_JPG.rf.82f819782b86c977c4e26bf11017ba8f.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_306_JPG.rf.82f819782b86c977c4e26bf11017ba8f.jpg"
+  },
+  {
+    "filename": "query_strawberry_226_JPG.rf.71bc9055980290246d055e0b37050b0b.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_226_JPG.rf.71bc9055980290246d055e0b37050b0b.jpg"
+  },
+  {
+    "filename": "query_strawberry_858_JPG.rf.e7154d9277adc68952579ac6ec1cf4b2.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_858_JPG.rf.e7154d9277adc68952579ac6ec1cf4b2.jpg"
+  },
+  {
+    "filename": "query_strawberry_179_JPG.rf.dad566aaf181940d33f9484ca9213927.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_179_JPG.rf.dad566aaf181940d33f9484ca9213927.jpg"
+  },
+  {
+    "filename": "query_strawberry_359_JPG.rf.daab1b1e87c048077c7b3f0881f84e6f.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_359_JPG.rf.daab1b1e87c048077c7b3f0881f84e6f.jpg"
+  },
+  {
+    "filename": "query_strawberry_726_JPG.rf.2d819038e59a4aed8159503ef96f5f28.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_726_JPG.rf.2d819038e59a4aed8159503ef96f5f28.jpg"
+  },
+  {
+    "filename": "query_strawberry_153_JPG.rf.485ac46b647fd59a335f37ad90bf04d1.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_153_JPG.rf.485ac46b647fd59a335f37ad90bf04d1.jpg"
+  },
+  {
+    "filename": "query_strawberry_982_JPG.rf.8f1afb3110e586b5d0e8e64468776921.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_982_JPG.rf.8f1afb3110e586b5d0e8e64468776921.jpg"
+  },
+  {
+    "filename": "query_strawberry_908_JPG.rf.a3552d7b6baf624abe0d9b0286ac0fbc.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_908_JPG.rf.a3552d7b6baf624abe0d9b0286ac0fbc.jpg"
+  },
+  {
+    "filename": "query_strawberry_480_JPG.rf.beefb5fd926f66fc88f259dd67ad5ca7.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_480_JPG.rf.beefb5fd926f66fc88f259dd67ad5ca7.jpg"
+  },
+  {
+    "filename": "query_strawberry_879_JPG.rf.e194b63950cbaaf77cb0487fff34de2e.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_879_JPG.rf.e194b63950cbaaf77cb0487fff34de2e.jpg"
+  },
+  {
+    "filename": "query_strawberry_793_JPG.rf.3ab139321f0738f79b2ffacaf6df176d.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_793_JPG.rf.3ab139321f0738f79b2ffacaf6df176d.jpg"
+  },
+  {
+    "filename": "query_strawberry_263_JPG.rf.6ae7acad3a39b7b487fd803d1989dfb3.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_263_JPG.rf.6ae7acad3a39b7b487fd803d1989dfb3.jpg"
+  },
+  {
+    "filename": "query_strawberry_538_JPG.rf.58622a398af0ae2a986647cb29f1aabd.jpg",
+    "category": "Strawberry",
+    "filepath": "data\\test_queries\\query_strawberry_538_JPG.rf.58622a398af0ae2a986647cb29f1aabd.jpg"
+  },
+  {
+    "filename": "query_tomato_85_jpg.rf.9378740ba581bd5cfe657b7d9f7ecf9b.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_85_jpg.rf.9378740ba581bd5cfe657b7d9f7ecf9b.jpg"
+  },
+  {
+    "filename": "query_tomato_786_JPG.rf.8c542ead069966c94f922b68b9963c1c.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_786_JPG.rf.8c542ead069966c94f922b68b9963c1c.jpg"
+  },
+  {
+    "filename": "query_tomato_206_JPG.rf.98309dc92e42321218aa7b07001363c4.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_206_JPG.rf.98309dc92e42321218aa7b07001363c4.jpg"
+  },
+  {
+    "filename": "query_tomato_293_JPG.rf.9aceab2dcfb915269cd7df6fc88b8e81.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_293_JPG.rf.9aceab2dcfb915269cd7df6fc88b8e81.jpg"
+  },
+  {
+    "filename": "query_tomato_459_JPG.rf.ac91aefcc4435e621278eb85a414ecfd.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_459_JPG.rf.ac91aefcc4435e621278eb85a414ecfd.jpg"
+  },
+  {
+    "filename": "query_tomato_454_JPG.rf.92a237689383016df2ebb53e9e82b0cf.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_454_JPG.rf.92a237689383016df2ebb53e9e82b0cf.jpg"
+  },
+  {
+    "filename": "query_tomato_886_JPG.rf.f4df5f237252f3b3428c207b88f672d0.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_886_JPG.rf.f4df5f237252f3b3428c207b88f672d0.jpg"
+  },
+  {
+    "filename": "query_tomato_877_JPG.rf.bc57048535a7047b9b41eb919ef47cc4.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_877_JPG.rf.bc57048535a7047b9b41eb919ef47cc4.jpg"
+  },
+  {
+    "filename": "query_tomato_276_JPG.rf.d02e45d6973d60055a294585544d2957.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_276_JPG.rf.d02e45d6973d60055a294585544d2957.jpg"
+  },
+  {
+    "filename": "query_tomato_375_JPG.rf.d1c6ce004b4590465c908066a8090c69.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_375_JPG.rf.d1c6ce004b4590465c908066a8090c69.jpg"
+  },
+  {
+    "filename": "query_tomato_703_JPG.rf.5c0336b4f889f6786c0193ab0ff6ef33.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_703_JPG.rf.5c0336b4f889f6786c0193ab0ff6ef33.jpg"
+  },
+  {
+    "filename": "query_tomato_857_JPG.rf.4d117ab6cbba3cdc34875c150fe518ec.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_857_JPG.rf.4d117ab6cbba3cdc34875c150fe518ec.jpg"
+  },
+  {
+    "filename": "query_tomato_61_JPG.rf.52cf5423666463c7dfe2b93693c0888d.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_61_JPG.rf.52cf5423666463c7dfe2b93693c0888d.jpg"
+  },
+  {
+    "filename": "query_tomato_489_JPG.rf.b7171b51391c748ec6ebaeda6f75cbf3.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_489_JPG.rf.b7171b51391c748ec6ebaeda6f75cbf3.jpg"
+  },
+  {
+    "filename": "query_tomato_252_JPG.rf.2fef599473c8bd60909ce4c510ec15ed.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_252_JPG.rf.2fef599473c8bd60909ce4c510ec15ed.jpg"
+  },
+  {
+    "filename": "query_tomato_366_JPG.rf.af6593b59661328d1a65a3af0af8e8b4.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_366_JPG.rf.af6593b59661328d1a65a3af0af8e8b4.jpg"
+  },
+  {
+    "filename": "query_tomato_210_JPG.rf.952788c89f2835e70593138922cf9441.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_210_JPG.rf.952788c89f2835e70593138922cf9441.jpg"
+  },
+  {
+    "filename": "query_tomato_396_JPG.rf.4001e7d77800858a5793e1fb0306ddf7.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_396_JPG.rf.4001e7d77800858a5793e1fb0306ddf7.jpg"
+  },
+  {
+    "filename": "query_tomato_77_JPG.rf.c3b73bae6761e4e349874ea0ad3bc854.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_77_JPG.rf.c3b73bae6761e4e349874ea0ad3bc854.jpg"
+  },
+  {
+    "filename": "query_tomato_912_JPG.rf.e90df0705668bcc797e99ed839b98dff.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_912_JPG.rf.e90df0705668bcc797e99ed839b98dff.jpg"
+  },
+  {
+    "filename": "query_tomato_993_JPG.rf.37fd019c0a8572701f6a617d8dc0f45d.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_993_JPG.rf.37fd019c0a8572701f6a617d8dc0f45d.jpg"
+  },
+  {
+    "filename": "query_tomato_736_JPG.rf.acc2175d025515eb0550e537afbdb4a7.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_736_JPG.rf.acc2175d025515eb0550e537afbdb4a7.jpg"
+  },
+  {
+    "filename": "query_tomato_935_JPG.rf.bea44d3d387e257ca05d7052ad3620c7.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_935_JPG.rf.bea44d3d387e257ca05d7052ad3620c7.jpg"
+  },
+  {
+    "filename": "query_tomato_750_JPG.rf.3c6963d472ede7ab1e6a775e69e82e04.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_750_JPG.rf.3c6963d472ede7ab1e6a775e69e82e04.jpg"
+  },
+  {
+    "filename": "query_tomato_754_JPG.rf.d8a4ca7989e35920c56f52203e8cfb15.jpg",
+    "category": "Tomato",
+    "filepath": "data\\test_queries\\query_tomato_754_JPG.rf.d8a4ca7989e35920c56f52203e8cfb15.jpg"
   }
 ]

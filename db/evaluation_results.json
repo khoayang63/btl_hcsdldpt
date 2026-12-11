@@ -1,5 +1,5 @@
 {
-  "num_queries": 40,
+  "num_queries": 240,
   "num_db_images": 1200,
   "seg_method": "birefnet",
   "pca_95_dims": 225,
@@ -35,11 +35,69 @@
       "metric": "euclidean",
       "metric_label": "Euclidean",
       "dim": 16,
-      "p_at_1": 65.0,
-      "p_at_3": 65.0,
-      "p_at_5": 60.5,
-      "map_at_5": 73.91,
-      "avg_search_ms": 5.322
+      "p_at_1": 66.25,
+      "p_at_3": 59.44,
+      "p_at_5": 57.5,
+      "map_at_5": 71.77,
+      "avg_search_ms": 15.182,
+      "per_species": {
+        "APPL": {
+          "num_queries": 30,
+          "p_at_1": 50.0,
+          "p_at_3": 34.44,
+          "p_at_5": 27.33,
+          "map_at_5": 53.87
+        },
+        "CHER": {
+          "num_queries": 30,
+          "p_at_1": 76.67,
+          "p_at_3": 65.56,
+          "p_at_5": 64.67,
+          "map_at_5": 80.62
+        },
+        "GRAP": {
+          "num_queries": 30,
+          "p_at_1": 80.0,
+          "p_at_3": 73.33,
+          "p_at_5": 73.33,
+          "map_at_5": 80.89
+        },
+        "PEAC": {
+          "num_queries": 30,
+          "p_at_1": 83.33,
+          "p_at_3": 77.78,
+          "p_at_5": 74.67,
+          "map_at_5": 84.76
+        },
+        "PEPP": {
+          "num_queries": 30,
+          "p_at_1": 56.67,
+          "p_at_3": 47.78,
+          "p_at_5": 46.67,
+          "map_at_5": 61.38
+        },
+        "POTA": {
+          "num_queries": 30,
+          "p_at_1": 70.0,
+          "p_at_3": 64.44,
+          "p_at_5": 64.67,
+          "map_at_5": 76.88
+        },
+        "STRA": {
+          "num_queries": 30,
+          "p_at_1": 73.33,
+          "p_at_3": 73.33,
+          "p_at_5": 74.0,
+          "map_at_5": 81.99
+        },
+        "TOMA": {
+          "num_queries": 30,
+          "p_at_1": 40.0,
+          "p_at_3": 38.89,
+          "p_at_5": 34.67,
+          "map_at_5": 53.76
+        }
+      }
     },
     {
       "feature_set": "core_16d",
@@ -48,11 +106,69 @@
       "metric": "manhattan",
       "metric_label": "Manhattan",
       "dim": 16,
-      "p_at_1": 62.5,
-      "p_at_3": 62.5,
-      "p_at_5": 59.5,
-      "map_at_5": 72.25,
-      "avg_search_ms": 5.787
+      "p_at_1": 62.92,
+      "p_at_3": 59.86,
+      "p_at_5": 58.08,
+      "map_at_5": 70.59,
+      "avg_search_ms": 12.863,
+      "per_species": {
+        "APPL": {
+          "num_queries": 30,
+          "p_at_1": 36.67,
+          "p_at_3": 28.89,
+          "p_at_5": 26.67,
+          "map_at_5": 43.54
+        },
+        "CHER": {
+          "num_queries": 30,
+          "p_at_1": 70.0,
+          "p_at_3": 71.11,
+          "p_at_5": 63.33,
+          "map_at_5": 79.4
+        },
+        "GRAP": {
+          "num_queries": 30,
+          "p_at_1": 83.33,
+          "p_at_3": 75.56,
+          "p_at_5": 75.33,
+          "map_at_5": 85.77
+        },
+        "PEAC": {
+          "num_queries": 30,
+          "p_at_1": 80.0,
+          "p_at_3": 76.67,
+          "p_at_5": 74.0,
+          "map_at_5": 83.88
+        },
+        "PEPP": {
+          "num_queries": 30,
+          "p_at_1": 53.33,
+          "p_at_3": 50.0,
+          "p_at_5": 52.0,
+          "map_at_5": 60.98
+        },
+        "POTA": {
+          "num_queries": 30,
+          "p_at_1": 66.67,
+          "p_at_3": 68.89,
+          "p_at_5": 64.0,
+          "map_at_5": 77.39
+        },
+        "STRA": {
+          "num_queries": 30,
+          "p_at_1": 70.0,
+          "p_at_3": 71.11,
+          "p_at_5": 72.0,
+          "map_at_5": 77.63
+        },
+        "TOMA": {
+          "num_queries": 30,
+          "p_at_1": 43.33,
+          "p_at_3": 36.67,
+          "p_at_5": 37.33,
+          "map_at_5": 56.15
+        }
+      }
     },
     {
       "feature_set": "core_16d",
@@ -61,11 +177,69 @@
       "metric": "cosine",
       "metric_label": "Cosine",
       "dim": 16,
-      "p_at_1": 65.0,
-      "p_at_3": 65.0,
-      "p_at_5": 60.5,
-      "map_at_5": 73.91,
-      "avg_search_ms": 12.414
+      "p_at_1": 66.25,
+      "p_at_3": 59.44,
+      "p_at_5": 57.5,
+      "map_at_5": 71.77,
+      "avg_search_ms": 5.855,
+      "per_species": {
+        "APPL": {
+          "num_queries": 30,
+          "p_at_1": 50.0,
+          "p_at_3": 34.44,
+          "p_at_5": 27.33,
+          "map_at_5": 53.87
+        },
+        "CHER": {
+          "num_queries": 30,
+          "p_at_1": 76.67,
+          "p_at_3": 65.56,
+          "p_at_5": 64.67,
+          "map_at_5": 80.62
+        },
+        "GRAP": {
+          "num_queries": 30,
+          "p_at_1": 80.0,
+          "p_at_3": 73.33,
+          "p_at_5": 73.33,
+          "map_at_5": 80.89
+        },
+        "PEAC": {
+          "num_queries": 30,
+          "p_at_1": 83.33,
+          "p_at_3": 77.78,
+          "p_at_5": 74.67,
+          "map_at_5": 84.76
+        },
+        "PEPP": {
+          "num_queries": 30,
+          "p_at_1": 56.67,
+          "p_at_3": 47.78,
+          "p_at_5": 46.67,
+          "map_at_5": 61.38
+        },
+        "POTA": {
+          "num_queries": 30,
+          "p_at_1": 70.0,
+          "p_at_3": 64.44,
+          "p_at_5": 64.67,
+          "map_at_5": 76.88
+        },
+        "STRA": {
+          "num_queries": 30,
+          "p_at_1": 73.33,
+          "p_at_3": 73.33,
+          "p_at_5": 74.0,
+          "map_at_5": 81.99
+        },
+        "TOMA": {
+          "num_queries": 30,
+          "p_at_1": 40.0,
+          "p_at_3": 38.89,
+          "p_at_5": 34.67,
+          "map_at_5": 53.76
+        }
+      }
     },
     {
       "feature_set": "ext_lbp_75d",
@@ -74,11 +248,69 @@
       "metric": "cosine",
       "metric_label": "Cosine",
       "dim": 75,
-      "p_at_1": 65.0,
-      "p_at_3": 68.33,
-      "p_at_5": 66.5,
-      "map_at_5": 75.25,
-      "avg_search_ms": 13.732
+      "p_at_1": 67.08,
+      "p_at_3": 65.14,
+      "p_at_5": 63.33,
+      "map_at_5": 74.36,
+      "avg_search_ms": 13.576,
+      "per_species": {
+        "APPL": {
+          "num_queries": 30,
+          "p_at_1": 36.67,
+          "p_at_3": 41.11,
+          "p_at_5": 40.67,
+          "map_at_5": 53.78
+        },
+        "CHER": {
+          "num_queries": 30,
+          "p_at_1": 83.33,
+          "p_at_3": 78.89,
+          "p_at_5": 78.0,
+          "map_at_5": 86.94
+        },
+        "GRAP": {
+          "num_queries": 30,
+          "p_at_1": 80.0,
+          "p_at_3": 78.89,
+          "p_at_5": 76.0,
+          "map_at_5": 85.07
+        },
+        "PEAC": {
+          "num_queries": 30,
+          "p_at_1": 90.0,
+          "p_at_3": 83.33,
+          "p_at_5": 80.67,
+          "map_at_5": 90.45
+        },
+        "PEPP": {
+          "num_queries": 30,
+          "p_at_1": 60.0,
+          "p_at_3": 44.44,
+          "p_at_5": 41.33,
+          "map_at_5": 62.06
+        },
+        "POTA": {
+          "num_queries": 30,
+          "p_at_1": 63.33,
+          "p_at_3": 67.78,
+          "p_at_5": 68.67,
+          "map_at_5": 75.14
+        },
+        "STRA": {
+          "num_queries": 30,
+          "p_at_1": 73.33,
+          "p_at_3": 75.56,
+          "p_at_5": 75.33,
+          "map_at_5": 80.92
+        },
+        "TOMA": {
+          "num_queries": 30,
+          "p_at_1": 50.0,
+          "p_at_3": 51.11,
+          "p_at_5": 46.0,
+          "map_at_5": 60.5
+        }
+      }
     },
     {
       "feature_set": "ext_lbp_75d",
@@ -87,11 +319,69 @@
       "metric": "euclidean",
       "metric_label": "Euclidean",
       "dim": 75,
-      "p_at_1": 65.0,
-      "p_at_3": 68.33,
-      "p_at_5": 66.5,
-      "map_at_5": 75.25,
-      "avg_search_ms": 13.769
+      "p_at_1": 67.08,
+      "p_at_3": 65.14,
+      "p_at_5": 63.33,
+      "map_at_5": 74.36,
+      "avg_search_ms": 17.734,
+      "per_species": {
+        "APPL": {
+          "num_queries": 30,
+          "p_at_1": 36.67,
+          "p_at_3": 41.11,
+          "p_at_5": 40.67,
+          "map_at_5": 53.78
+        },
+        "CHER": {
+          "num_queries": 30,
+          "p_at_1": 83.33,
+          "p_at_3": 78.89,
+          "p_at_5": 78.0,
+          "map_at_5": 86.94
+        },
+        "GRAP": {
+          "num_queries": 30,
+          "p_at_1": 80.0,
+          "p_at_3": 78.89,
+          "p_at_5": 76.0,
+          "map_at_5": 85.07
+        },
+        "PEAC": {
+          "num_queries": 30,
+          "p_at_1": 90.0,
+          "p_at_3": 83.33,
+          "p_at_5": 80.67,
+          "map_at_5": 90.45
+        },
+        "PEPP": {
+          "num_queries": 30,
+          "p_at_1": 60.0,
+          "p_at_3": 44.44,
+          "p_at_5": 41.33,
+          "map_at_5": 62.06
+        },
+        "POTA": {
+          "num_queries": 30,
+          "p_at_1": 63.33,
+          "p_at_3": 67.78,
+          "p_at_5": 68.67,
+          "map_at_5": 75.14
+        },
+        "STRA": {
+          "num_queries": 30,
+          "p_at_1": 73.33,
+          "p_at_3": 75.56,
+          "p_at_5": 75.33,
+          "map_at_5": 80.92
+        },
+        "TOMA": {
+          "num_queries": 30,
+          "p_at_1": 50.0,
+          "p_at_3": 51.11,
+          "p_at_5": 46.0,
+          "map_at_5": 60.5
+        }
+      }
     },
     {
       "feature_set": "ext_lbp_75d",
@@ -100,11 +390,69 @@
       "metric": "manhattan",
       "metric_label": "Manhattan",
       "dim": 75,
-      "p_at_1": 80.0,
-      "p_at_3": 67.5,
-      "p_at_5": 61.0,
-      "map_at_5": 80.19,
-      "avg_search_ms": 14.503
+      "p_at_1": 71.67,
+      "p_at_3": 65.14,
+      "p_at_5": 61.67,
+      "map_at_5": 76.2,
+      "avg_search_ms": 15.6,
+      "per_species": {
+        "APPL": {
+          "num_queries": 30,
+          "p_at_1": 53.33,
+          "p_at_3": 44.44,
+          "p_at_5": 38.0,
+          "map_at_5": 62.06
+        },
+        "CHER": {
+          "num_queries": 30,
+          "p_at_1": 83.33,
+          "p_at_3": 78.89,
+          "p_at_5": 75.33,
+          "map_at_5": 86.72
+        },
+        "GRAP": {
+          "num_queries": 30,
+          "p_at_1": 86.67,
+          "p_at_3": 82.22,
+          "p_at_5": 80.67,
+          "map_at_5": 88.32
+        },
+        "PEAC": {
+          "num_queries": 30,
+          "p_at_1": 83.33,
+          "p_at_3": 78.89,
+          "p_at_5": 75.33,
+          "map_at_5": 85.9
+        },
+        "PEPP": {
+          "num_queries": 30,
+          "p_at_1": 66.67,
+          "p_at_3": 53.33,
+          "p_at_5": 45.33,
+          "map_at_5": 67.75
+        },
+        "POTA": {
+          "num_queries": 30,
+          "p_at_1": 73.33,
+          "p_at_3": 67.78,
+          "p_at_5": 66.0,
+          "map_at_5": 76.35
+        },
+        "STRA": {
+          "num_queries": 30,
+          "p_at_1": 73.33,
+          "p_at_3": 71.11,
+          "p_at_5": 70.0,
+          "map_at_5": 79.88
+        },
+        "TOMA": {
+          "num_queries": 30,
+          "p_at_1": 53.33,
+          "p_at_3": 44.44,
+          "p_at_5": 42.67,
+          "map_at_5": 62.6
+        }
+      }
     },
     {
       "feature_set": "ext_lbp_75d",
@@ -113,11 +461,69 @@
       "metric": "cosine",
       "metric_label": "Cosine",
       "dim": 75,
-      "p_at_1": 75.0,
-      "p_at_3": 73.33,
-      "p_at_5": 72.5,
-      "map_at_5": 81.4,
-      "avg_search_ms": 12.579
+      "p_at_1": 76.25,
+      "p_at_3": 72.64,
+      "p_at_5": 70.67,
+      "map_at_5": 81.52,
+      "avg_search_ms": 14.039,
+      "per_species": {
+        "APPL": {
+          "num_queries": 30,
+          "p_at_1": 43.33,
+          "p_at_3": 44.44,
+          "p_at_5": 44.0,
+          "map_at_5": 58.58
+        },
+        "CHER": {
+          "num_queries": 30,
+          "p_at_1": 93.33,
+          "p_at_3": 88.89,
+          "p_at_5": 82.67,
+          "map_at_5": 92.97
+        },
+        "GRAP": {
+          "num_queries": 30,
+          "p_at_1": 83.33,
+          "p_at_3": 81.11,
+          "p_at_5": 79.33,
+          "map_at_5": 87.01
+        },
+        "PEAC": {
+          "num_queries": 30,
+          "p_at_1": 93.33,
+          "p_at_3": 86.67,
+          "p_at_5": 86.0,
+          "map_at_5": 92.21
+        },
+        "PEPP": {
+          "num_queries": 30,
+          "p_at_1": 66.67,
+          "p_at_3": 62.22,
+          "p_at_5": 62.0,
+          "map_at_5": 75.92
+        },
+        "POTA": {
+          "num_queries": 30,
+          "p_at_1": 83.33,
+          "p_at_3": 83.33,
+          "p_at_5": 80.67,
+          "map_at_5": 88.65
+        },
+        "STRA": {
+          "num_queries": 30,
+          "p_at_1": 86.67,
+          "p_at_3": 83.33,
+          "p_at_5": 82.67,
+          "map_at_5": 89.99
+        },
+        "TOMA": {
+          "num_queries": 30,
+          "p_at_1": 60.0,
+          "p_at_3": 51.11,
+          "p_at_5": 48.0,
+          "map_at_5": 66.86
+        }
+      }
     },
     {
       "feature_set": "ext_hog_1780d",
@@ -126,11 +532,69 @@
       "metric": "cosine",
       "metric_label": "Cosine",
       "dim": 1780,
-      "p_at_1": 75.0,
-      "p_at_3": 70.0,
-      "p_at_5": 66.0,
-      "map_at_5": 82.22,
-      "avg_search_ms": 63.58
+      "p_at_1": 74.58,
+      "p_at_3": 70.42,
+      "p_at_5": 66.25,
+      "map_at_5": 79.51,
+      "avg_search_ms": 71.235,
+      "per_species": {
+        "APPL": {
+          "num_queries": 30,
+          "p_at_1": 56.67,
+          "p_at_3": 42.22,
+          "p_at_5": 34.67,
+          "map_at_5": 62.65
+        },
+        "CHER": {
+          "num_queries": 30,
+          "p_at_1": 90.0,
+          "p_at_3": 85.56,
+          "p_at_5": 79.33,
+          "map_at_5": 90.94
+        },
+        "GRAP": {
+          "num_queries": 30,
+          "p_at_1": 93.33,
+          "p_at_3": 88.89,
+          "p_at_5": 86.67,
+          "map_at_5": 93.61
+        },
+        "PEAC": {
+          "num_queries": 30,
+          "p_at_1": 86.67,
+          "p_at_3": 83.33,
+          "p_at_5": 81.33,
+          "map_at_5": 89.65
+        },
+        "PEPP": {
+          "num_queries": 30,
+          "p_at_1": 63.33,
+          "p_at_3": 57.78,
+          "p_at_5": 57.33,
+          "map_at_5": 69.05
+        },
+        "POTA": {
+          "num_queries": 30,
+          "p_at_1": 73.33,
+          "p_at_3": 67.78,
+          "p_at_5": 65.33,
+          "map_at_5": 80.18
+        },
+        "STRA": {
+          "num_queries": 30,
+          "p_at_1": 83.33,
+          "p_at_3": 86.67,
+          "p_at_5": 81.33,
+          "map_at_5": 88.75
+        },
+        "TOMA": {
+          "num_queries": 30,
+          "p_at_1": 50.0,
+          "p_at_3": 51.11,
+          "p_at_5": 44.0,
+          "map_at_5": 61.22
+        }
+      }
     },
     {
       "feature_set": "ext_hog_1780d",
@@ -139,11 +603,69 @@
       "metric": "euclidean",
       "metric_label": "Euclidean",
       "dim": 1780,
-      "p_at_1": 75.0,
-      "p_at_3": 70.0,
-      "p_at_5": 66.0,
-      "map_at_5": 82.22,
-      "avg_search_ms": 65.2
+      "p_at_1": 74.58,
+      "p_at_3": 70.42,
+      "p_at_5": 66.25,
+      "map_at_5": 79.51,
+      "avg_search_ms": 68.664,
+      "per_species": {
+        "APPL": {
+          "num_queries": 30,
+          "p_at_1": 56.67,
+          "p_at_3": 42.22,
+          "p_at_5": 34.67,
+          "map_at_5": 62.65
+        },
+        "CHER": {
+          "num_queries": 30,
+          "p_at_1": 90.0,
+          "p_at_3": 85.56,
+          "p_at_5": 79.33,
+          "map_at_5": 90.94
+        },
+        "GRAP": {
+          "num_queries": 30,
+          "p_at_1": 93.33,
+          "p_at_3": 88.89,
+          "p_at_5": 86.67,
+          "map_at_5": 93.61
+        },
+        "PEAC": {
+          "num_queries": 30,
+          "p_at_1": 86.67,
+          "p_at_3": 83.33,
+          "p_at_5": 81.33,
+          "map_at_5": 89.65
+        },
+        "PEPP": {
+          "num_queries": 30,
+          "p_at_1": 63.33,
+          "p_at_3": 57.78,
+          "p_at_5": 57.33,
+          "map_at_5": 69.05
+        },
+        "POTA": {
+          "num_queries": 30,
+          "p_at_1": 73.33,
+          "p_at_3": 67.78,
+          "p_at_5": 65.33,
+          "map_at_5": 80.18
+        },
+        "STRA": {
+          "num_queries": 30,
+          "p_at_1": 83.33,
+          "p_at_3": 86.67,
+          "p_at_5": 81.33,
+          "map_at_5": 88.75
+        },
+        "TOMA": {
+          "num_queries": 30,
+          "p_at_1": 50.0,
+          "p_at_3": 51.11,
+          "p_at_5": 44.0,
+          "map_at_5": 61.22
+        }
+      }
     },
     {
       "feature_set": "ext_hog_1780d",
@@ -152,11 +674,69 @@
       "metric": "manhattan",
       "metric_label": "Manhattan",
       "dim": 1780,
-      "p_at_1": 75.0,
-      "p_at_3": 68.33,
-      "p_at_5": 64.0,
-      "map_at_5": 80.86,
-      "avg_search_ms": 35.467
+      "p_at_1": 73.75,
+      "p_at_3": 68.61,
+      "p_at_5": 65.83,
+      "map_at_5": 78.55,
+      "avg_search_ms": 41.127,
+      "per_species": {
+        "APPL": {
+          "num_queries": 30,
+          "p_at_1": 56.67,
+          "p_at_3": 37.78,
+          "p_at_5": 34.67,
+          "map_at_5": 61.44
+        },
+        "CHER": {
+          "num_queries": 30,
+          "p_at_1": 93.33,
+          "p_at_3": 81.11,
+          "p_at_5": 72.67,
+          "map_at_5": 90.41
+        },
+        "GRAP": {
+          "num_queries": 30,
+          "p_at_1": 93.33,
+          "p_at_3": 87.78,
+          "p_at_5": 86.0,
+          "map_at_5": 92.87
+        },
+        "PEAC": {
+          "num_queries": 30,
+          "p_at_1": 86.67,
+          "p_at_3": 81.11,
+          "p_at_5": 78.67,
+          "map_at_5": 88.25
+        },
+        "PEPP": {
+          "num_queries": 30,
+          "p_at_1": 63.33,
+          "p_at_3": 62.22,
+          "p_at_5": 61.33,
+          "map_at_5": 70.48
+        },
+        "POTA": {
+          "num_queries": 30,
+          "p_at_1": 60.0,
+          "p_at_3": 65.56,
+          "p_at_5": 64.67,
+          "map_at_5": 73.35
+        },
+        "STRA": {
+          "num_queries": 30,
+          "p_at_1": 80.0,
+          "p_at_3": 85.56,
+          "p_at_5": 81.33,
+          "map_at_5": 87.51
+        },
+        "TOMA": {
+          "num_queries": 30,
+          "p_at_1": 56.67,
+          "p_at_3": 47.78,
+          "p_at_5": 47.33,
+          "map_at_5": 64.05
+        }
+      }
     },
     {
       "feature_set": "ext_hog_1780d",
@@ -165,11 +745,69 @@
       "metric": "cosine",
       "metric_label": "Cosine",
       "dim": 1780,
-      "p_at_1": 75.0,
-      "p_at_3": 70.0,
-      "p_at_5": 66.0,
-      "map_at_5": 78.41,
-      "avg_search_ms": 17.135
+      "p_at_1": 65.83,
+      "p_at_3": 63.06,
+      "p_at_5": 61.17,
+      "map_at_5": 72.93,
+      "avg_search_ms": 24.691,
+      "per_species": {
+        "APPL": {
+          "num_queries": 30,
+          "p_at_1": 43.33,
+          "p_at_3": 40.0,
+          "p_at_5": 34.67,
+          "map_at_5": 52.7
+        },
+        "CHER": {
+          "num_queries": 30,
+          "p_at_1": 66.67,
+          "p_at_3": 71.11,
+          "p_at_5": 68.0,
+          "map_at_5": 79.13
+        },
+        "GRAP": {
+          "num_queries": 30,
+          "p_at_1": 96.67,
+          "p_at_3": 95.56,
+          "p_at_5": 94.67,
+          "map_at_5": 97.58
+        },
+        "PEAC": {
+          "num_queries": 30,
+          "p_at_1": 70.0,
+          "p_at_3": 76.67,
+          "p_at_5": 74.67,
+          "map_at_5": 84.35
+        },
+        "PEPP": {
+          "num_queries": 30,
+          "p_at_1": 76.67,
+          "p_at_3": 56.67,
+          "p_at_5": 56.0,
+          "map_at_5": 75.34
+        },
+        "POTA": {
+          "num_queries": 30,
+          "p_at_1": 36.67,
+          "p_at_3": 40.0,
+          "p_at_5": 42.67,
+          "map_at_5": 50.4
+        },
+        "STRA": {
+          "num_queries": 30,
+          "p_at_1": 80.0,
+          "p_at_3": 73.33,
+          "p_at_5": 71.33,
+          "map_at_5": 83.13
+        },
+        "TOMA": {
+          "num_queries": 30,
+          "p_at_1": 56.67,
+          "p_at_3": 51.11,
+          "p_at_5": 47.33,
+          "map_at_5": 60.79
+        }
+      }
     },
     {
       "feature_set": "ext_full_1839d",
@@ -178,11 +816,69 @@
       "metric": "cosine",
       "metric_label": "Cosine",
       "dim": 1839,
-      "p_at_1": 80.0,
-      "p_at_3": 75.83,
-      "p_at_5": 69.5,
-      "map_at_5": 84.33,
-      "avg_search_ms": 6.189
+      "p_at_1": 78.33,
+      "p_at_3": 71.94,
+      "p_at_5": 68.42,
+      "map_at_5": 81.19,
+      "avg_search_ms": 6.79,
+      "per_species": {
+        "APPL": {
+          "num_queries": 30,
+          "p_at_1": 60.0,
+          "p_at_3": 46.67,
+          "p_at_5": 43.33,
+          "map_at_5": 59.81
+        },
+        "CHER": {
+          "num_queries": 30,
+          "p_at_1": 90.0,
+          "p_at_3": 85.56,
+          "p_at_5": 80.0,
+          "map_at_5": 92.35
+        },
+        "GRAP": {
+          "num_queries": 30,
+          "p_at_1": 96.67,
+          "p_at_3": 91.11,
+          "p_at_5": 86.67,
+          "map_at_5": 96.44
+        },
+        "PEAC": {
+          "num_queries": 30,
+          "p_at_1": 86.67,
+          "p_at_3": 81.11,
+          "p_at_5": 78.0,
+          "map_at_5": 88.31
+        },
+        "PEPP": {
+          "num_queries": 30,
+          "p_at_1": 70.0,
+          "p_at_3": 57.78,
+          "p_at_5": 57.33,
+          "map_at_5": 70.87
+        },
+        "POTA": {
+          "num_queries": 30,
+          "p_at_1": 76.67,
+          "p_at_3": 77.78,
+          "p_at_5": 72.67,
+          "map_at_5": 81.57
+        },
+        "STRA": {
+          "num_queries": 30,
+          "p_at_1": 90.0,
+          "p_at_3": 80.0,
+          "p_at_5": 76.67,
+          "map_at_5": 89.12
+        },
+        "TOMA": {
+          "num_queries": 30,
+          "p_at_1": 56.67,
+          "p_at_3": 55.56,
+          "p_at_5": 52.67,
+          "map_at_5": 71.01
+        }
+      }
     },
     {
       "feature_set": "ext_full_1839d",
@@ -191,11 +887,69 @@
       "metric": "euclidean",
       "metric_label": "Euclidean",
       "dim": 1839,
-      "p_at_1": 80.0,
-      "p_at_3": 75.83,
-      "p_at_5": 69.5,
-      "map_at_5": 84.33,
-      "avg_search_ms": 9.878
+      "p_at_1": 78.33,
+      "p_at_3": 71.94,
+      "p_at_5": 68.42,
+      "map_at_5": 81.19,
+      "avg_search_ms": 9.752,
+      "per_species": {
+        "APPL": {
+          "num_queries": 30,
+          "p_at_1": 60.0,
+          "p_at_3": 46.67,
+          "p_at_5": 43.33,
+          "map_at_5": 59.81
+        },
+        "CHER": {
+          "num_queries": 30,
+          "p_at_1": 90.0,
+          "p_at_3": 85.56,
+          "p_at_5": 80.0,
+          "map_at_5": 92.35
+        },
+        "GRAP": {
+          "num_queries": 30,
+          "p_at_1": 96.67,
+          "p_at_3": 91.11,
+          "p_at_5": 86.67,
+          "map_at_5": 96.44
+        },
+        "PEAC": {
+          "num_queries": 30,
+          "p_at_1": 86.67,
+          "p_at_3": 81.11,
+          "p_at_5": 78.0,
+          "map_at_5": 88.31
+        },
+        "PEPP": {
+          "num_queries": 30,
+          "p_at_1": 70.0,
+          "p_at_3": 57.78,
+          "p_at_5": 57.33,
+          "map_at_5": 70.87
+        },
+        "POTA": {
+          "num_queries": 30,
+          "p_at_1": 76.67,
+          "p_at_3": 77.78,
+          "p_at_5": 72.67,
+          "map_at_5": 81.57
+        },
+        "STRA": {
+          "num_queries": 30,
+          "p_at_1": 90.0,
+          "p_at_3": 80.0,
+          "p_at_5": 76.67,
+          "map_at_5": 89.12
+        },
+        "TOMA": {
+          "num_queries": 30,
+          "p_at_1": 56.67,
+          "p_at_3": 55.56,
+          "p_at_5": 52.67,
+          "map_at_5": 71.01
+        }
+      }
     },
     {
       "feature_set": "ext_full_1839d",
@@ -204,11 +958,69 @@
       "metric": "manhattan",
       "metric_label": "Manhattan",
       "dim": 1839,
-      "p_at_1": 87.5,
-      "p_at_3": 79.17,
-      "p_at_5": 71.5,
-      "map_at_5": 86.94,
-      "avg_search_ms": 9.27
+      "p_at_1": 78.75,
+      "p_at_3": 72.5,
+      "p_at_5": 69.83,
+      "map_at_5": 81.89,
+      "avg_search_ms": 9.456,
+      "per_species": {
+        "APPL": {
+          "num_queries": 30,
+          "p_at_1": 53.33,
+          "p_at_3": 45.56,
+          "p_at_5": 44.0,
+          "map_at_5": 61.9
+        },
+        "CHER": {
+          "num_queries": 30,
+          "p_at_1": 96.67,
+          "p_at_3": 88.89,
+          "p_at_5": 84.0,
+          "map_at_5": 92.71
+        },
+        "GRAP": {
+          "num_queries": 30,
+          "p_at_1": 100.0,
+          "p_at_3": 95.56,
+          "p_at_5": 93.33,
+          "map_at_5": 99.35
+        },
+        "PEAC": {
+          "num_queries": 30,
+          "p_at_1": 80.0,
+          "p_at_3": 80.0,
+          "p_at_5": 79.33,
+          "map_at_5": 87.02
+        },
+        "PEPP": {
+          "num_queries": 30,
+          "p_at_1": 80.0,
+          "p_at_3": 63.33,
+          "p_at_5": 58.0,
+          "map_at_5": 77.6
+        },
+        "POTA": {
+          "num_queries": 30,
+          "p_at_1": 63.33,
+          "p_at_3": 62.22,
+          "p_at_5": 62.0,
+          "map_at_5": 72.26
+        },
+        "STRA": {
+          "num_queries": 30,
+          "p_at_1": 80.0,
+          "p_at_3": 75.56,
+          "p_at_5": 78.67,
+          "map_at_5": 84.31
+        },
+        "TOMA": {
+          "num_queries": 30,
+          "p_at_1": 76.67,
+          "p_at_3": 68.89,
+          "p_at_5": 59.33,
+          "map_at_5": 80.0
+        }
+      }
     },
     {
       "feature_set": "ext_full_1839d",
@@ -217,11 +1029,69 @@
       "metric": "cosine",
       "metric_label": "Cosine",
       "dim": 1839,
-      "p_at_1": 72.5,
-      "p_at_3": 70.83,
-      "p_at_5": 67.0,
-      "map_at_5": 78.33,
-      "avg_search_ms": 6.645
+      "p_at_1": 67.5,
+      "p_at_3": 63.75,
+      "p_at_5": 61.5,
+      "map_at_5": 73.65,
+      "avg_search_ms": 6.393,
+      "per_species": {
+        "APPL": {
+          "num_queries": 30,
+          "p_at_1": 46.67,
+          "p_at_3": 38.89,
+          "p_at_5": 34.67,
+          "map_at_5": 52.54
+        },
+        "CHER": {
+          "num_queries": 30,
+          "p_at_1": 73.33,
+          "p_at_3": 73.33,
+          "p_at_5": 70.67,
+          "map_at_5": 80.44
+        },
+        "GRAP": {
+          "num_queries": 30,
+          "p_at_1": 96.67,
+          "p_at_3": 95.56,
+          "p_at_5": 95.33,
+          "map_at_5": 97.42
+        },
+        "PEAC": {
+          "num_queries": 30,
+          "p_at_1": 70.0,
+          "p_at_3": 76.67,
+          "p_at_5": 74.67,
+          "map_at_5": 84.18
+        },
+        "PEPP": {
+          "num_queries": 30,
+          "p_at_1": 80.0,
+          "p_at_3": 58.89,
+          "p_at_5": 55.33,
+          "map_at_5": 77.38
+        },
+        "POTA": {
+          "num_queries": 30,
+          "p_at_1": 33.33,
+          "p_at_3": 41.11,
+          "p_at_5": 42.0,
+          "map_at_5": 50.27
+        },
+        "STRA": {
+          "num_queries": 30,
+          "p_at_1": 80.0,
+          "p_at_3": 73.33,
+          "p_at_5": 71.33,
+          "map_at_5": 83.67
+        },
+        "TOMA": {
+          "num_queries": 30,
+          "p_at_1": 60.0,
+          "p_at_3": 52.22,
+          "p_at_5": 48.0,
+          "map_at_5": 63.29
+        }
+      }
     },
     {
       "feature_set": "ext_pca_95",
@@ -230,11 +1100,69 @@
       "metric": "cosine",
       "metric_label": "Cosine",
       "dim": 225,
-      "p_at_1": 80.0,
-      "p_at_3": 75.83,
-      "p_at_5": 71.0,
-      "map_at_5": 82.76,
-      "avg_search_ms": 11.763
+      "p_at_1": 78.33,
+      "p_at_3": 72.08,
+      "p_at_5": 68.33,
+      "map_at_5": 80.3,
+      "avg_search_ms": 12.157,
+      "per_species": {
+        "APPL": {
+          "num_queries": 30,
+          "p_at_1": 56.67,
+          "p_at_3": 46.67,
+          "p_at_5": 42.67,
+          "map_at_5": 58.78
+        },
+        "CHER": {
+          "num_queries": 30,
+          "p_at_1": 86.67,
+          "p_at_3": 85.56,
+          "p_at_5": 77.33,
+          "map_at_5": 91.35
+        },
+        "GRAP": {
+          "num_queries": 30,
+          "p_at_1": 96.67,
+          "p_at_3": 92.22,
+          "p_at_5": 86.67,
+          "map_at_5": 96.57
+        },
+        "PEAC": {
+          "num_queries": 30,
+          "p_at_1": 86.67,
+          "p_at_3": 81.11,
+          "p_at_5": 79.33,
+          "map_at_5": 87.25
+        },
+        "PEPP": {
+          "num_queries": 30,
+          "p_at_1": 66.67,
+          "p_at_3": 56.67,
+          "p_at_5": 56.67,
+          "map_at_5": 67.56
+        },
+        "POTA": {
+          "num_queries": 30,
+          "p_at_1": 76.67,
+          "p_at_3": 75.56,
+          "p_at_5": 72.67,
+          "map_at_5": 78.25
+        },
+        "STRA": {
+          "num_queries": 30,
+          "p_at_1": 90.0,
+          "p_at_3": 76.67,
+          "p_at_5": 76.67,
+          "map_at_5": 87.03
+        },
+        "TOMA": {
+          "num_queries": 30,
+          "p_at_1": 66.67,
+          "p_at_3": 62.22,
+          "p_at_5": 54.67,
+          "map_at_5": 75.59
+        }
+      }
     },
     {
       "feature_set": "ext_pca_95",
@@ -243,11 +1171,69 @@
       "metric": "euclidean",
       "metric_label": "Euclidean",
       "dim": 225,
-      "p_at_1": 77.5,
-      "p_at_3": 76.67,
-      "p_at_5": 71.0,
-      "map_at_5": 83.89,
-      "avg_search_ms": 12.356
+      "p_at_1": 78.33,
+      "p_at_3": 72.22,
+      "p_at_5": 68.58,
+      "map_at_5": 80.81,
+      "avg_search_ms": 11.886,
+      "per_species": {
+        "APPL": {
+          "num_queries": 30,
+          "p_at_1": 60.0,
+          "p_at_3": 46.67,
+          "p_at_5": 42.67,
+          "map_at_5": 61.63
+        },
+        "CHER": {
+          "num_queries": 30,
+          "p_at_1": 86.67,
+          "p_at_3": 85.56,
+          "p_at_5": 78.67,
+          "map_at_5": 90.74
+        },
+        "GRAP": {
+          "num_queries": 30,
+          "p_at_1": 93.33,
+          "p_at_3": 92.22,
+          "p_at_5": 86.67,
+          "map_at_5": 95.94
+        },
+        "PEAC": {
+          "num_queries": 30,
+          "p_at_1": 86.67,
+          "p_at_3": 81.11,
+          "p_at_5": 80.0,
+          "map_at_5": 88.03
+        },
+        "PEPP": {
+          "num_queries": 30,
+          "p_at_1": 73.33,
+          "p_at_3": 57.78,
+          "p_at_5": 56.0,
+          "map_at_5": 69.95
+        },
+        "POTA": {
+          "num_queries": 30,
+          "p_at_1": 76.67,
+          "p_at_3": 75.56,
+          "p_at_5": 73.33,
+          "map_at_5": 79.98
+        },
+        "STRA": {
+          "num_queries": 30,
+          "p_at_1": 86.67,
+          "p_at_3": 77.78,
+          "p_at_5": 76.0,
+          "map_at_5": 87.2
+        },
+        "TOMA": {
+          "num_queries": 30,
+          "p_at_1": 63.33,
+          "p_at_3": 61.11,
+          "p_at_5": 55.33,
+          "map_at_5": 73.04
+        }
+      }
     },
     {
       "feature_set": "hue_hist_180d",
@@ -256,11 +1242,69 @@
       "metric": "chi_square",
       "metric_label": "Chi-Square",
       "dim": 180,
-      "p_at_1": 60.0,
-      "p_at_3": 49.17,
-      "p_at_5": 44.5,
-      "map_at_5": 66.73,
-      "avg_search_ms": 12.371
+      "p_at_1": 52.92,
+      "p_at_3": 48.19,
+      "p_at_5": 45.33,
+      "map_at_5": 61.15,
+      "avg_search_ms": 12.319,
+      "per_species": {
+        "APPL": {
+          "num_queries": 30,
+          "p_at_1": 33.33,
+          "p_at_3": 32.22,
+          "p_at_5": 34.0,
+          "map_at_5": 43.87
+        },
+        "CHER": {
+          "num_queries": 30,
+          "p_at_1": 63.33,
+          "p_at_3": 61.11,
+          "p_at_5": 57.33,
+          "map_at_5": 71.19
+        },
+        "GRAP": {
+          "num_queries": 30,
+          "p_at_1": 70.0,
+          "p_at_3": 54.44,
+          "p_at_5": 52.0,
+          "map_at_5": 73.69
+        },
+        "PEAC": {
+          "num_queries": 30,
+          "p_at_1": 66.67,
+          "p_at_3": 56.67,
+          "p_at_5": 52.67,
+          "map_at_5": 72.11
+        },
+        "PEPP": {
+          "num_queries": 30,
+          "p_at_1": 43.33,
+          "p_at_3": 42.22,
+          "p_at_5": 40.67,
+          "map_at_5": 56.18
+        },
+        "POTA": {
+          "num_queries": 30,
+          "p_at_1": 26.67,
+          "p_at_3": 26.67,
+          "p_at_5": 27.33,
+          "map_at_5": 39.67
+        },
+        "STRA": {
+          "num_queries": 30,
+          "p_at_1": 76.67,
+          "p_at_3": 68.89,
+          "p_at_5": 64.0,
+          "map_at_5": 78.81
+        },
+        "TOMA": {
+          "num_queries": 30,
+          "p_at_1": 43.33,
+          "p_at_3": 43.33,
+          "p_at_5": 34.67,
+          "map_at_5": 53.72
+        }
+      }
     },
     {
       "feature_set": "hue_hist_180d",
@@ -269,11 +1313,69 @@
       "metric": "intersection",
       "metric_label": "Histogram Intersection",
       "dim": 180,
-      "p_at_1": 52.5,
-      "p_at_3": 42.5,
-      "p_at_5": 43.0,
-      "map_at_5": 63.09,
-      "avg_search_ms": 11.312
+      "p_at_1": 45.42,
+      "p_at_3": 44.44,
+      "p_at_5": 43.17,
+      "map_at_5": 57.37,
+      "avg_search_ms": 11.454,
+      "per_species": {
+        "APPL": {
+          "num_queries": 30,
+          "p_at_1": 26.67,
+          "p_at_3": 28.89,
+          "p_at_5": 32.0,
+          "map_at_5": 39.98
+        },
+        "CHER": {
+          "num_queries": 30,
+          "p_at_1": 63.33,
+          "p_at_3": 61.11,
+          "p_at_5": 53.33,
+          "map_at_5": 70.57
+        },
+        "GRAP": {
+          "num_queries": 30,
+          "p_at_1": 50.0,
+          "p_at_3": 43.33,
+          "p_at_5": 46.0,
+          "map_at_5": 63.37
+        },
+        "PEAC": {
+          "num_queries": 30,
+          "p_at_1": 53.33,
+          "p_at_3": 51.11,
+          "p_at_5": 52.67,
+          "map_at_5": 63.52
+        },
+        "PEPP": {
+          "num_queries": 30,
+          "p_at_1": 30.0,
+          "p_at_3": 36.67,
+          "p_at_5": 34.67,
+          "map_at_5": 46.7
+        },
+        "POTA": {
+          "num_queries": 30,
+          "p_at_1": 30.0,
+          "p_at_3": 27.78,
+          "p_at_5": 30.0,
+          "map_at_5": 43.23
+        },
+        "STRA": {
+          "num_queries": 30,
+          "p_at_1": 60.0,
+          "p_at_3": 65.56,
+          "p_at_5": 60.0,
+          "map_at_5": 72.19
+        },
+        "TOMA": {
+          "num_queries": 30,
+          "p_at_1": 50.0,
+          "p_at_3": 41.11,
+          "p_at_5": 36.67,
+          "map_at_5": 59.43
+        }
+      }
     },
     {
       "feature_set": "hue_hist_180d",
@@ -282,11 +1384,69 @@
       "metric": "bhattacharyya",
       "metric_label": "Bhattacharyya",
       "dim": 180,
-      "p_at_1": 62.5,
-      "p_at_3": 45.0,
-      "p_at_5": 46.5,
-      "map_at_5": 66.7,
-      "avg_search_ms": 11.328
+      "p_at_1": 55.83,
+      "p_at_3": 48.89,
+      "p_at_5": 46.17,
+      "map_at_5": 62.38,
+      "avg_search_ms": 9.118,
+      "per_species": {
+        "APPL": {
+          "num_queries": 30,
+          "p_at_1": 36.67,
+          "p_at_3": 34.44,
+          "p_at_5": 36.67,
+          "map_at_5": 46.78
+        },
+        "CHER": {
+          "num_queries": 30,
+          "p_at_1": 73.33,
+          "p_at_3": 61.11,
+          "p_at_5": 59.33,
+          "map_at_5": 74.51
+        },
+        "GRAP": {
+          "num_queries": 30,
+          "p_at_1": 73.33,
+          "p_at_3": 61.11,
+          "p_at_5": 54.0,
+          "map_at_5": 78.09
+        },
+        "PEAC": {
+          "num_queries": 30,
+          "p_at_1": 60.0,
+          "p_at_3": 55.56,
+          "p_at_5": 52.0,
+          "map_at_5": 69.69
+        },
+        "PEPP": {
+          "num_queries": 30,
+          "p_at_1": 43.33,
+          "p_at_3": 42.22,
+          "p_at_5": 42.0,
+          "map_at_5": 54.71
+        },
+        "POTA": {
+          "num_queries": 30,
+          "p_at_1": 30.0,
+          "p_at_3": 26.67,
+          "p_at_5": 28.67,
+          "map_at_5": 41.65
+        },
+        "STRA": {
+          "num_queries": 30,
+          "p_at_1": 83.33,
+          "p_at_3": 68.89,
+          "p_at_5": 64.0,
+          "map_at_5": 80.27
+        },
+        "TOMA": {
+          "num_queries": 30,
+          "p_at_1": 46.67,
+          "p_at_3": 41.11,
+          "p_at_5": 32.67,
+          "map_at_5": 53.32
+        }
+      }
     },
     {
       "feature_set": "rgb_hist_96d",
@@ -295,11 +1455,69 @@
       "metric": "chi_square",
       "metric_label": "Chi-Square",
       "dim": 96,
-      "p_at_1": 42.5,
-      "p_at_3": 32.5,
-      "p_at_5": 34.5,
-      "map_at_5": 49.45,
-      "avg_search_ms": 12.492
+      "p_at_1": 54.17,
+      "p_at_3": 46.11,
+      "p_at_5": 44.33,
+      "map_at_5": 60.23,
+      "avg_search_ms": 5.364,
+      "per_species": {
+        "APPL": {
+          "num_queries": 30,
+          "p_at_1": 30.0,
+          "p_at_3": 27.78,
+          "p_at_5": 24.67,
+          "map_at_5": 40.31
+        },
+        "CHER": {
+          "num_queries": 30,
+          "p_at_1": 73.33,
+          "p_at_3": 56.67,
+          "p_at_5": 51.33,
+          "map_at_5": 71.51
+        },
+        "GRAP": {
+          "num_queries": 30,
+          "p_at_1": 53.33,
+          "p_at_3": 48.89,
+          "p_at_5": 47.33,
+          "map_at_5": 61.1
+        },
+        "PEAC": {
+          "num_queries": 30,
+          "p_at_1": 60.0,
+          "p_at_3": 53.33,
+          "p_at_5": 49.33,
+          "map_at_5": 66.57
+        },
+        "PEPP": {
+          "num_queries": 30,
+          "p_at_1": 43.33,
+          "p_at_3": 38.89,
+          "p_at_5": 41.33,
+          "map_at_5": 56.21
+        },
+        "POTA": {
+          "num_queries": 30,
+          "p_at_1": 50.0,
+          "p_at_3": 46.67,
+          "p_at_5": 47.33,
+          "map_at_5": 58.15
+        },
+        "STRA": {
+          "num_queries": 30,
+          "p_at_1": 66.67,
+          "p_at_3": 58.89,
+          "p_at_5": 57.33,
+          "map_at_5": 71.4
+        },
+        "TOMA": {
+          "num_queries": 30,
+          "p_at_1": 56.67,
+          "p_at_3": 37.78,
+          "p_at_5": 36.0,
+          "map_at_5": 56.58
+        }
+      }
     },
     {
       "feature_set": "rgb_hist_96d",
@@ -308,11 +1526,69 @@
       "metric": "intersection",
       "metric_label": "Histogram Intersection",
       "dim": 96,
-      "p_at_1": 37.5,
-      "p_at_3": 32.5,
-      "p_at_5": 34.0,
-      "map_at_5": 46.88,
-      "avg_search_ms": 12.408
+      "p_at_1": 52.08,
+      "p_at_3": 44.58,
+      "p_at_5": 42.5,
+      "map_at_5": 60.06,
+      "avg_search_ms": 5.05,
+      "per_species": {
+        "APPL": {
+          "num_queries": 30,
+          "p_at_1": 26.67,
+          "p_at_3": 27.78,
+          "p_at_5": 28.0,
+          "map_at_5": 35.7
+        },
+        "CHER": {
+          "num_queries": 30,
+          "p_at_1": 73.33,
+          "p_at_3": 57.78,
+          "p_at_5": 48.67,
+          "map_at_5": 76.4
+        },
+        "GRAP": {
+          "num_queries": 30,
+          "p_at_1": 50.0,
+          "p_at_3": 44.44,
+          "p_at_5": 44.67,
+          "map_at_5": 57.53
+        },
+        "PEAC": {
+          "num_queries": 30,
+          "p_at_1": 56.67,
+          "p_at_3": 48.89,
+          "p_at_5": 48.0,
+          "map_at_5": 65.44
+        },
+        "PEPP": {
+          "num_queries": 30,
+          "p_at_1": 56.67,
+          "p_at_3": 41.11,
+          "p_at_5": 36.0,
+          "map_at_5": 60.65
+        },
+        "POTA": {
+          "num_queries": 30,
+          "p_at_1": 43.33,
+          "p_at_3": 42.22,
+          "p_at_5": 47.33,
+          "map_at_5": 59.15
+        },
+        "STRA": {
+          "num_queries": 30,
+          "p_at_1": 63.33,
+          "p_at_3": 57.78,
+          "p_at_5": 53.33,
+          "map_at_5": 71.11
+        },
+        "TOMA": {
+          "num_queries": 30,
+          "p_at_1": 46.67,
+          "p_at_3": 36.67,
+          "p_at_5": 34.0,
+          "map_at_5": 54.51
+        }
+      }
     },
     {
       "feature_set": "rgb_hist_96d",
@@ -321,24 +1597,82 @@
       "metric": "bhattacharyya",
       "metric_label": "Bhattacharyya",
       "dim": 96,
-      "p_at_1": 45.0,
-      "p_at_3": 35.83,
-      "p_at_5": 35.0,
-      "map_at_5": 50.99,
-      "avg_search_ms": 12.235
+      "p_at_1": 56.25,
+      "p_at_3": 47.64,
+      "p_at_5": 45.25,
+      "map_at_5": 61.65,
+      "avg_search_ms": 5.13,
+      "per_species": {
+        "APPL": {
+          "num_queries": 30,
+          "p_at_1": 30.0,
+          "p_at_3": 28.89,
+          "p_at_5": 26.67,
+          "map_at_5": 41.43
+        },
+        "CHER": {
+          "num_queries": 30,
+          "p_at_1": 76.67,
+          "p_at_3": 60.0,
+          "p_at_5": 51.33,
+          "map_at_5": 72.96
+        },
+        "GRAP": {
+          "num_queries": 30,
+          "p_at_1": 60.0,
+          "p_at_3": 48.89,
+          "p_at_5": 49.33,
+          "map_at_5": 63.43
+        },
+        "PEAC": {
+          "num_queries": 30,
+          "p_at_1": 60.0,
+          "p_at_3": 52.22,
+          "p_at_5": 50.0,
+          "map_at_5": 66.67
+        },
+        "PEPP": {
+          "num_queries": 30,
+          "p_at_1": 46.67,
+          "p_at_3": 41.11,
+          "p_at_5": 42.0,
+          "map_at_5": 58.06
+        },
+        "POTA": {
+          "num_queries": 30,
+          "p_at_1": 53.33,
+          "p_at_3": 50.0,
+          "p_at_5": 48.67,
+          "map_at_5": 63.08
+        },
+        "STRA": {
+          "num_queries": 30,
+          "p_at_1": 66.67,
+          "p_at_3": 61.11,
+          "p_at_5": 56.67,
+          "map_at_5": 72.15
+        },
+        "TOMA": {
+          "num_queries": 30,
+          "p_at_1": 56.67,
+          "p_at_3": 38.89,
+          "p_at_5": 37.33,
+          "map_at_5": 55.44
+        }
+      }
     }
   ],
   "best_per_species": {
     "config": "Bộ 2C-Raw — Full (1839D, không PCA) [Block L2] · Manhattan",
     "scores": {
-      "APPL": 48.0,
-      "CHER": 64.0,
-      "GRAP": 96.0,
-      "PEAC": 76.0,
-      "PEPP": 72.0,
-      "POTA": 76.0,
-      "STRA": 76.0,
-      "TOMA": 64.0
+      "APPL": 44.0,
+      "CHER": 84.0,
+      "GRAP": 93.33,
+      "PEAC": 79.33,
+      "PEPP": 58.0,
+      "POTA": 62.0,
+      "STRA": 78.67,
+      "TOMA": 59.33
     }
   }
 }

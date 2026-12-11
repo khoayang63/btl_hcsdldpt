@@ -459,8 +459,13 @@
             <div class="card-header">
               <div class="title-with-tip">
                 <div class="card-title">Đối sánh Bộ đặc trưng &amp; Độ đo (Precision@K, mAP@5)</div>
-                <span class="info-tip tip-left" id="evalSummaryTip" tabindex="0" data-tip="Đánh giá trên 40 ảnh kiểm thử độc lập (8 loài × 5 ảnh)" aria-label="Thông tin thêm">?</span>
+                <span class="info-tip tip-left" id="evalSummaryTip" tabindex="0" data-tip="Đánh giá trên 240 ảnh kiểm thử độc lập (8 loài × 30 ảnh)" aria-label="Thông tin thêm">?</span>
               </div>
+              <select class="select eval-species-select" id="evalSpeciesFilter" aria-label="Lọc kết quả benchmark theo loài">
+                <option value="ALL">Tất cả 8 loài (Full)</option>
+              </select>
+            </div>
+            <div class="eval-best-bar">
               <span class="badge badge-done mono" id="evalBestBadge">—</span>
             </div>
             <div class="table-scroll">
@@ -484,11 +489,23 @@
             <div class="card">
               <div class="card-header">
                 <div class="title-with-tip">
-                  <div class="card-title">Không gian PCA 2D (PC1 vs PC2)</div>
+                  <div class="card-title" id="pcaSpaceTitle">Không gian PCA 2D (PC1 vs PC2)</div>
                   <span class="info-tip tip-left" tabindex="0" data-tip="Chiếu giảm chiều từ Bộ 2A (75D) cho toàn bộ CSDL và đánh dấu vị trí ảnh truy vấn gần nhất" aria-label="Thông tin thêm">?</span>
                 </div>
+                <select class="select eval-pca-select" id="pcaDimMode" aria-label="Chọn chế độ hiển thị PCA 2D hoặc 3D">
+                  <option value="2d">PCA 2D (PC1 · PC2)</option>
+                  <option value="3d">PCA 3D (PC1 · PC2 · PC3)</option>
+                </select>
               </div>
-              <div class="chart-wrap-lg"><canvas id="pcaScatterChart"></canvas></div>
+              <div class="chart-wrap-lg" id="pca2dWrap"><canvas id="pcaScatterChart"></canvas></div>
+              <div class="pca-3d-wrap is-hidden" id="pca3dWrap">
+                <div class="pca-3d-stage">
+                  <canvas id="pca3dCanvas"></canvas>
+                  <div class="pca-3d-tooltip is-hidden" id="pca3dTooltip"></div>
+                  <div class="pca-3d-hint">Kéo để xoay 3D · Cuộn để zoom · Nhấp đúp đặt lại</div>
+                </div>
+                <div class="pca-3d-legend" id="pca3dLegend"></div>
+              </div>
             </div>
 
             <div class="card">

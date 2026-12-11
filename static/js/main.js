@@ -15,7 +15,7 @@
     },
     evaluation: {
       title: "Benchmark & PCA Space",
-      desc: "Đối sánh Precision@1/3/5, mAP@5 trên 40 ảnh kiểm thử độc lập và phân bố chiếu giảm chiều PCA",
+      desc: "Đối sánh Precision@1/3/5, mAP@5 trên 240 ảnh kiểm thử độc lập (8 loài × 30 ảnh) và phân bố chiếu giảm chiều PCA",
     },
     architecture: {
       title: "System Architecture & Features",

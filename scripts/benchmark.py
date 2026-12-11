@@ -154,7 +154,7 @@ def run_cli_benchmark(cache_path=CACHE_FILE, seg_method="birefnet", top_k=5, sor
 
     for fset, metric, wmode, fset_label, metric_label in BENCHMARK_CONFIGS:
         p1_list, p3_list, p5_list, ap5_list, lat_ms_list = [], [], [], [], []
-        species_hits = {}
+        species_metrics = {}
 
         for item in q_items:
             t0 = time.perf_counter()
@@ -175,7 +175,24 @@ def run_cli_benchmark(cache_path=CACHE_FILE, seg_method="birefnet", top_k=5, sor
             p3_list.append(p3)
             p5_list.append(p5)
             ap5_list.append(ap5)
-            species_hits.setdefault(item["code"], []).append(p5)
+            sp_bucket = species_metrics.setdefault(
+                item["code"], {"p1": [], "p3": [], "p5": [], "ap5": []}
+            )
+            sp_bucket["p1"].append(p1)
+            sp_bucket["p3"].append(p3)
+            sp_bucket["p5"].append(p5)
+            sp_bucket["ap5"].append(ap5)
+
+        per_species = {
+            code: {
+                "num_queries": len(b["p1"]),
+                "p_at_1": round(float(np.mean(b["p1"]) * 100.0), 2),
+                "p_at_3": round(float(np.mean(b["p3"]) * 100.0), 2),
+                "p_at_5": round(float(np.mean(b["p5"]) * 100.0), 2),
+                "map_at_5": round(float(np.mean(b["ap5"]) * 100.0), 2),
+            }
+            for code, b in sorted(species_metrics.items())
+        }
 
         row = {
             "feature_set": fset,
@@ -189,14 +206,15 @@ def run_cli_benchmark(cache_path=CACHE_FILE, seg_method="birefnet", top_k=5, sor
             "p_at_5": round(float(np.mean(p5_list) * 100.0), 2),
             "map_at_5": round(float(np.mean(ap5_list) * 100.0), 2),
             "avg_search_ms": round(float(np.mean(lat_ms_list)), 3),
+            "per_species": per_species,
         }
         rows.append(row)
 
         if best_row is None or row["map_at_5"] > best_row["map_at_5"]:
             best_row = row
             best_species_scores = {
-                code: round(float(np.mean(vals) * 100.0), 2)
-                for code, vals in sorted(species_hits.items())
+                code: vals["p_at_5"]
+                for code, vals in per_species.items()
             }
 
     display_rows = list(rows)
